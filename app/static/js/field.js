@@ -32,7 +32,9 @@ export function showLogo(img, abbr) {
 }
 
 function renderEndzone(el, team, side) {
-  el.querySelector('[data-bind="name"]').textContent = team.name;
+  const name = el.querySelector('[data-bind="name"]');
+  name.textContent = team.name;
+  name.style.setProperty("--name-chars", Math.max(team.name.length, 1));
   showLogo(el.querySelector('[data-bind="logo"]'), team.abbr);
   el.classList.toggle("endzone--featured", side === "featured");
   el.classList.toggle("endzone--opponent", side === "opponent");

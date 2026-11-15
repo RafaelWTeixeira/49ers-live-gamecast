@@ -122,7 +122,7 @@ O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MAN
 
 - Os logos dos 32 times vão empacotados com o app (`app/static/img/logos/<sigla da ESPN>.png`, versão da ESPN
   para fundo escuro): não dependem da internet nem do Provider. Uma sigla sem logo só esconde a imagem.
-- Cada end zone mostra o nome e o logo do time que a defende. O meio-campo mostra o logo do Home Team, que vem da
+- Cada end zone mostra o logo (70% de opacidade) em cima e o nome embaixo; a fonte do nome diminui para nomes longos. O meio-campo mostra o logo do Home Team, que vem da
   ESPN (`home_team` no Game State) e, no mock, do `mock/game.json`.
 - O campo é inclinado só com CSS (`perspective` + `rotateX`), como a câmera da TV. Three.js e React foram
   descartados: mais dependências e um build de frontend sem ganho visual para um campo inclinado.

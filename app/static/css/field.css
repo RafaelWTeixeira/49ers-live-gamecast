@@ -29,27 +29,28 @@
   box-shadow: 0 30px 50px -10px rgba(0, 0, 0, 0.7);
 }
 
-/* Nome junto à borda externa, logo virado para o campo. */
+/* Logo em cima, nome embaixo. */
 .endzone {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 10px;
   overflow: hidden;
   font-family: var(--font-display);
-  font-size: 30px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.2em;
   box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35);
 }
 
+/*
+ * Na vertical cada letra ocupa ~0,78em; a fonte diminui para nomes longos (--name-chars, de
+ * field.js) caberem embaixo do logo: "BUCCANEERS" fica menor que "49ERS".
+ */
 .endzone-name {
   writing-mode: vertical-rl;
-}
-
-.endzone--right {
-  flex-direction: row-reverse;
+  font-size: min(26px, calc(160px / (var(--name-chars, 7) * 0.78)));
 }
 
 /* Na end zone da esquerda o nome é lido de baixo para cima, de frente para o campo. */
@@ -63,8 +64,10 @@
 }
 
 .endzone-logo {
-  width: 60%;
-  aspect-ratio: 1;
+  order: -1;
+  width: 60px;
+  height: 60px;
+  opacity: 0.7;
 }
 
 .endzone--featured {
