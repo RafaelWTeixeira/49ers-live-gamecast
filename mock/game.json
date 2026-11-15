@@ -18,6 +18,7 @@
     "secondary_color": "#FC4C02",
     "quarterback": { "name": "Bo Nix" }
   },
+  "home_team": "featured",
   "possession": null,
   "yardline": null,
   "down": null,

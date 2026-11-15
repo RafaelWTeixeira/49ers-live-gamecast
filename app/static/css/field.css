@@ -2,37 +2,69 @@
  * Campo de 120 jardas: 10 + 100 + 10. Elementos dentro de .playing-field
  * são posicionados por --y, em % da largura (0 = goal line da esquerda).
  */
-/* Área que cresce com o espaço livre; o aviso de Game Event fica centralizado nela. */
+/*
+ * Área que cresce com o espaço livre; o aviso de Game Event fica centralizado nela.
+ * A perspectiva inclina o campo como a câmera da TV: a lateral de cima fica mais longe.
+ */
 .field-area {
   position: relative;
   flex: 1;
   display: flex;
+  perspective: 1600px;
+  perspective-origin: 50% 0;
 }
 
 .field {
   flex: 1;
   display: grid;
   grid-template-columns: 1fr 10fr 1fr;
+  /* O conteúdo das end zones não pode esticar o campo e empurrar o rodapé para fora. */
+  grid-template-rows: minmax(0, 1fr);
   min-height: 220px;
   overflow: hidden;
   border: 3px solid rgba(255, 255, 255, 0.9);
   border-radius: 10px;
+  transform: rotateX(26deg);
+  transform-origin: 50% 100%;
+  box-shadow: 0 30px 50px -10px rgba(0, 0, 0, 0.7);
 }
 
+/* Nome junto à borda externa, logo virado para o campo. */
 .endzone {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
+  overflow: hidden;
   font-family: var(--font-display);
-  font-size: 36px;
+  font-size: 30px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.2em;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35);
+}
+
+.endzone-name {
   writing-mode: vertical-rl;
 }
 
-.endzone--left {
+.endzone--right {
+  flex-direction: row-reverse;
+}
+
+/* Na end zone da esquerda o nome é lido de baixo para cima, de frente para o campo. */
+.endzone--left .endzone-name {
   transform: rotate(180deg);
+}
+
+.team-logo {
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+}
+
+.endzone-logo {
+  width: 60%;
+  aspect-ratio: 1;
 }
 
 .endzone--featured {
@@ -54,10 +86,41 @@
     repeating-linear-gradient(90deg, #2E7D32 0 10%, #276B2B 10% 20%);
 }
 
+/* Marcas de cada jarda junto às laterais. */
+.playing-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 2px, transparent 2px 1%) top / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 2px, transparent 2px 1%) bottom / 100% 14px no-repeat;
+}
+
+/* Luz de estádio: centro mais claro, bordas mais escuras. */
+.playing-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.1), transparent 60%, rgba(0, 0, 0, 0.3));
+  pointer-events: none;
+}
+
+/* Logo do Home Team no meio-campo, por baixo das linhas e da bola. */
+.midfield-logo {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 190px;
+  height: 190px;
+  transform: translate(-50%, -50%);
+  opacity: 0.9;
+}
+
 .yard-number,
 .marker,
 .ball {
   position: absolute;
+  z-index: 1;
   left: calc(var(--y) * 1%);
 }
 

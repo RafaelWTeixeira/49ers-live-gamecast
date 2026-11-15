@@ -44,6 +44,8 @@ class GameState(BaseModel):
 
     featured: Team
     opponent: Team
+    # Mandante do jogo: o logo dele vai no meio-campo do Gamecast.
+    home_team: Side = "featured"
 
     possession: Side | None = None
     yardline: int | None = Field(default=None, ge=FEATURED_GOAL_LINE, le=OPPONENT_GOAL_LINE)

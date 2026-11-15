@@ -78,9 +78,14 @@
 
       <div class="field-area">
         <div class="field">
-          <div class="endzone endzone--left" data-endzone="left"></div>
+          <div class="endzone endzone--left" data-endzone="left">
+            <span class="endzone-name" data-bind="name"></span>
+            <img class="team-logo endzone-logo" data-bind="logo" alt="">
+          </div>
 
           <div class="playing-field">
+            <img class="team-logo midfield-logo" data-bind="midfield-logo" alt="">
+
             <span class="yard-number" style="--y: 10">10</span>
             <span class="yard-number" style="--y: 20">20</span>
             <span class="yard-number" style="--y: 30">30</span>
@@ -96,7 +101,10 @@
             <span class="ball" data-marker="ball"></span>
           </div>
 
-          <div class="endzone endzone--right" data-endzone="right"></div>
+          <div class="endzone endzone--right" data-endzone="right">
+            <span class="endzone-name" data-bind="name"></span>
+            <img class="team-logo endzone-logo" data-bind="logo" alt="">
+          </div>
         </div>
 
         <!-- Game Events, exceto touchdown: aparecem sobre o campo (events.js). -->

@@ -226,6 +226,7 @@ def to_game_state(competition: Json, summary: Json, featured_abbr: str) -> GameS
         clock=_clock(status, phase),
         featured=teams["featured"],
         opponent=teams["opponent"],
+        home_team="featured" if matchup.featured_is_home else "opponent",
         last_play=_to_play(last_play) if phase != GamePhase.PRE_GAME else None,
         **(_drive(situation, matchup) if phase == GamePhase.LIVE else _drive({}, matchup)),
     )

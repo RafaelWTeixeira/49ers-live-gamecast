@@ -14,6 +14,10 @@ _Avoid_: home team, our team, SF (como conceito)
 O time que enfrenta o Featured Team no jogo exibido.
 _Avoid_: away team, adversário, visitor
 
+**Home Team**:
+O mandante do jogo exibido: o Featured Team ou o Opponent. Só decide qual logo vai no meio-campo; o layout continua organizado pelo Featured Team.
+_Avoid_: dono da casa, featured (como sinônimo)
+
 ### Jogo
 
 **Game State**:

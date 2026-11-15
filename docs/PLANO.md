@@ -66,6 +66,7 @@ Painel gráfico ao vivo dos jogos do San Francisco 49ers para lives no YouTube: 
 | **1.1** | **Animações dos Game Events** | ✅ |
 | **1.2** | **Executável para Windows, para outra pessoa operar a live** | ✅ |
 | **1.3** | **Atraso do Provider ajustável no painel** | ✅ WSH @ SF, 19/10 |
+| **1.4** | **Logos dos times e campo inclinado** | ✅ |
 
 O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MANUAL.
 
@@ -116,6 +117,15 @@ O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MAN
 - O painel mostra "Atraso ativo: Ns" e as jogadas na fila, ou "Sem atraso". O valor inicial vem de
   `GAMECAST_DELAY_SECONDS` e o do painel não sobrevive a um reinício.
 - Usado na live do WSH @ SF (19/10, 23 x 17), com 8 a 10s.
+
+### 1.4 em detalhe
+
+- Os logos dos 32 times vão empacotados com o app (`app/static/img/logos/<sigla da ESPN>.png`, versão da ESPN
+  para fundo escuro): não dependem da internet nem do Provider. Uma sigla sem logo só esconde a imagem.
+- Cada end zone mostra o nome e o logo do time que a defende. O meio-campo mostra o logo do Home Team, que vem da
+  ESPN (`home_team` no Game State) e, no mock, do `mock/game.json`.
+- O campo é inclinado só com CSS (`perspective` + `rotateX`), como a câmera da TV. Three.js e React foram
+  descartados: mais dependências e um build de frontend sem ganho visual para um campo inclinado.
 
 ## Fora do escopo, por enquanto
 

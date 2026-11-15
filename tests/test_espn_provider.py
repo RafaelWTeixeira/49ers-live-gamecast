@@ -135,6 +135,7 @@ class TestSituation:
             6,
         )
         assert state.field_position_label == "DEN 34"
+        assert state.home_team == "featured"
 
     def test_featured_team_away_mirrors_the_yard_line(self):
         state = to_game_state(
@@ -143,6 +144,7 @@ class TestSituation:
 
         assert state.yardline == 34
         assert state.field_position_label == "SF 34"
+        assert state.home_team == "opponent"
 
     def test_opponent_possession(self):
         situation = drive_situation(possession=DEN_ID, down=1, distance=10, yard_line=75)

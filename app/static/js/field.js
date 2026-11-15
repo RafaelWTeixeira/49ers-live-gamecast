@@ -16,8 +16,23 @@ function placeAt(el, yardline, fieldDirection) {
   }
 }
 
+// Logos dos 32 times, empacotados com o app (static/img/logos/<sigla da ESPN>.png).
+export function logoUrl(abbr) {
+  return `/static/img/logos/${abbr.toLowerCase()}.png`;
+}
+
+// Sigla sem logo (ex.: time digitado errado): a imagem some e o resto do campo fica igual.
+function showLogo(img, abbr) {
+  const src = logoUrl(abbr);
+  if (img.getAttribute("src") === src) return;
+  img.hidden = false;
+  img.onerror = () => (img.hidden = true);
+  img.src = src;
+}
+
 function renderEndzone(el, team, side) {
-  el.textContent = team.name;
+  el.querySelector('[data-bind="name"]').textContent = team.name;
+  showLogo(el.querySelector('[data-bind="logo"]'), team.abbr);
   el.classList.toggle("endzone--featured", side === "featured");
   el.classList.toggle("endzone--opponent", side === "opponent");
 }
@@ -29,6 +44,7 @@ export function renderField(fieldEl, state) {
 
   renderEndzone(fieldEl.querySelector('[data-endzone="left"]'), state[leftSide], leftSide);
   renderEndzone(fieldEl.querySelector('[data-endzone="right"]'), state[rightSide], rightSide);
+  showLogo(fieldEl.querySelector('[data-bind="midfield-logo"]'), state[state.home_team].abbr);
 
   const hasPossession = state.possession !== null;
   const ball = fieldEl.querySelector('[data-marker="ball"]');

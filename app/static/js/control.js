@@ -138,6 +138,7 @@ function readForm() {
     clock: fields.clock.value.trim(),
     featured: { ...currentState.featured, score: Number(fields.featured_score.value) },
     opponent: { ...currentState.opponent, score: Number(fields.opponent_score.value) },
+    home_team: currentState.home_team,
     possession: fields.possession.value || null,
     yardline: yard === null ? null : toYardline(fields.spot_side.value, yard),
     down: numberOrNull(fields.down.value),
