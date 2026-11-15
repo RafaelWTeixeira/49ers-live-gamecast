@@ -128,6 +128,9 @@ O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MAN
   descartados: mais dependências e um build de frontend sem ganho visual para um campo inclinado.
 - 1.4.1: a interface (`/overlay`, `/control`, `/static/`) sai com `Cache-Control: no-cache`. Sem isso o navegador
   do StreamYard seguia com o CSS e o JS antigos depois de atualizar o app.
+- 1.4.2: o `no-cache` não alcançava o que o navegador já tinha guardado. Agora `/overlay` e `/control` pedem CSS, JS
+  e imagens em `/assets/<versão>/`, com a versão calculada do conteúdo de `app/static`: arquivo mudou, endereço muda.
+  O placar também ganhou o logo de cada time, na borda de fora, ao lado da sigla.
 
 ## Fora do escopo, por enquanto
 

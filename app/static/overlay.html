@@ -29,9 +29,12 @@
 
       <div class="scoreboard">
         <div class="team team--opponent" data-team="opponent">
-          <div class="team-identity">
-            <span class="team-abbr"><span data-bind="abbr"></span> <span class="possession-marker" aria-hidden="true"></span></span>
-            <span class="team-name" data-bind="name"></span>
+          <div class="team-brand">
+            <img class="team-logo scoreboard-logo" data-bind="logo" alt="">
+            <div class="team-identity">
+              <span class="team-abbr"><span data-bind="abbr"></span> <span class="possession-marker" aria-hidden="true"></span></span>
+              <span class="team-name" data-bind="name"></span>
+            </div>
           </div>
           <span class="team-score" data-bind="score"></span>
         </div>
@@ -42,9 +45,12 @@
         </div>
 
         <div class="team team--featured" data-team="featured">
-          <div class="team-identity">
-            <span class="team-abbr"><span class="possession-marker" aria-hidden="true"></span> <span data-bind="abbr"></span></span>
-            <span class="team-name" data-bind="name"></span>
+          <div class="team-brand">
+            <img class="team-logo scoreboard-logo" data-bind="logo" alt="">
+            <div class="team-identity">
+              <span class="team-abbr"><span class="possession-marker" aria-hidden="true"></span> <span data-bind="abbr"></span></span>
+              <span class="team-name" data-bind="name"></span>
+            </div>
           </div>
           <span class="team-score" data-bind="score"></span>
         </div>

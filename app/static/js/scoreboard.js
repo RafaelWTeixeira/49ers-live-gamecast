@@ -1,3 +1,5 @@
+import { showLogo } from "./field.js";
+
 const PHASE_LABELS = {
   PRE_GAME: "Pré-jogo",
   LIVE: "Ao vivo",
@@ -26,6 +28,7 @@ function replay(el, className) {
 function renderTeam(el, team, side, hasPossession) {
   bind(el, "abbr").textContent = team.abbr;
   bind(el, "name").textContent = team.name;
+  showLogo(bind(el, "logo"), team.abbr);
   bind(el, "score").textContent = team.score;
   el.classList.toggle("has-possession", hasPossession);
 

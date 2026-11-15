@@ -26,6 +26,22 @@
   flex-direction: row-reverse;
 }
 
+/* Logo na borda de fora do placar, ao lado da sigla. */
+.team-brand {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.team--featured .team-brand {
+  flex-direction: row-reverse;
+}
+
+.scoreboard-logo {
+  width: 120px;
+  height: 120px;
+}
+
 .team-identity {
   display: flex;
   flex-direction: column;

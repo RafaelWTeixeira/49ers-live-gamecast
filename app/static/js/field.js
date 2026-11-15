@@ -16,13 +16,14 @@ function placeAt(el, yardline, fieldDirection) {
   }
 }
 
-// Logos dos 32 times, empacotados com o app (static/img/logos/<sigla da ESPN>.png).
+// Logos dos 32 times, empacotados com o app (static/img/logos/<sigla da ESPN>.png). O endereço é
+// relativo a este arquivo, para seguir a versão dos assets (/assets/<versão>/, ver app/main.py).
 export function logoUrl(abbr) {
-  return `/static/img/logos/${abbr.toLowerCase()}.png`;
+  return new URL(`../img/logos/${abbr.toLowerCase()}.png`, import.meta.url).href;
 }
 
 // Sigla sem logo (ex.: time digitado errado): a imagem some e o resto do campo fica igual.
-function showLogo(img, abbr) {
+export function showLogo(img, abbr) {
   const src = logoUrl(abbr);
   if (img.getAttribute("src") === src) return;
   img.hidden = false;

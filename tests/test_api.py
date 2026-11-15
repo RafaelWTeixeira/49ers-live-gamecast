@@ -2,7 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.dependencies import MOCK_GAME_PATH, get_game_service
-from app.main import app
+from app.main import ASSETS_PREFIX, app, asset_version
 from app.models.event import GameEvent, GameEventKind
 from app.models.game import GameState
 from app.models.team import Team
@@ -85,6 +85,22 @@ def test_overlay_is_served_as_html():
 @pytest.mark.parametrize("path", ["/overlay", "/control", "/static/js/field.js"])
 def test_interface_files_are_revalidated_after_an_update(path):
     assert client.get(path).headers["cache-control"] == "no-cache"
+
+
+@pytest.mark.parametrize("page", ["/overlay", "/control"])
+def test_pages_load_assets_from_the_current_version(page):
+    html = client.get(page).text
+
+    assert '"/static/' not in html
+    assert f'"{ASSETS_PREFIX}/js/' in html
+    assert client.get(f"{ASSETS_PREFIX}/css/field.css").status_code == 200
+
+
+def test_asset_version_changes_with_any_file(tmp_path):
+    (tmp_path / "a.css").write_text("x")
+    before = asset_version(tmp_path)
+    (tmp_path / "a.css").write_text("y")
+    assert asset_version(tmp_path) != before
 
 
 def test_overlay_stylesheets_are_served():
