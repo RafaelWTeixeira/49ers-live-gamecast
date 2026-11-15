@@ -126,6 +126,8 @@ O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MAN
   ESPN (`home_team` no Game State) e, no mock, do `mock/game.json`.
 - O campo é inclinado só com CSS (`perspective` + `rotateX`), como a câmera da TV. Three.js e React foram
   descartados: mais dependências e um build de frontend sem ganho visual para um campo inclinado.
+- 1.4.1: a interface (`/overlay`, `/control`, `/static/`) sai com `Cache-Control: no-cache`. Sem isso o navegador
+  do StreamYard seguia com o CSS e o JS antigos depois de atualizar o app.
 
 ## Fora do escopo, por enquanto
 

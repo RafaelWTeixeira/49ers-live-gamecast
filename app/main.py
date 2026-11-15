@@ -2,7 +2,7 @@ import asyncio
 from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -42,6 +42,19 @@ app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.include_router(routes_game.router)
 app.include_router(routes_ws.router)
 app.include_router(routes_control.router)
+
+# Páginas e arquivos da interface: o navegador sempre confere com o servidor antes de usar o que
+# guardou (304 quando nada mudou). Sem isso, depois de atualizar o app o navegador do StreamYard
+# continuava mostrando o CSS e o JS antigos.
+NO_CACHE_PREFIXES = ("/static/", "/overlay", "/control")
+
+
+@app.middleware("http")
+async def revalidate_interface_files(request: Request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith(NO_CACHE_PREFIXES):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
 
 
 @app.get("/")

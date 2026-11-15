@@ -82,6 +82,11 @@ def test_overlay_is_served_as_html():
     assert response.headers["content-type"].startswith("text/html")
 
 
+@pytest.mark.parametrize("path", ["/overlay", "/control", "/static/js/field.js"])
+def test_interface_files_are_revalidated_after_an_update(path):
+    assert client.get(path).headers["cache-control"] == "no-cache"
+
+
 def test_overlay_stylesheets_are_served():
     for name in ("reset", "overlay", "scoreboard", "field", "events"):
         assert client.get(f"/static/css/{name}.css").status_code == 200
