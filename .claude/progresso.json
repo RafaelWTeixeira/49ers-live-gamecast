@@ -75,6 +75,11 @@
       "id": "1.4",
       "nome": "Logos dos times e campo inclinado",
       "status": "feito"
+    },
+    {
+      "id": "1.5",
+      "nome": "Letreiro com o placar da rodada",
+      "status": "feito"
     }
   ],
   "fluxo": {
@@ -138,6 +143,11 @@
         "id": "logos",
         "nome": "Logos dos 32 times (static/img)",
         "status": "feito"
+      },
+      {
+        "id": "ticker",
+        "nome": "Letreiro da rodada (/api/league-scores)",
+        "status": "feito"
       }
     ],
     "arestas": [
@@ -187,6 +197,10 @@
       ],
       [
         "logos",
+        "overlay"
+      ],
+      [
+        "ticker",
         "overlay"
       ]
     ]

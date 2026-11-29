@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="/static/css/quarterbacks.css">
   <link rel="stylesheet" href="/static/css/field.css">
   <link rel="stylesheet" href="/static/css/events.css">
+  <link rel="stylesheet" href="/static/css/ticker.css">
 
   <script type="module" src="/static/js/overlay.js"></script>
 </head>
@@ -119,6 +120,14 @@
           <span class="event-title" data-bind="event-title"></span>
           <span class="event-team" data-bind="event-team"></span>
           <span class="event-points" data-bind="event-points"></span>
+        </div>
+      </div>
+
+      <!-- Placar da rodada, rolando da direita para a esquerda (ticker.js). -->
+      <div class="ticker" hidden>
+        <span class="ticker-label">Rodada NFL</span>
+        <div class="ticker-window">
+          <div class="ticker-track"></div>
         </div>
       </div>
 

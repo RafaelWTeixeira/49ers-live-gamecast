@@ -7,6 +7,7 @@ from app.providers.base import Provider
 from app.providers.espn_provider import EspnProvider
 from app.providers.mock_provider import MockProvider
 from app.services.game_service import GameService
+from app.services.league_scores import LeagueScores
 from app.services.provider_sync import ProviderDelay, ProviderHealth
 
 ROOT_DIR = Path(__file__).parent.parent
@@ -53,3 +54,8 @@ def get_provider_health() -> ProviderHealth:
 @lru_cache
 def get_provider_delay() -> ProviderDelay:
     return ProviderDelay(DELAY_SECONDS)
+
+
+@lru_cache
+def get_league_scores() -> LeagueScores:
+    return LeagueScores(ESPN_LEAGUE)
