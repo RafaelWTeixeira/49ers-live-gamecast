@@ -16,6 +16,21 @@
   color: var(--sf-gold);
 }
 
+/* Logo do 49ers Mil Grau entre os QBs; a imagem tem bastante margem vazia embaixo e à direita. */
+.mil-grau-logo {
+  align-self: center;
+  justify-self: center;
+  width: 230px;
+  height: 200px;
+  /* Maior que a faixa dos QBs: invade um pouco as margens de cima e de baixo, sem empurrar o campo. */
+  margin-block: -45px;
+  position: relative;
+  z-index: 2;
+  object-fit: contain;
+  object-position: 40% 30%;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+}
+
 .qb {
   display: flex;
   flex-direction: column;
