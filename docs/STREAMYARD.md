@@ -7,8 +7,28 @@ Como colocar o Gamecast na live: o StreamYard compõe a cena e o Gamecast entra 
 
 - Ele é desenhado em 16:9 (1920×1080) e se ajusta ao tamanho da janela, sem cortar nada. Se a janela não for 16:9,
   sobram faixas escuras nas bordas.
-- O fundo é opaco e escuro. Não há áreas de câmera nem banner: câmeras e banners são do StreamYard.
-- Em MANUAL, a faixa dos QBs some e o campo ocupa o espaço (`docs/adr/0004`).
+- O fundo é opaco e escuro, com uma luz de estádio atrás do campo. Não há áreas de câmera nem banner: câmeras e
+  banners são do StreamYard.
+
+O que aparece, de cima para baixo (visual inspirado no Game Center da NFL.com, versões 1.6 a 1.8):
+
+- **Placar**: logo, nome e sigla de cada time, com três barras amarelas para os **timeouts** restantes (as usadas
+  ficam apagadas). No centro, um cartão claro com quarto, relógio e os **pontos por quarto** (o quarto em andamento
+  em vermelho; colunas de prorrogação só se houver).
+- **QBs**: as estatísticas de passe de cada quarterback, com a logo do **49ers Mil Grau** no meio.
+- **Campo inclinado**, com a bola, a linha de scrimmage (azul) e a do first down (amarela), e por cima o **drive
+  chart**: as jogadas do drive atual na cor do time com a bola. Corrida é barra, passe é arco, incompleto é arco curto
+  tracejado, penalidade é tracejado amarelo, punt e field goal são arcos altos tracejados; sack e turnover ficam em
+  vermelho. A jogada mais recente fica na altura da bola e as anteriores sobem (cabem as últimas 8).
+- **Última jogada**: um balão claro logo abaixo da bola, apontando para ela. Sem posse (pré-jogo, depois de um
+  placar, intervalo, final), fica centralizado no alto do campo.
+- **Letreiro** com o placar da rodada da NFL e, embaixo, posse, down & distance e posição da bola.
+
+Timeouts, pontos por quarto e drive chart só aparecem com o jogo em andamento: no pré-jogo, no intervalo e no final
+eles somem, e é normal.
+
+Em MANUAL somem os QBs (a faixa inteira, com a logo do Mil Grau, e o campo ocupa o espaço; `docs/adr/0004`), os
+timeouts, os pontos por quarto e o drive chart: só a ESPN mantém esses dados, e congelados enganariam.
 
 ## 1. Antes da live
 
@@ -63,7 +83,8 @@ clique em **⇄ Inverter lado do campo** (no card do preview; funciona em AUTO).
 3º para o 4º são automáticas. No intervalo e na prorrogação os lados são escolhidos de novo: o painel mostra um
 aviso amarelo para conferir com a TV. Inverta se precisar ou clique em **Está certo**.
 
-**AUTO (normal).** A ESPN atualiza placar, relógio, situação, última jogada, QBs e eventos sozinha.
+**AUTO (normal).** A ESPN atualiza placar, timeouts, pontos por quarto, relógio, situação, drive chart, última
+jogada, QBs e eventos sozinha.
 
 - O placar e a situação chegam primeiro. As estatísticas dos QBs podem chegar alguns segundos depois e, às vezes,
   com até um minuto de atraso.
@@ -79,8 +100,9 @@ aviso amarelo para conferir com a TV. Inverta se precisar ou clique em **Está c
 - o indicador do Provider ficar vermelho ("falhando") por mais de alguns segundos;
 - o jogo ficar travado ou visivelmente errado.
 
-Em MANUAL você edita o placar, a situação e os eventos pelo painel, e as estatísticas dos QBs somem do Gamecast.
-Quando a ESPN voltar, clique em **AUTO**: o Provider assume de novo e as estatísticas voltam.
+Em MANUAL você edita o placar, a situação e os eventos pelo painel. Somem do Gamecast os QBs (com a logo do Mil
+Grau), os timeouts, os pontos por quarto e o drive chart. Quando a ESPN voltar, clique em **AUTO**: o Provider assume
+de novo e tudo volta.
 
 **Correções.** Em AUTO não é possível editar o jogo. Para corrigir algo, passe para MANUAL, corrija e volte para
 AUTO quando a ESPN alcançar.
@@ -98,4 +120,4 @@ o jogo e ajustar o Provider.
 - [ ] Janela do Gamecast dedicada e em tela cheia
 - [ ] Compartilhamento ativo, layout com câmeras ao lado e banner configurado no StreamYard
 - [ ] No kickoff: lado do campo conferido com a TV
-- [ ] Prévia do StreamYard mostrando o Gamecast inteiro e legível
+- [ ] Prévia do StreamYard mostrando o Gamecast inteiro e legível (placar, linescore no centro e drive chart)
