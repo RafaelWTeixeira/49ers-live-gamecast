@@ -26,10 +26,16 @@ def load(name: str) -> dict:
     return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
 
 
-def competitor(team_id, abbr, name, color, alternate, home_away, score):
+def competitor(team_id, abbr, name, color, alternate, home_away, score, linescores=None):
     team = {"id": team_id, "abbreviation": abbr, "name": name}
     team |= {"color": color, "alternateColor": alternate}
-    return {"id": team_id, "homeAway": home_away, "score": score, "team": team}
+    found = {"id": team_id, "homeAway": home_away, "score": score, "team": team}
+    if linescores is not None:
+        found["linescores"] = [
+            {"value": float(points), "displayValue": str(points), "period": n}
+            for n, points in enumerate(linescores, start=1)
+        ]
+    return found
 
 
 def competition(
@@ -41,13 +47,22 @@ def competition(
     sf_home=True,
     sf_score="7",
     den_score="3",
+    sf_linescores=None,
+    den_linescores=None,
 ):
     return {
         "id": "1",
         "status": {"clock": clock, "period": period, "type": {"state": state, "name": name}},
         "competitors": [
             competitor(
-                SF_ID, "SF", "49ers", "aa0000", "b3995d", "home" if sf_home else "away", sf_score
+                SF_ID,
+                "SF",
+                "49ers",
+                "aa0000",
+                "b3995d",
+                "home" if sf_home else "away",
+                sf_score,
+                sf_linescores,
             ),
             competitor(
                 DEN_ID,
@@ -57,6 +72,7 @@ def competition(
                 "fc4c02",
                 "away" if sf_home else "home",
                 den_score,
+                den_linescores,
             ),
         ],
         "situation": situation or {},
@@ -77,6 +93,23 @@ def summary(plays=(), scoring=(), passing=()):
         "drives": {"previous": [{"plays": list(plays)}]},
         "scoringPlays": list(scoring),
         "boxscore": {"players": list(passing)},
+    }
+
+
+def drive_play(kind, start, end, team_id=SF_ID, play_id=1):
+    """Jogada como vem em drives.current.plays (yardLine a partir da goal line do mandante)."""
+    return {
+        "id": str(play_id),
+        "type": {"text": kind},
+        "text": f"{kind} play",
+        "start": {"yardLine": start, "team": {"id": team_id}},
+        "end": {"yardLine": end, "team": {"id": team_id}},
+    }
+
+
+def summary_with_drive(team_id, *plays):
+    return summary() | {
+        "drives": {"previous": [], "current": {"team": {"id": team_id}, "plays": list(plays)}}
     }
 
 
@@ -197,6 +230,44 @@ class TestSituation:
 
         assert state.phase == GamePhase.HALFTIME
         assert state.possession is None
+
+    def test_points_by_quarter(self):
+        state = to_game_state(
+            competition(sf_linescores=[0, 7], den_linescores=[3, 0]), summary(), "SF"
+        )
+
+        assert state.featured.linescores == [0, 7]
+        assert state.opponent.linescores == [3, 0]
+
+    def test_no_points_by_quarter_before_the_game(self):
+        state = to_game_state(competition(), summary(), "SF")
+
+        assert state.featured.linescores == []
+
+    def test_timeouts_left_follow_home_and_away(self):
+        situation = drive_situation(homeTimeouts=2, awayTimeouts=0)
+
+        home = to_game_state(competition(situation=situation), summary(), "SF")
+        away = to_game_state(competition(situation=situation, sf_home=False), summary(), "SF")
+
+        assert (home.featured.timeouts, home.opponent.timeouts) == (2, 0)
+        assert (away.featured.timeouts, away.opponent.timeouts) == (0, 2)
+
+    def test_timeouts_only_while_the_game_is_live(self):
+        situation = drive_situation(homeTimeouts=3, awayTimeouts=3)
+        halftime = competition(name="STATUS_HALFTIME", clock=0, situation=situation)
+
+        state = to_game_state(halftime, summary(), "SF")
+
+        assert state.featured.timeouts is None
+
+    @pytest.mark.parametrize("value", [None, -1, 4, "2"])
+    def test_invalid_timeouts_are_hidden(self, value):
+        situation = drive_situation(homeTimeouts=value, awayTimeouts=1)
+
+        state = to_game_state(competition(situation=situation), summary(), "SF")
+
+        assert (state.featured.timeouts, state.opponent.timeouts) == (None, 1)
 
     def test_invalid_colors_fall_back(self):
         game = competition()
@@ -582,3 +653,81 @@ class TestEventsWhenTheSummaryArrivesFirst:
 
         assert from_summary == [GameEvent(kind=GameEventKind.FIELD_GOAL, side="opponent")]
         assert from_scoreboard == []
+
+
+class TestDrive:
+    def test_plays_of_the_current_drive(self):
+        drive = summary_with_drive(
+            SF_ID,
+            drive_play("Kickoff", 35, 65, team_id=DEN_ID),
+            drive_play("Rush", 25, 31),
+            drive_play("Pass Reception", 31, 49),
+            drive_play("Pass Incompletion", 49, 49),
+            drive_play("Sack", 49, 42),
+            drive_play("Penalty", 42, 47),
+            drive_play("Official Timeout", 47, 47),
+            drive_play("Punt", 47, 90),
+        )
+
+        state = to_game_state(competition(situation=drive_situation()), drive, "SF")
+
+        assert state.drive.team == "featured"
+        assert [(p.kind, p.start, p.end) for p in state.drive.plays] == [
+            ("run", 25, 31),
+            ("pass", 31, 49),
+            ("incomplete", 49, 49),
+            ("run", 49, 42),
+            ("penalty", 42, 47),
+            ("kick", 47, 90),
+        ]
+
+    def test_yardlines_follow_the_featured_team_away(self):
+        drive = summary_with_drive(DEN_ID, drive_play("Rush", 80, 75, team_id=DEN_ID))
+
+        state = to_game_state(competition(sf_home=False, situation=drive_situation()), drive, "SF")
+
+        assert state.drive.team == "opponent"
+        assert (state.drive.plays[0].start, state.drive.plays[0].end) == (20, 25)
+
+    def test_field_goal_heads_to_the_goal_posts(self):
+        # A ESPN manda o fim do field goal como 0, qualquer que seja o lado.
+        sf = summary_with_drive(SF_ID, drive_play("Field Goal Good", 66, 0))
+        den = summary_with_drive(DEN_ID, drive_play("Field Goal Missed", 34, 0, team_id=DEN_ID))
+
+        sf_kick = to_game_state(competition(situation=drive_situation()), sf, "SF").drive.plays[0]
+        den_kick = to_game_state(competition(situation=drive_situation()), den, "SF").drive.plays[0]
+
+        assert (sf_kick.kind, sf_kick.end) == ("kick", 100)
+        assert (den_kick.kind, den_kick.end) == ("kick", 0)
+
+    def test_turnovers(self):
+        drive = summary_with_drive(
+            SF_ID,
+            drive_play("Pass Interception Return", 60, 45),
+            drive_play("Fumble Recovery (Opponent)", 45, 40),
+        )
+
+        state = to_game_state(competition(situation=drive_situation()), drive, "SF")
+
+        assert [p.kind for p in state.drive.plays] == ["turnover", "turnover"]
+
+    def test_plays_without_yardlines_are_skipped(self):
+        broken = drive_play("Rush", 25, 31)
+        broken["end"] = None
+
+        state = to_game_state(
+            competition(situation=drive_situation()), summary_with_drive(SF_ID, broken), "SF"
+        )
+
+        assert state.drive.plays == []
+
+    def test_no_drive_outside_live_play(self):
+        drive = summary_with_drive(SF_ID, drive_play("Rush", 25, 31))
+        halftime = competition(name="STATUS_HALFTIME", clock=0)
+
+        assert to_game_state(halftime, drive, "SF").drive is None
+
+    def test_no_current_drive(self):
+        state = to_game_state(competition(situation=drive_situation()), summary(), "SF")
+
+        assert state.drive is None

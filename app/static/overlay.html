@@ -35,14 +35,19 @@
             <div class="team-identity">
               <span class="team-abbr"><span data-bind="abbr"></span> <span class="possession-marker" aria-hidden="true"></span></span>
               <span class="team-name" data-bind="name"></span>
+              <span class="timeouts" data-bind="timeouts" hidden><i></i><i></i><i></i></span>
             </div>
           </div>
           <span class="team-score" data-bind="score"></span>
         </div>
 
         <div class="game-clock">
-          <span class="quarter" data-bind="quarter"></span>
-          <span class="clock" data-bind="clock"></span>
+          <div class="game-clock-main">
+            <span class="quarter" data-bind="quarter"></span>
+            <span class="clock" data-bind="clock"></span>
+          </div>
+          <!-- Pontos por quarto (scoreboard.js); some sem dados do Provider. -->
+          <table class="linescore" hidden></table>
         </div>
 
         <div class="team team--featured" data-team="featured">
@@ -51,6 +56,7 @@
             <div class="team-identity">
               <span class="team-abbr"><span class="possession-marker" aria-hidden="true"></span> <span data-bind="abbr"></span></span>
               <span class="team-name" data-bind="name"></span>
+              <span class="timeouts" data-bind="timeouts" hidden><i></i><i></i><i></i></span>
             </div>
           </div>
           <span class="team-score" data-bind="score"></span>
@@ -69,7 +75,7 @@
           </dl>
         </div>
 
-        <span class="quarterbacks-label">QB</span>
+        <img class="quarterbacks-label mil-grau-logo" src="/static/img/mil-grau.png" alt="49ers Mil Grau">
 
         <div class="qb qb--featured" data-qb="featured">
           <span class="qb-name" data-bind="name"></span>
@@ -93,6 +99,9 @@
           <div class="playing-field">
             <img class="team-logo midfield-logo" data-bind="midfield-logo" alt="">
 
+            <!-- Drive chart (drive-chart.js): por cima do gramado, por baixo das linhas e da bola. -->
+            <svg class="drive-chart" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden></svg>
+
             <span class="yard-number" style="--y: 10">10</span>
             <span class="yard-number" style="--y: 20">20</span>
             <span class="yard-number" style="--y: 30">30</span>
@@ -111,6 +120,14 @@
           <div class="endzone endzone--right" data-endzone="right">
             <span class="endzone-name" data-bind="name"></span>
             <img class="team-logo endzone-logo" data-bind="logo" alt="">
+          </div>
+        </div>
+
+        <!-- Última jogada: balão ao lado da bola (last-play.js). -->
+        <div class="last-play" hidden>
+          <div class="last-play-box">
+            <span class="last-play-label">Última jogada <span class="last-play-yards" data-bind="last-play-yards"></span></span>
+            <p class="last-play-text" data-bind="last-play"></p>
           </div>
         </div>
 
@@ -135,14 +152,6 @@
         <span class="situation-possession" data-bind="possession"></span>
         <span class="situation-down" data-bind="down"></span>
         <span class="situation-spot" data-bind="spot"></span>
-      </div>
-
-      <div class="last-play">
-        <span class="last-play-label">Última jogada</span>
-        <p class="last-play-text">
-          <span data-bind="last-play"></span>
-          <span class="last-play-yards" data-bind="last-play-yards"></span>
-        </p>
       </div>
 
       <!-- Touchdown: toma o painel inteiro (events.js). -->

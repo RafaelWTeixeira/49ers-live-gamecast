@@ -1,100 +1,127 @@
 [
   {
+    "drive": {"team": "featured", "plays": []},
     "phase": "LIVE", "quarter": 1, "clock": "15:00",
     "possession": "featured", "yardline": 25, "down": 1, "distance": 10,
+    "featured": { "timeouts": 3, "linescores": [0] },
+    "opponent": { "timeouts": 3, "linescores": [0] },
     "last_play": { "description": "Kickoff — touchback", "yards": null }
   },
   {
+    "drive": {"team": "featured", "plays": [{ "kind": "run", "start": 25, "end": 31}]},
     "clock": "14:22", "yardline": 31, "down": 2, "distance": 4,
     "last_play": { "description": "McCaffrey rush up the middle for 6 yards", "yards": 6 }
   },
   {
+    "drive": {"team": "featured", "plays": [{ "kind": "run", "start": 25, "end": 31}, { "kind": "pass", "start": 31, "end": 49}]},
     "clock": "13:51", "yardline": 49, "down": 1, "distance": 10,
     "featured": { "quarterback": { "completions": 1, "attempts": 1, "yards": 18, "touchdowns": 0, "interceptions": 0 } },
     "last_play": { "description": "Purdy pass to Kittle for 18 yards", "yards": 18 }
   },
   {
+    "drive": {"team": "featured", "plays": [{ "kind": "run", "start": 25, "end": 31}, { "kind": "pass", "start": 31, "end": 49}, { "kind": "run", "start": 49, "end": 52}]},
     "clock": "13:12", "yardline": 52, "down": 2, "distance": 7,
     "last_play": { "description": "McCaffrey rush to the left for 3 yards", "yards": 3 }
   },
   {
+    "drive": {"team": "featured", "plays": [{ "kind": "run", "start": 25, "end": 31}, { "kind": "pass", "start": 31, "end": 49}, { "kind": "run", "start": 49, "end": 52}, { "kind": "pass", "start": 52, "end": 75}]},
     "clock": "12:30", "yardline": 75, "down": 1, "distance": 10,
     "featured": { "quarterback": { "completions": 2, "attempts": 2, "yards": 41, "touchdowns": 0, "interceptions": 0 } },
     "last_play": { "description": "Purdy pass to Aiyuk for 23 yards", "yards": 23 }
   },
   {
+    "drive": {"team": "featured", "plays": [{ "kind": "run", "start": 25, "end": 31}, { "kind": "pass", "start": 31, "end": 49}, { "kind": "run", "start": 49, "end": 52}, { "kind": "pass", "start": 52, "end": 75}, { "kind": "pass", "start": 75, "end": 92}]},
     "clock": "11:48", "yardline": 92, "down": 1, "distance": 8,
     "featured": { "quarterback": { "completions": 3, "attempts": 3, "yards": 58, "touchdowns": 0, "interceptions": 0 } },
     "last_play": { "description": "Samuel 17-yard catch and run", "yards": 17 }
   },
   {
-    "clock": "11:02", "possession": null, "featured": { "score": 6 },
+    "drive": {"team": "featured", "plays": [{ "kind": "run", "start": 25, "end": 31}, { "kind": "pass", "start": 31, "end": 49}, { "kind": "run", "start": 49, "end": 52}, { "kind": "pass", "start": 52, "end": 75}, { "kind": "pass", "start": 75, "end": 92}, { "kind": "run", "start": 92, "end": 100}]},
+    "clock": "11:02", "possession": null, "featured": { "score": 6, "linescores": [6] },
     "last_play": { "description": "McCaffrey 8-yard touchdown run", "yards": 8 },
     "events": [{ "kind": "TOUCHDOWN", "side": "featured" }]
   },
   {
-    "featured": { "score": 7 },
+    "featured": { "score": 7, "linescores": [7] },
     "last_play": { "description": "Moody extra point is good", "yards": null },
     "events": [{ "kind": "EXTRA_POINT", "side": "featured" }]
   },
   {
+    "drive": {"team": "opponent", "plays": []},
     "clock": "10:57", "possession": "opponent", "yardline": 75, "down": 1, "distance": 10,
     "last_play": { "description": "Kickoff — touchback", "yards": null }
   },
   {
+    "drive": {"team": "opponent", "plays": [{ "kind": "pass", "start": 75, "end": 67}]},
     "clock": "10:21", "yardline": 67, "down": 2, "distance": 2,
     "opponent": { "quarterback": { "completions": 1, "attempts": 1, "yards": 8, "touchdowns": 0, "interceptions": 0 } },
     "last_play": { "description": "Nix pass to Sutton for 8 yards", "yards": 8 }
   },
   {
+    "drive": {"team": "opponent", "plays": [{ "kind": "pass", "start": 75, "end": 67}, { "kind": "turnover", "start": 67, "end": 62}]},
     "clock": "09:40", "possession": "featured", "yardline": 62, "down": 1, "distance": 10,
     "opponent": { "quarterback": { "completions": 1, "attempts": 2, "yards": 8, "touchdowns": 0, "interceptions": 1 } },
     "last_play": { "description": "Nix pass intercepted by Lenoir", "yards": null },
     "events": [{ "kind": "TURNOVER", "side": "featured" }]
   },
   {
+    "drive": {"team": "featured", "plays": [{ "kind": "run", "start": 62, "end": 70}, { "kind": "pass", "start": 70, "end": 80}, { "kind": "incomplete", "start": 80, "end": 80}]},
     "quarter": 2, "clock": "08:15", "yardline": 80, "down": 4, "distance": 3,
-    "featured": { "quarterback": { "completions": 3, "attempts": 4, "yards": 58, "touchdowns": 0, "interceptions": 0 } },
+    "opponent": { "linescores": [0, 0] },
+    "featured": { "linescores": [7, 0], "quarterback": { "completions": 3, "attempts": 4, "yards": 58, "touchdowns": 0, "interceptions": 0 } },
     "last_play": { "description": "Purdy pass incomplete to Jennings", "yards": 0 },
     "events": [{ "kind": "FLAG", "side": "opponent" }]
   },
   {
-    "clock": "08:10", "possession": null, "featured": { "score": 10 },
+    "drive": {"team": "featured", "plays": [{ "kind": "run", "start": 62, "end": 70}, { "kind": "pass", "start": 70, "end": 80}, { "kind": "incomplete", "start": 80, "end": 80}, { "kind": "kick", "start": 80, "end": 100}]},
+    "clock": "08:10", "possession": null, "featured": { "score": 10, "linescores": [7, 3] },
     "last_play": { "description": "Moody 38-yard field goal is good", "yards": null },
     "events": [{ "kind": "FIELD_GOAL", "side": "featured" }]
   },
   {
+    "drive": {"team": "opponent", "plays": [{ "kind": "pass", "start": 75, "end": 40}, { "kind": "run", "start": 40, "end": 26}, { "kind": "run", "start": 26, "end": 22}]},
     "clock": "01:55", "possession": "opponent", "yardline": 22, "down": 4, "distance": 5,
+    "opponent": { "timeouts": 1 },
     "last_play": { "description": "Nix scramble for 4 yards", "yards": 4 }
   },
   {
-    "clock": "01:50", "possession": null, "opponent": { "score": 3 },
+    "drive": {"team": "opponent", "plays": [{ "kind": "pass", "start": 75, "end": 40}, { "kind": "run", "start": 40, "end": 26}, { "kind": "run", "start": 26, "end": 22}, { "kind": "kick", "start": 22, "end": 0}]},
+    "clock": "01:50", "possession": null, "opponent": { "score": 3, "linescores": [0, 3] },
     "last_play": { "description": "Lutz 40-yard field goal is good", "yards": null },
     "events": [{ "kind": "FIELD_GOAL", "side": "opponent" }]
   },
   {
-    "phase": "HALFTIME", "clock": "00:00"
+    "drive": null,
+    "phase": "HALFTIME", "clock": "00:00",
+    "featured": { "timeouts": null }, "opponent": { "timeouts": null }
   },
   {
+    "drive": {"team": "opponent", "plays": []},
     "phase": "LIVE", "quarter": 3, "clock": "15:00",
     "possession": "opponent", "yardline": 75, "down": 1, "distance": 10,
+    "featured": { "timeouts": 3, "linescores": [7, 3, 0] },
+    "opponent": { "timeouts": 3, "linescores": [0, 3, 0] },
     "last_play": { "description": "Kickoff — touchback", "yards": null }
   },
   {
+    "drive": {"team": "featured", "plays": [{ "kind": "run", "start": 35, "end": 50}, { "kind": "pass", "start": 50, "end": 61}, { "kind": "pass", "start": 61, "end": 92}]},
     "quarter": 4, "clock": "02:10",
-    "featured": { "score": 20, "quarterback": { "completions": 16, "attempts": 23, "yards": 229, "touchdowns": 1, "interceptions": 0 } },
-    "opponent": { "score": 13, "quarterback": { "completions": 15, "attempts": 26, "yards": 174, "touchdowns": 1, "interceptions": 1 } },
+    "featured": { "score": 20, "timeouts": 1, "linescores": [7, 3, 7, 3], "quarterback": { "completions": 16, "attempts": 23, "yards": 229, "touchdowns": 1, "interceptions": 0 } },
+    "opponent": { "score": 13, "timeouts": 2, "linescores": [0, 3, 7, 3], "quarterback": { "completions": 15, "attempts": 26, "yards": 174, "touchdowns": 1, "interceptions": 1 } },
     "possession": "featured", "yardline": 92, "down": 1, "distance": 8,
     "last_play": { "description": "Aiyuk 31-yard catch along the sideline", "yards": 31 }
   },
   {
+    "drive": {"team": "featured", "plays": [{ "kind": "run", "start": 35, "end": 50}, { "kind": "pass", "start": 50, "end": 61}, { "kind": "pass", "start": 61, "end": 92}, { "kind": "pass", "start": 92, "end": 100}]},
     "clock": "01:24", "possession": null,
-    "featured": { "score": 27, "quarterback": { "completions": 17, "attempts": 24, "yards": 237, "touchdowns": 2, "interceptions": 0 } },
+    "featured": { "score": 27, "linescores": [7, 3, 7, 10], "quarterback": { "completions": 17, "attempts": 24, "yards": 237, "touchdowns": 2, "interceptions": 0 } },
     "last_play": { "description": "Purdy pass to Kittle for 8 yards, TOUCHDOWN (+XP)", "yards": 8 },
     "events": [{ "kind": "TOUCHDOWN", "side": "featured" }]
   },
   {
+    "drive": null,
     "phase": "FINAL", "clock": "00:00",
+    "featured": { "timeouts": null }, "opponent": { "timeouts": null },
     "last_play": { "description": "Purdy kneels to end the game", "yards": -1 }
   }
 ]

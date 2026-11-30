@@ -67,6 +67,9 @@ Painel gráfico ao vivo dos jogos do San Francisco 49ers para lives no YouTube: 
 | **1.2** | **Executável para Windows, para outra pessoa operar a live** | ✅ |
 | **1.3** | **Atraso do Provider ajustável no painel** | ✅ WSH @ SF, 19/10 |
 | **1.4** | **Logos dos times e campo inclinado** | ✅ |
+| **1.6** | **Visual inspirado no Game Center da NFL.com: balão da última jogada e luz de estádio** | ✅ |
+| **1.7** | **Timeouts restantes e pontos por quarto no placar** | ✅ |
+| **1.8** | **Drive chart sobre o campo** | ✅ |
 
 O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MANUAL.
 
@@ -131,6 +134,34 @@ O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MAN
 - 1.4.2: o `no-cache` não alcançava o que o navegador já tinha guardado. Agora `/overlay` e `/control` pedem CSS, JS
   e imagens em `/assets/<versão>/`, com a versão calculada do conteúdo de `app/static`: arquivo mudou, endereço muda.
   O placar também ganhou o logo de cada time, na borda de fora, ao lado da sigla.
+
+### 1.6 em detalhe
+
+Primeira etapa do visual inspirado no Game Center da NFL.com (as de menor esforço):
+
+- A "Última jogada" saiu do rodapé e virou um balão claro sobre o campo, ao lado da bola e com a ponta apontando
+  para ela. Fica atrás da bola (de onde a jogada veio) e, sem espaço, vai para a frente, depois da seta do ataque.
+  Sem posse, fica centralizado no alto do campo. A posição da bola na tela é calculada em `last-play.js` com a mesma
+  inclinação e perspectiva do `field.css`.
+- Fundo com luz de estádio atrás do campo; placar com brilho de vidro e o nome do time em itálico acima da sigla;
+  quarto e relógio num cartão claro no centro do placar.
+
+### 1.7 em detalhe
+
+- Placar com os timeouts restantes de cada time (três barras, as usadas apagadas) e a linescore no cartão central:
+  pontos por quarto, com o quarto em andamento em destaque e colunas de prorrogação só quando houver.
+- Vêm da ESPN: `situation.homeTimeouts`/`awayTimeouts` (só com o jogo em andamento) e `competitors[].linescores`.
+- Como os QBs, só o Provider mantém: no MANUAL saem do Game State (`without_provider_stats`), porque congelados
+  enganariam. Sem dados, o placar volta ao layout da 1.6.
+
+### 1.8 em detalhe
+
+- Drive chart: as jogadas do Drive em andamento (`drives.current` da ESPN) desenhadas em SVG dentro do campo
+  inclinado, na cor do time com a posse. Corrida é barra, passe é arco, incompleto é arco curto tracejado, penalidade
+  é tracejado amarelo, chute é arco alto tracejado; recuo e turnover em vermelho. A jogada mais recente fica na
+  altura da bola e as anteriores sobem; cabem as últimas 8.
+- O balão da última jogada passou para baixo da bola, com a ponta para cima, para não cobrir o drive chart.
+- Só com o jogo ao vivo e só do Provider: no MANUAL sai do Game State.
 
 ## Fora do escopo, por enquanto
 

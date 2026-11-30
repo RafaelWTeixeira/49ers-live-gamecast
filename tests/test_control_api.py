@@ -150,3 +150,22 @@ def test_manual_edits_drop_quarterback_stats(manual_service):
 
     assert response.status_code == 200
     assert response.json()["featured"]["quarterback"] is None
+
+
+def test_manual_edits_drop_timeouts_and_points_by_quarter(manual_service):
+    edited = DRIVE.stored_fields()
+    edited["featured"] |= {"timeouts": 2, "linescores": [7, 3]}
+
+    response = client.put("/api/control/game", json=edited)
+
+    assert response.json()["featured"]["timeouts"] is None
+    assert response.json()["featured"]["linescores"] == []
+
+
+def test_manual_edits_drop_the_drive_chart(manual_service):
+    edited = DRIVE.stored_fields()
+    edited["drive"] = {"team": "featured", "plays": [{"kind": "run", "start": 25, "end": 31}]}
+
+    response = client.put("/api/control/game", json=edited)
+
+    assert response.json()["drive"] is None

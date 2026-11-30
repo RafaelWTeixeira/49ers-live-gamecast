@@ -119,6 +119,109 @@
   opacity: 0.9;
 }
 
+/* ---------- Drive chart (drive-chart.js) ---------- */
+
+.drive-chart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  --drive-color: var(--sf-red);
+}
+
+.drive-chart[data-side="opponent"] {
+  --drive-color: var(--opp-primary);
+}
+
+.drive-play path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.drive-play-outline {
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 24px;
+}
+
+.drive-play-line {
+  stroke: var(--drive-color);
+  stroke-width: 16px;
+}
+
+.drive-play-end {
+  stroke: var(--white);
+  stroke-width: 28px;
+}
+
+.drive-play--run .drive-play-outline,
+.drive-play--turnover .drive-play-outline {
+  stroke-width: 32px;
+}
+
+.drive-play--run .drive-play-line,
+.drive-play--turnover .drive-play-line {
+  stroke-width: 24px;
+}
+
+/* Com o drive chart na tela, o logo do meio-campo recua para não competir com ele. */
+.playing-field:has(.drive-chart:not([hidden])) .midfield-logo {
+  opacity: 0.35;
+}
+
+/* Recuo (sack, corrida para trás) e perda da bola em vermelho vivo. */
+.drive-play--loss .drive-play-line,
+.drive-play--turnover .drive-play-line {
+  stroke: #FF3B30;
+}
+
+.drive-play--incomplete path {
+  stroke-dasharray: 10px 10px;
+  opacity: 0.7;
+}
+
+.drive-play--penalty .drive-play-line {
+  stroke: #FFD400;
+  stroke-dasharray: 16px 12px;
+}
+
+.drive-play--kick .drive-play-line {
+  stroke-dasharray: 18px 12px;
+}
+
+.drive-play:not(.drive-play--newest) {
+  opacity: 0.7;
+}
+
+/*
+ * A jogada que acabou de chegar é traçada do início ao fim (as linhas contínuas; as tracejadas,
+ * que já usam stroke-dasharray, só aparecem).
+ */
+.is-new-play :is(.drive-play--run, .drive-play--pass, .drive-play--turnover).drive-play--newest .drive-play-line {
+  stroke-dasharray: 1;
+  animation: drive-draw 900ms ease-out both;
+}
+
+.is-new-play .drive-play--newest :is(.drive-play-outline, .drive-play-end),
+.is-new-play :is(.drive-play--incomplete, .drive-play--penalty, .drive-play--kick).drive-play--newest .drive-play-line {
+  animation: drive-fade 900ms ease-out both;
+}
+
+@keyframes drive-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drive-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 .yard-number,
 .marker,
 .ball {

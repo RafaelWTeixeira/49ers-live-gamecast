@@ -58,6 +58,10 @@ _Avoid_: red zone (é outra coisa)
 Para qual lado da tela fica a goal line defendida pelo Featured Team no quarto atual. Ela se inverte sozinha do Q1 para o Q2 e do Q3 para o Q4. No intervalo e na prorrogação os lados são escolhidos de novo, então o operador confere com a TV. É escolha do operador e nenhum Provider a altera.
 _Avoid_: orientation, lado
 
+**Drive**:
+A posse de bola em andamento de um time: a sequência de jogadas de scrimmage, cada uma com a Yardline de início e de fim. É o que o drive chart desenha sobre o campo.
+_Avoid_: série, campanha
+
 **Field Position Label**:
 A forma convencional de ler a Yardline, com o time dono daquela metade e a jarda (ex.: "DEN 34", "50").
 _Avoid_: spot

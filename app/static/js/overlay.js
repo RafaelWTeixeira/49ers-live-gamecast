@@ -1,5 +1,7 @@
+import { renderDriveChart } from "./drive-chart.js";
 import { createEventPresenter, EVENT_KINDS, eventPoints } from "./events.js";
 import { renderField } from "./field.js";
+import { renderLastPlay } from "./last-play.js";
 import { renderQuarterbacks } from "./quarterbacks.js";
 import { renderScoreboard } from "./scoreboard.js";
 import { startTicker } from "./ticker.js";
@@ -36,15 +38,6 @@ function renderSituation(state) {
   bind("spot").textContent = state.field_position_label;
 }
 
-function renderLastPlay(state) {
-  const play = state.last_play;
-  bind("last-play").textContent = play ? play.description : "—";
-
-  const yards = play?.yards;
-  bind("last-play-yards").textContent =
-    yards === null || yards === undefined ? "" : `${yards > 0 ? "+" : ""}${yards} jardas`;
-}
-
 export function render(state) {
   currentState = state;
   root.style.setProperty("--opp-primary", state.opponent.primary_color);
@@ -53,8 +46,9 @@ export function render(state) {
   renderScoreboard(root, state);
   renderQuarterbacks(root, state);
   renderField(root.querySelector(".field"), state);
+  renderDriveChart(root.querySelector(".drive-chart"), state);
   renderSituation(state);
-  renderLastPlay(state);
+  renderLastPlay(root.querySelector(".field-area"), state);
 }
 
 // /overlay?demo repete as animações de todos os Game Events (ou ?demo=TOUCHDOWN, só uma),
