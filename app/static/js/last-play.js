@@ -1,4 +1,4 @@
-import { isAttackingRight, toScreenPercent } from "./field.js";
+import { toScreenPercent } from "./field.js";
 
 // Mesmos valores do field.css: perspective do .field-area e rotateX do .field.
 const PERSPECTIVE_PX = 1600;
@@ -28,24 +28,12 @@ function ballOnScreen(fieldArea, state) {
   return {
     x: originX + (x - originX) * shrink,
     y: (field.offsetTop + field.offsetHeight - height * Math.cos(FIELD_TILT_RAD)) * shrink,
-    halfWidth: (ball.offsetWidth / 2) * shrink,
+    halfHeight: (ball.offsetHeight / 2) * shrink,
   };
 }
 
-// Folga entre a bola e o balão (a ponta do balão ocupa esse espaço); na frente da bola, soma a
-// seta do sentido do ataque.
-const GAP_PX = 30;
-const ARROW_PX = 44;
-
-/*
- * O balão fica atrás da bola, do lado de onde a jogada veio. Se ali não couber (bola perto da
- * end zone de trás), vai para a frente, depois da seta.
- */
-function balloonSide(ball, boxWidth, areaWidth, attackingRight) {
-  const behind = attackingRight ? "left" : "right";
-  const room = behind === "left" ? ball.x - ball.halfWidth - GAP_PX : areaWidth - ball.x - ball.halfWidth - GAP_PX;
-  return room >= boxWidth ? { side: behind, gap: GAP_PX } : { side: behind === "left" ? "right" : "left", gap: GAP_PX + ARROW_PX };
-}
+// Folga entre a bola e o balão; a ponta do balão ocupa esse espaço.
+const GAP_PX = 22;
 
 function formatYards(yards) {
   if (yards === null || yards === undefined) return "";
@@ -53,8 +41,10 @@ function formatYards(yards) {
 }
 
 /*
- * Balão da última jogada, ao lado da bola sobre o campo, com a ponta apontando para ela. Sem
- * posse (pré-jogo, intervalo, final), fica centralizado no alto do campo e sem a ponta.
+ * Balão da última jogada, logo abaixo da bola e centralizado nela, com a ponta apontando para
+ * cima: acima da bola fica o drive chart. Perto das laterais, o balão encosta na borda e só a
+ * ponta segue a bola. Sem posse (pré-jogo, intervalo, final), fica centralizado no alto do campo e
+ * sem a ponta.
  */
 export function renderLastPlay(fieldArea, state) {
   const balloon = fieldArea.querySelector(".last-play");
@@ -71,16 +61,10 @@ export function renderLastPlay(fieldArea, state) {
   if (!anchored) return;
 
   const ball = ballOnScreen(fieldArea, state);
-  const box = balloon.querySelector(".last-play-box");
-  const { side, gap } = balloonSide(
-    ball,
-    box.offsetWidth,
-    fieldArea.clientWidth,
-    isAttackingRight(state.possession, state.field_direction),
-  );
-  const edge = side === "left" ? ball.x - ball.halfWidth - gap - box.offsetWidth : ball.x + ball.halfWidth + gap;
+  const width = balloon.querySelector(".last-play-box").offsetWidth;
+  const left = Math.min(Math.max(ball.x - width / 2, 0), fieldArea.clientWidth - width);
 
-  balloon.dataset.side = side;
-  balloon.style.setProperty("--box-left", `${edge}px`);
-  balloon.style.setProperty("--anchor-y", `${ball.y}px`);
+  balloon.style.setProperty("--box-left", `${left}px`);
+  balloon.style.setProperty("--box-top", `${ball.y + ball.halfHeight + GAP_PX}px`);
+  balloon.style.setProperty("--tail-x", `${ball.x - left}px`);
 }

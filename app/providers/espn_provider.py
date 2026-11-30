@@ -23,7 +23,17 @@ import httpx2
 from pydantic import ValidationError
 
 from app.models.event import GameEvent, GameEventKind
-from app.models.game import OPPONENT_GOAL_LINE, OVERTIME, GamePhase, GameState, Side
+from app.models.game import (
+    FEATURED_GOAL_LINE,
+    OPPONENT_GOAL_LINE,
+    OVERTIME,
+    Drive,
+    DrivePlay,
+    DrivePlayKind,
+    GamePhase,
+    GameState,
+    Side,
+)
 from app.models.play import Play
 from app.models.quarterback import QuarterbackStats
 from app.models.team import Team
@@ -57,6 +67,28 @@ MARKER_PLAY_TYPES = {
     "Official Timeout",
     "Coin Toss",
 }
+# Tipo da jogada da ESPN → como o drive chart a desenha. O que não está aqui (kickoff, timeout,
+# marcadores, extra point) fica fora do drive chart.
+DRIVE_PLAY_KINDS: dict[str, DrivePlayKind] = {
+    "Rush": "run",
+    "Rushing Touchdown": "run",
+    "Sack": "run",
+    "Fumble Recovery (Own)": "run",
+    "Pass Reception": "pass",
+    "Passing Touchdown": "pass",
+    "Pass Incompletion": "incomplete",
+    "Penalty": "penalty",
+    "Punt": "kick",
+    "Field Goal Good": "kick",
+    "Field Goal Missed": "kick",
+    "Blocked Field Goal": "kick",
+    "Blocked Punt": "kick",
+    "Pass Interception Return": "turnover",
+    "Interception Return Touchdown": "turnover",
+    "Fumble Recovery (Opponent)": "turnover",
+    "Fumble Return Touchdown": "turnover",
+}
+FIELD_GOAL_TYPES = {"Field Goal Good", "Field Goal Missed", "Blocked Field Goal"}
 # Seções do summary que valem gravar; o resto (notícias, odds, vídeos…) só ocupa espaço.
 RECORDED_SUMMARY_KEYS = ("header", "boxscore", "drives", "scoringPlays")
 
@@ -158,6 +190,37 @@ def _to_play(play: Json | None) -> Play | None:
     return Play(description=_text(play), yards=yards if meaningful else None)
 
 
+def _yard_line(play: Json, key: str) -> int | None:
+    value = (play.get(key) or {}).get("yardLine")
+    valid = isinstance(value, int) and not isinstance(value, bool)
+    return value if valid and 0 <= value <= OPPONENT_GOAL_LINE else None
+
+
+def _drive_play(play: Json, matchup: Matchup, team: Side) -> DrivePlay | None:
+    kind = DRIVE_PLAY_KINDS.get(_kind(play))
+    start, end = _yard_line(play, "start"), _yard_line(play, "end")
+    if kind is None or start is None or end is None:
+        return None
+    start = matchup.to_yardline(start)
+    if _kind(play) in FIELD_GOAL_TYPES:
+        # A ESPN manda o fim do field goal como 0; o chute vai para a goal line atacada.
+        end = OPPONENT_GOAL_LINE if team == "featured" else FEATURED_GOAL_LINE
+    else:
+        end = matchup.to_yardline(end)
+    return DrivePlay(kind=kind, start=start, end=end)
+
+
+def current_drive(summary: Json, matchup: Matchup) -> Drive | None:
+    """O drive em andamento, só com as jogadas que o drive chart desenha."""
+    current = (summary.get("drives") or {}).get("current") or {}
+    team_id = (current.get("team") or {}).get("id")
+    if team_id is None:
+        return None
+    team = matchup.side_of(team_id)
+    plays = (_drive_play(play, matchup, team) for play in current.get("plays") or [])
+    return Drive(team=team, plays=[play for play in plays if play is not None])
+
+
 def all_plays(summary: Json) -> list[Json]:
     drives = summary.get("drives") or {}
     found = [*(drives.get("previous") or [])]
@@ -248,6 +311,7 @@ def to_game_state(competition: Json, summary: Json, featured_abbr: str) -> GameS
         opponent=teams["opponent"],
         home_team="featured" if matchup.featured_is_home else "opponent",
         last_play=_to_play(last_play) if phase != GamePhase.PRE_GAME else None,
+        drive=current_drive(summary, matchup) if phase == GamePhase.LIVE else None,
         **(_drive(situation, matchup) if phase == GamePhase.LIVE else _drive({}, matchup)),
     )
 

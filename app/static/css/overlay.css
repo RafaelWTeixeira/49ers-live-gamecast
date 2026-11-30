@@ -135,31 +135,24 @@ body {
   transform: translateX(-50%);
 }
 
-/* Com posse: ao lado da bola (--box-left), centrado na altura dela (--anchor-y). */
+/* Com posse: logo abaixo da bola (--box-top), centralizado nela (--box-left, de last-play.js). */
 .last-play--anchored .last-play-box {
-  top: var(--anchor-y);
+  top: var(--box-top);
   left: var(--box-left);
-  transform: translateY(-50%);
+  transform: none;
   transition: left 600ms ease-in-out, top 600ms ease-in-out;
 }
 
-/* Ponta do balão, apontando para a bola. */
+/* Ponta do balão, apontando para a bola (--tail-x, a partir da borda esquerda do balão). */
 .last-play--anchored .last-play-box::after {
   content: "";
   position: absolute;
-  top: 50%;
+  bottom: 100%;
+  left: var(--tail-x);
   border: 14px solid transparent;
-  transform: translateY(-50%);
-}
-
-.last-play--anchored[data-side="left"] .last-play-box::after {
-  left: 100%;
-  border-left-color: #EBEBEB;
-}
-
-.last-play--anchored[data-side="right"] .last-play-box::after {
-  right: 100%;
-  border-right-color: #EBEBEB;
+  border-bottom-color: #FFFFFF;
+  transform: translateX(-50%);
+  transition: left 600ms ease-in-out;
 }
 
 .last-play-label {

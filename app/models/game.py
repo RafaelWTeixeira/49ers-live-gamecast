@@ -26,6 +26,28 @@ def opposite(direction: FieldDirection) -> FieldDirection:
     return "right" if direction == "left" else "left"
 
 
+# Tipo de cada jogada do Drive, como o drive chart desenha: corrida (e sack) é uma barra, passe
+# completo é um arco, chute é um arco tracejado.
+DrivePlayKind = Literal["run", "pass", "incomplete", "penalty", "kick", "turnover"]
+
+
+class DrivePlay(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    kind: DrivePlayKind
+    start: int = Field(ge=FEATURED_GOAL_LINE, le=OPPONENT_GOAL_LINE)
+    end: int = Field(ge=FEATURED_GOAL_LINE, le=OPPONENT_GOAL_LINE)
+
+
+class Drive(BaseModel):
+    """As jogadas de scrimmage da posse atual, em ordem. Ver GLOSSARY.md."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    team: Side
+    plays: list[DrivePlay] = Field(default_factory=list)
+
+
 class GamePhase(StrEnum):
     PRE_GAME = "PRE_GAME"
     LIVE = "LIVE"
@@ -60,6 +82,8 @@ class GameState(BaseModel):
     overtime_field_direction: FieldDirection | None = None
 
     last_play: Play | None = None
+    # Só o Provider mantém e só com o jogo em andamento (o drive chart do Gamecast).
+    drive: Drive | None = None
 
     @model_validator(mode="after")
     def _possession_requires_a_complete_drive(self) -> Self:
@@ -81,12 +105,13 @@ class GameState(BaseModel):
         return GameState.model_validate(stored)
 
     def without_provider_stats(self) -> "GameState":
-        """Cópia sem o que só o Provider mantém: QBs (docs/adr/0004), timeouts e pontos por
-        quarto. No MANUAL, congelados, enganariam."""
+        """Cópia sem o que só o Provider mantém: QBs (docs/adr/0004), timeouts, pontos por
+        quarto e o Drive. No MANUAL, congelados, enganariam."""
         cleared = {"quarterback": None, "timeouts": None, "linescores": []}
         return self.with_changes(
             featured=self.featured.model_copy(update=cleared),
             opponent=self.opponent.model_copy(update=cleared),
+            drive=None,
         )
 
     def _period_start_directions(self) -> dict[str, FieldDirection]:

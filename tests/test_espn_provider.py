@@ -96,6 +96,23 @@ def summary(plays=(), scoring=(), passing=()):
     }
 
 
+def drive_play(kind, start, end, team_id=SF_ID, play_id=1):
+    """Jogada como vem em drives.current.plays (yardLine a partir da goal line do mandante)."""
+    return {
+        "id": str(play_id),
+        "type": {"text": kind},
+        "text": f"{kind} play",
+        "start": {"yardLine": start, "team": {"id": team_id}},
+        "end": {"yardLine": end, "team": {"id": team_id}},
+    }
+
+
+def summary_with_drive(team_id, *plays):
+    return summary() | {
+        "drives": {"previous": [], "current": {"team": {"id": team_id}, "plays": list(plays)}}
+    }
+
+
 def passing(team_id, *athletes):
     labels = ["C/ATT", "YDS", "AVG", "TD", "INT", "SACKS", "QBR", "RTG"]
     lines = [{"athlete": {"displayName": name}, "stats": stats} for name, stats in athletes]
@@ -636,3 +653,81 @@ class TestEventsWhenTheSummaryArrivesFirst:
 
         assert from_summary == [GameEvent(kind=GameEventKind.FIELD_GOAL, side="opponent")]
         assert from_scoreboard == []
+
+
+class TestDrive:
+    def test_plays_of_the_current_drive(self):
+        drive = summary_with_drive(
+            SF_ID,
+            drive_play("Kickoff", 35, 65, team_id=DEN_ID),
+            drive_play("Rush", 25, 31),
+            drive_play("Pass Reception", 31, 49),
+            drive_play("Pass Incompletion", 49, 49),
+            drive_play("Sack", 49, 42),
+            drive_play("Penalty", 42, 47),
+            drive_play("Official Timeout", 47, 47),
+            drive_play("Punt", 47, 90),
+        )
+
+        state = to_game_state(competition(situation=drive_situation()), drive, "SF")
+
+        assert state.drive.team == "featured"
+        assert [(p.kind, p.start, p.end) for p in state.drive.plays] == [
+            ("run", 25, 31),
+            ("pass", 31, 49),
+            ("incomplete", 49, 49),
+            ("run", 49, 42),
+            ("penalty", 42, 47),
+            ("kick", 47, 90),
+        ]
+
+    def test_yardlines_follow_the_featured_team_away(self):
+        drive = summary_with_drive(DEN_ID, drive_play("Rush", 80, 75, team_id=DEN_ID))
+
+        state = to_game_state(competition(sf_home=False, situation=drive_situation()), drive, "SF")
+
+        assert state.drive.team == "opponent"
+        assert (state.drive.plays[0].start, state.drive.plays[0].end) == (20, 25)
+
+    def test_field_goal_heads_to_the_goal_posts(self):
+        # A ESPN manda o fim do field goal como 0, qualquer que seja o lado.
+        sf = summary_with_drive(SF_ID, drive_play("Field Goal Good", 66, 0))
+        den = summary_with_drive(DEN_ID, drive_play("Field Goal Missed", 34, 0, team_id=DEN_ID))
+
+        sf_kick = to_game_state(competition(situation=drive_situation()), sf, "SF").drive.plays[0]
+        den_kick = to_game_state(competition(situation=drive_situation()), den, "SF").drive.plays[0]
+
+        assert (sf_kick.kind, sf_kick.end) == ("kick", 100)
+        assert (den_kick.kind, den_kick.end) == ("kick", 0)
+
+    def test_turnovers(self):
+        drive = summary_with_drive(
+            SF_ID,
+            drive_play("Pass Interception Return", 60, 45),
+            drive_play("Fumble Recovery (Opponent)", 45, 40),
+        )
+
+        state = to_game_state(competition(situation=drive_situation()), drive, "SF")
+
+        assert [p.kind for p in state.drive.plays] == ["turnover", "turnover"]
+
+    def test_plays_without_yardlines_are_skipped(self):
+        broken = drive_play("Rush", 25, 31)
+        broken["end"] = None
+
+        state = to_game_state(
+            competition(situation=drive_situation()), summary_with_drive(SF_ID, broken), "SF"
+        )
+
+        assert state.drive.plays == []
+
+    def test_no_drive_outside_live_play(self):
+        drive = summary_with_drive(SF_ID, drive_play("Rush", 25, 31))
+        halftime = competition(name="STATUS_HALFTIME", clock=0)
+
+        assert to_game_state(halftime, drive, "SF").drive is None
+
+    def test_no_current_drive(self):
+        state = to_game_state(competition(situation=drive_situation()), summary(), "SF")
+
+        assert state.drive is None

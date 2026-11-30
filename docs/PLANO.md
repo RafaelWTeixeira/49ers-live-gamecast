@@ -69,6 +69,7 @@ Painel gráfico ao vivo dos jogos do San Francisco 49ers para lives no YouTube: 
 | **1.4** | **Logos dos times e campo inclinado** | ✅ |
 | **1.6** | **Visual inspirado no Game Center da NFL.com: balão da última jogada e luz de estádio** | ✅ |
 | **1.7** | **Timeouts restantes e pontos por quarto no placar** | ✅ |
+| **1.8** | **Drive chart sobre o campo** | ✅ |
 
 O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MANUAL.
 
@@ -152,6 +153,15 @@ Primeira etapa do visual inspirado no Game Center da NFL.com (as de menor esfor�
 - Vêm da ESPN: `situation.homeTimeouts`/`awayTimeouts` (só com o jogo em andamento) e `competitors[].linescores`.
 - Como os QBs, só o Provider mantém: no MANUAL saem do Game State (`without_provider_stats`), porque congelados
   enganariam. Sem dados, o placar volta ao layout da 1.6.
+
+### 1.8 em detalhe
+
+- Drive chart: as jogadas do Drive em andamento (`drives.current` da ESPN) desenhadas em SVG dentro do campo
+  inclinado, na cor do time com a posse. Corrida é barra, passe é arco, incompleto é arco curto tracejado, penalidade
+  é tracejado amarelo, chute é arco alto tracejado; recuo e turnover em vermelho. A jogada mais recente fica na
+  altura da bola e as anteriores sobem; cabem as últimas 8.
+- O balão da última jogada passou para baixo da bola, com a ponta para cima, para não cobrir o drive chart.
+- Só com o jogo ao vivo e só do Provider: no MANUAL sai do Game State.
 
 ## Fora do escopo, por enquanto
 

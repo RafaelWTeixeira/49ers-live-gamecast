@@ -1,3 +1,4 @@
+import { renderDriveChart } from "./drive-chart.js";
 import { createEventPresenter, EVENT_KINDS, eventPoints } from "./events.js";
 import { renderField } from "./field.js";
 import { renderLastPlay } from "./last-play.js";
@@ -45,6 +46,7 @@ export function render(state) {
   renderScoreboard(root, state);
   renderQuarterbacks(root, state);
   renderField(root.querySelector(".field"), state);
+  renderDriveChart(root.querySelector(".drive-chart"), state);
   renderSituation(state);
   renderLastPlay(root.querySelector(".field-area"), state);
 }
