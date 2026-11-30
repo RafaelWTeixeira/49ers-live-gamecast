@@ -1,8 +1,8 @@
 49ERS LIVE GAMECAST - COMO USAR NA LIVE
 =======================================
 
-O Gamecast mostra placar, campo, situação, última jogada, QBs e animações dos lances
-do jogo do 49ers. Ele roda neste computador e entra no StreamYard como compartilhamento
+O Gamecast mostra placar (com timeouts e pontos por quarto), campo com o desenho
+das jogadas do drive, situação, última jogada, QBs e animações dos lances do jogo do 49ers. Ele roda neste computador e entra no StreamYard como compartilhamento
 de tela, ao lado das câmeras. Os dados vêm sozinhos da ESPN.
 
 
@@ -59,6 +59,8 @@ travar ou ficar errado:
 2. Atualize placar, quarto, relógio, posse e posição da bola no formulário e clique
    em "Atualizar jogo". Os botões de eventos (TD +6, FG +3...) somam os pontos e
    mostram a animação. "Desfazer" volta a última alteração.
+   No MANUAL somem os QBs, os timeouts, os pontos por quarto e o desenho do drive
+   (só a ESPN sabe esses dados). É normal: voltam quando você clicar em "AUTO".
 3. Quando a ESPN voltar (indicador verde), clique em "AUTO".
 
 Se a janela preta mostrar um erro e fechar, abra o Gamecast.exe de novo:
