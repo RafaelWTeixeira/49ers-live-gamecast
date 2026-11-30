@@ -93,7 +93,7 @@ class GameService:
         self._save_snapshot()
         if mode == ControlMode.MANUAL:
             # Estatísticas congeladas enganariam: saem até o Provider voltar ao comando.
-            self.update(self._state.without_quarterbacks())
+            self.update(self._state.without_provider_stats())
 
     def apply_provider_update(self, update: ProviderUpdate) -> bool:
         """Publica o que veio do Provider, se ele estiver no comando. Devolve se aplicou."""
@@ -115,7 +115,7 @@ class GameService:
 
     def apply_manual(self, state: GameState, events: Iterable[GameEvent] = ()) -> None:
         self._require_manual()
-        state = state.without_quarterbacks()
+        state = state.without_provider_stats()
         if state != self._state:
             self._history = [*self._history, self._state][-UNDO_LIMIT:]
         self.update(state, events)

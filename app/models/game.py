@@ -80,11 +80,13 @@ class GameState(BaseModel):
             stored[key] = value
         return GameState.model_validate(stored)
 
-    def without_quarterbacks(self) -> "GameState":
-        """Cópia sem as estatísticas de QB, que só o Provider mantém (docs/adr/0004)."""
+    def without_provider_stats(self) -> "GameState":
+        """Cópia sem o que só o Provider mantém: QBs (docs/adr/0004), timeouts e pontos por
+        quarto. No MANUAL, congelados, enganariam."""
+        cleared = {"quarterback": None, "timeouts": None, "linescores": []}
         return self.with_changes(
-            featured=self.featured.model_copy(update={"quarterback": None}),
-            opponent=self.opponent.model_copy(update={"quarterback": None}),
+            featured=self.featured.model_copy(update=cleared),
+            opponent=self.opponent.model_copy(update=cleared),
         )
 
     def _period_start_directions(self) -> dict[str, FieldDirection]:

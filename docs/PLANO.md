@@ -68,6 +68,7 @@ Painel gráfico ao vivo dos jogos do San Francisco 49ers para lives no YouTube: 
 | **1.3** | **Atraso do Provider ajustável no painel** | ✅ WSH @ SF, 19/10 |
 | **1.4** | **Logos dos times e campo inclinado** | ✅ |
 | **1.6** | **Visual inspirado no Game Center da NFL.com: balão da última jogada e luz de estádio** | ✅ |
+| **1.7** | **Timeouts restantes e pontos por quarto no placar** | ✅ |
 
 O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MANUAL.
 
@@ -143,7 +144,14 @@ Primeira etapa do visual inspirado no Game Center da NFL.com (as de menor esfor�
   inclinação e perspectiva do `field.css`.
 - Fundo com luz de estádio atrás do campo; placar com brilho de vidro e o nome do time em itálico acima da sigla;
   quarto e relógio num cartão claro no centro do placar.
-- Próximas etapas: timeouts no placar, linescore por quarto e drive chart com as jogadas do drive sobre o campo.
+
+### 1.7 em detalhe
+
+- Placar com os timeouts restantes de cada time (três barras, as usadas apagadas) e a linescore no cartão central:
+  pontos por quarto, com o quarto em andamento em destaque e colunas de prorrogação só quando houver.
+- Vêm da ESPN: `situation.homeTimeouts`/`awayTimeouts` (só com o jogo em andamento) e `competitors[].linescores`.
+- Como os QBs, só o Provider mantém: no MANUAL saem do Game State (`without_provider_stats`), porque congelados
+  enganariam. Sem dados, o placar volta ao layout da 1.6.
 
 ## Fora do escopo, por enquanto
 

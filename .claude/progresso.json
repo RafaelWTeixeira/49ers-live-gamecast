@@ -85,6 +85,16 @@
       "id": "1.6",
       "nome": "Visual NFL.com: balão da última jogada e estádio",
       "status": "feito"
+    },
+    {
+      "id": "1.7",
+      "nome": "Timeouts e pontos por quarto no placar",
+      "status": "feito"
+    },
+    {
+      "id": "1.8",
+      "nome": "Drive chart sobre o campo",
+      "status": "andamento"
     }
   ],
   "fluxo": {

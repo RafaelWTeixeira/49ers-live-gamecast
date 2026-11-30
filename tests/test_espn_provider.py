@@ -26,10 +26,16 @@ def load(name: str) -> dict:
     return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
 
 
-def competitor(team_id, abbr, name, color, alternate, home_away, score):
+def competitor(team_id, abbr, name, color, alternate, home_away, score, linescores=None):
     team = {"id": team_id, "abbreviation": abbr, "name": name}
     team |= {"color": color, "alternateColor": alternate}
-    return {"id": team_id, "homeAway": home_away, "score": score, "team": team}
+    found = {"id": team_id, "homeAway": home_away, "score": score, "team": team}
+    if linescores is not None:
+        found["linescores"] = [
+            {"value": float(points), "displayValue": str(points), "period": n}
+            for n, points in enumerate(linescores, start=1)
+        ]
+    return found
 
 
 def competition(
@@ -41,13 +47,22 @@ def competition(
     sf_home=True,
     sf_score="7",
     den_score="3",
+    sf_linescores=None,
+    den_linescores=None,
 ):
     return {
         "id": "1",
         "status": {"clock": clock, "period": period, "type": {"state": state, "name": name}},
         "competitors": [
             competitor(
-                SF_ID, "SF", "49ers", "aa0000", "b3995d", "home" if sf_home else "away", sf_score
+                SF_ID,
+                "SF",
+                "49ers",
+                "aa0000",
+                "b3995d",
+                "home" if sf_home else "away",
+                sf_score,
+                sf_linescores,
             ),
             competitor(
                 DEN_ID,
@@ -57,6 +72,7 @@ def competition(
                 "fc4c02",
                 "away" if sf_home else "home",
                 den_score,
+                den_linescores,
             ),
         ],
         "situation": situation or {},
@@ -197,6 +213,44 @@ class TestSituation:
 
         assert state.phase == GamePhase.HALFTIME
         assert state.possession is None
+
+    def test_points_by_quarter(self):
+        state = to_game_state(
+            competition(sf_linescores=[0, 7], den_linescores=[3, 0]), summary(), "SF"
+        )
+
+        assert state.featured.linescores == [0, 7]
+        assert state.opponent.linescores == [3, 0]
+
+    def test_no_points_by_quarter_before_the_game(self):
+        state = to_game_state(competition(), summary(), "SF")
+
+        assert state.featured.linescores == []
+
+    def test_timeouts_left_follow_home_and_away(self):
+        situation = drive_situation(homeTimeouts=2, awayTimeouts=0)
+
+        home = to_game_state(competition(situation=situation), summary(), "SF")
+        away = to_game_state(competition(situation=situation, sf_home=False), summary(), "SF")
+
+        assert (home.featured.timeouts, home.opponent.timeouts) == (2, 0)
+        assert (away.featured.timeouts, away.opponent.timeouts) == (0, 2)
+
+    def test_timeouts_only_while_the_game_is_live(self):
+        situation = drive_situation(homeTimeouts=3, awayTimeouts=3)
+        halftime = competition(name="STATUS_HALFTIME", clock=0, situation=situation)
+
+        state = to_game_state(halftime, summary(), "SF")
+
+        assert state.featured.timeouts is None
+
+    @pytest.mark.parametrize("value", [None, -1, 4, "2"])
+    def test_invalid_timeouts_are_hidden(self, value):
+        situation = drive_situation(homeTimeouts=value, awayTimeouts=1)
+
+        state = to_game_state(competition(situation=situation), summary(), "SF")
+
+        assert (state.featured.timeouts, state.opponent.timeouts) == (None, 1)
 
     def test_invalid_colors_fall_back(self):
         game = competition()

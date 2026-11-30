@@ -35,14 +35,19 @@
             <div class="team-identity">
               <span class="team-abbr"><span data-bind="abbr"></span> <span class="possession-marker" aria-hidden="true"></span></span>
               <span class="team-name" data-bind="name"></span>
+              <span class="timeouts" data-bind="timeouts" hidden><i></i><i></i><i></i></span>
             </div>
           </div>
           <span class="team-score" data-bind="score"></span>
         </div>
 
         <div class="game-clock">
-          <span class="quarter" data-bind="quarter"></span>
-          <span class="clock" data-bind="clock"></span>
+          <div class="game-clock-main">
+            <span class="quarter" data-bind="quarter"></span>
+            <span class="clock" data-bind="clock"></span>
+          </div>
+          <!-- Pontos por quarto (scoreboard.js); some sem dados do Provider. -->
+          <table class="linescore" hidden></table>
         </div>
 
         <div class="team team--featured" data-team="featured">
@@ -51,6 +56,7 @@
             <div class="team-identity">
               <span class="team-abbr"><span class="possession-marker" aria-hidden="true"></span> <span data-bind="abbr"></span></span>
               <span class="team-name" data-bind="name"></span>
+              <span class="timeouts" data-bind="timeouts" hidden><i></i><i></i><i></i></span>
             </div>
           </div>
           <span class="team-score" data-bind="score"></span>
