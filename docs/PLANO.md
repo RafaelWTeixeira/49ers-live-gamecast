@@ -67,6 +67,7 @@ Painel gráfico ao vivo dos jogos do San Francisco 49ers para lives no YouTube: 
 | **1.2** | **Executável para Windows, para outra pessoa operar a live** | ✅ |
 | **1.3** | **Atraso do Provider ajustável no painel** | ✅ WSH @ SF, 19/10 |
 | **1.4** | **Logos dos times e campo inclinado** | ✅ |
+| **1.6** | **Visual inspirado no Game Center da NFL.com: balão da última jogada e luz de estádio** | ✅ |
 
 O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MANUAL.
 
@@ -131,6 +132,18 @@ O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MAN
 - 1.4.2: o `no-cache` não alcançava o que o navegador já tinha guardado. Agora `/overlay` e `/control` pedem CSS, JS
   e imagens em `/assets/<versão>/`, com a versão calculada do conteúdo de `app/static`: arquivo mudou, endereço muda.
   O placar também ganhou o logo de cada time, na borda de fora, ao lado da sigla.
+
+### 1.6 em detalhe
+
+Primeira etapa do visual inspirado no Game Center da NFL.com (as de menor esforço):
+
+- A "Última jogada" saiu do rodapé e virou um balão claro sobre o campo, ao lado da bola e com a ponta apontando
+  para ela. Fica atrás da bola (de onde a jogada veio) e, sem espaço, vai para a frente, depois da seta do ataque.
+  Sem posse, fica centralizado no alto do campo. A posição da bola na tela é calculada em `last-play.js` com a mesma
+  inclinação e perspectiva do `field.css`.
+- Fundo com luz de estádio atrás do campo; placar com brilho de vidro e o nome do time em itálico acima da sigla;
+  quarto e relógio num cartão claro no centro do placar.
+- Próximas etapas: timeouts no placar, linescore por quarto e drive chart com as jogadas do drive sobre o campo.
 
 ## Fora do escopo, por enquanto
 

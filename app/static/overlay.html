@@ -114,6 +114,14 @@
           </div>
         </div>
 
+        <!-- Última jogada: balão ao lado da bola (last-play.js). -->
+        <div class="last-play" hidden>
+          <div class="last-play-box">
+            <span class="last-play-label">Última jogada <span class="last-play-yards" data-bind="last-play-yards"></span></span>
+            <p class="last-play-text" data-bind="last-play"></p>
+          </div>
+        </div>
+
         <!-- Game Events, exceto touchdown: aparecem sobre o campo (events.js). -->
         <div class="event-callout" hidden>
           <span class="event-icon" aria-hidden="true"></span>
@@ -135,14 +143,6 @@
         <span class="situation-possession" data-bind="possession"></span>
         <span class="situation-down" data-bind="down"></span>
         <span class="situation-spot" data-bind="spot"></span>
-      </div>
-
-      <div class="last-play">
-        <span class="last-play-label">Última jogada</span>
-        <p class="last-play-text">
-          <span data-bind="last-play"></span>
-          <span class="last-play-yards" data-bind="last-play-yards"></span>
-        </p>
       </div>
 
       <!-- Touchdown: toma o painel inteiro (events.js). -->

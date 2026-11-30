@@ -47,6 +47,11 @@ body {
   gap: 24px;
   height: 100%;
   padding: 36px 56px 44px;
+  /* Luz de estádio atrás do campo, sobre o fundo escuro. */
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 58%, rgba(120, 170, 230, 0.28), transparent 70%),
+    radial-gradient(ellipse 120% 60% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 60%),
+    linear-gradient(#15171C, var(--page) 70%);
 }
 
 .gamecast-header {
@@ -107,39 +112,83 @@ body {
   color: var(--sf-gold);
 }
 
-/* ---------- Última jogada ---------- */
+/* ---------- Última jogada: balão sobre o campo (last-play.js) ---------- */
 
+/* Camada do tamanho do .field-area; o balão é posicionado em px dentro dela. */
 .last-play {
-  padding: 18px 28px 20px;
-  background: rgba(255, 255, 255, 0.05);
-  border-left: 8px solid var(--sf-gold);
-  border-radius: 0 10px 10px 0;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.last-play-box {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 760px;
+  padding: 14px 24px 16px;
+  color: #1A1A1A;
+  background: linear-gradient(#FFFFFF, #E4E4E4);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  transform: translateX(-50%);
+}
+
+/* Com posse: ao lado da bola (--box-left), centrado na altura dela (--anchor-y). */
+.last-play--anchored .last-play-box {
+  top: var(--anchor-y);
+  left: var(--box-left);
+  transform: translateY(-50%);
+  transition: left 600ms ease-in-out, top 600ms ease-in-out;
+}
+
+/* Ponta do balão, apontando para a bola. */
+.last-play--anchored .last-play-box::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  border: 14px solid transparent;
+  transform: translateY(-50%);
+}
+
+.last-play--anchored[data-side="left"] .last-play-box::after {
+  left: 100%;
+  border-left-color: #EBEBEB;
+}
+
+.last-play--anchored[data-side="right"] .last-play-box::after {
+  right: 100%;
+  border-right-color: #EBEBEB;
 }
 
 .last-play-label {
-  display: block;
-  margin-bottom: 4px;
-  font-family: var(--font-display);
-  font-size: 22px;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--sf-gold);
-}
-
-.last-play-text {
   display: flex;
-  align-items: baseline;
   justify-content: space-between;
-  gap: 24px;
-  font-size: 42px;
-  font-weight: 600;
+  margin-bottom: 2px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--sf-red);
 }
 
 .last-play-yards {
-  flex-shrink: 0;
-  font-family: var(--font-display);
-  font-weight: 500;
-  color: var(--sf-gold);
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  color: #1A1A1A;
+}
+
+/* Descrições da ESPN podem ser longas: no máximo 3 linhas. */
+.last-play-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 /* ---------- Variações por estado ---------- */

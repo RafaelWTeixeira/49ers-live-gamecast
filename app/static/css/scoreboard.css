@@ -10,9 +10,13 @@
   align-items: center;
   justify-content: space-between;
   padding: 18px 40px;
-  background: var(--team-color);
+  /* Brilho de vidro na metade de cima, sobre a cor do time. */
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04) 50%, rgba(0, 0, 0, 0.12) 50%, rgba(0, 0, 0, 0.25)),
+    var(--team-color);
   border-bottom: 8px solid var(--team-accent);
   border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 30px rgba(0, 0, 0, 0.5);
 }
 
 .team--opponent {
@@ -62,12 +66,13 @@
   line-height: 1;
 }
 
+/* Nome em itálico, pequeno, acima da sigla. */
 .team-name {
-  font-size: 22px;
+  order: -1;
+  font-size: 26px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  opacity: 0.85;
+  font-style: italic;
+  opacity: 0.9;
 }
 
 .team-score {
@@ -98,14 +103,16 @@
   min-width: 280px;
   padding: 0 20px;
   font-family: var(--font-display);
-  background: rgba(255, 255, 255, 0.06);
+  color: #1A1A1A;
+  background: linear-gradient(#FFFFFF, #D9D9D9);
   border-radius: 12px;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15), 0 14px 30px rgba(0, 0, 0, 0.5);
 }
 
 .quarter {
   font-size: 48px;
   font-weight: 500;
-  color: var(--sf-gold);
+  color: var(--sf-red);
 }
 
 .clock {

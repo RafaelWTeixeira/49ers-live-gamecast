@@ -80,6 +80,11 @@
       "id": "1.5",
       "nome": "Letreiro com o placar da rodada",
       "status": "feito"
+    },
+    {
+      "id": "1.6",
+      "nome": "Visual NFL.com: balão da última jogada e estádio",
+      "status": "feito"
     }
   ],
   "fluxo": {
