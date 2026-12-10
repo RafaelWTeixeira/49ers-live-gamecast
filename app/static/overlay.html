@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="/static/css/field.css">
   <link rel="stylesheet" href="/static/css/events.css">
   <link rel="stylesheet" href="/static/css/league-board.css">
+  <link rel="stylesheet" href="/static/css/injuries.css">
 
   <script type="module" src="/static/js/overlay.js"></script>
 </head>
@@ -139,6 +140,32 @@
           <span class="event-points" data-bind="event-points"></span>
         </div>
       </div>
+
+      <!-- Lesionados: no lugar dos QBs e do campo, quando o operador escolhe no painel (injuries.js). -->
+      <section class="injuries" hidden>
+        <div class="injury-team" data-injury-team="opponent">
+          <header class="injury-header">
+            <img class="team-logo injury-logo" data-bind="logo" alt="">
+            <div class="injury-title">
+              <span class="injury-team-name" data-bind="name"></span>
+              <span class="injury-subtitle">Relatório de lesões</span>
+            </div>
+            <span class="injury-count" data-bind="count"></span>
+          </header>
+          <ul class="injury-list"></ul>
+        </div>
+        <div class="injury-team" data-injury-team="featured">
+          <header class="injury-header">
+            <img class="team-logo injury-logo" data-bind="logo" alt="">
+            <div class="injury-title">
+              <span class="injury-team-name" data-bind="name"></span>
+              <span class="injury-subtitle">Relatório de lesões</span>
+            </div>
+            <span class="injury-count" data-bind="count"></span>
+          </header>
+          <ul class="injury-list"></ul>
+        </div>
+      </section>
 
       <!-- Quadro da rodada: os outros jogos, verde/vermelho pelos Rivais (league-board.js). -->
       <div class="league-board" hidden></div>

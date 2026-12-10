@@ -301,6 +301,28 @@ document.querySelector('[data-action="field-check-ok"]').addEventListener("click
   bindOne("field-check").hidden = true;
 });
 
+// ---------- Tela do Gamecast: campo ou lesionados ----------
+
+const SCREEN_NAMES = { field: "Campo", injuries: "Lesionados" };
+let screen = null;
+
+function renderScreen(value) {
+  screen = value;
+  document.querySelectorAll("[data-screen]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.screen === value));
+  });
+}
+
+document.querySelectorAll("[data-screen]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const target = button.dataset.screen;
+    if (target === screen) return;
+    run(async () => {
+      renderScreen((await api("PUT", "/api/control/screen", { screen: target })).screen);
+    }, `Gamecast mostrando: ${SCREEN_NAMES[target]}.`);
+  });
+});
+
 // ---------- Rivais do quadro da rodada ----------
 
 const NFL_TEAMS = (
@@ -360,6 +382,7 @@ const connectionPill = document.querySelector('[data-status="connection"]');
 connectGameUpdates({
   onState,
   onEvent: () => {},
+  onScreen: renderScreen,
   onStatus: (status) => {
     connectionPill.dataset.state = status === "connected" ? "ok" : "error";
     connectionPill.textContent = status === "connected" ? "Conectado" : "Sem conexão";

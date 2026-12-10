@@ -71,6 +71,7 @@ Painel gráfico ao vivo dos jogos do San Francisco 49ers para lives no YouTube: 
 | **1.7** | **Timeouts restantes e pontos por quarto no placar** | ✅ |
 | **1.8** | **Drive chart sobre o campo** | ✅ |
 | **1.9** | **Quadro da rodada com Rivais (verde/vermelho), no lugar do letreiro** | ✅ |
+| **1.10** | **Tela de lesionados, trocada pelo operador no painel** | ✅ |
 
 O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MANUAL.
 
@@ -176,6 +177,15 @@ Primeira etapa do visual inspirado no Game Center da NFL.com (as de menor esfor�
   `data/rivals.json`.
 - Para o campo não perder altura demais, os espaços verticais do overlay ficaram mais enxutos e o balão da última
   jogada, mais largo (quebra menos linhas).
+
+### 1.10 em detalhe
+
+- Segunda tela do Gamecast, no lugar dos QBs e do campo: o relatório de lesões dos dois times (seção `injuries` do
+  summary da ESPN do jogo do Featured Team, achado no placar da rodada), agrupado por status e com a parte do corpo
+  em português. Placar e quadro da rodada continuam.
+- O operador troca entre "Campo" e "Lesionados" no `/control` (`PUT /api/control/screen`); a troca vai ao overlay
+  pelo WebSocket (mensagem `SCREEN`). Não é gravada: ao reiniciar, volta ao campo.
+- Titulares e inativos do dia ficaram de fora: o depth chart da ESPN não fecha 11 por lado e não é a escalação do dia.
 
 ## Fora do escopo, por enquanto
 

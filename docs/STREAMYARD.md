@@ -28,6 +28,10 @@ O que aparece, de cima para baixo (visual inspirado no Game Center da NFL.com, v
   "Rivais no quadro da rodada" do `/control`, e ficam gravados para as próximas lives. Com dois rivais no mesmo jogo,
   vale o melhor colocado na classificação da ESPN. Atualiza a cada minuto, mais ou menos.
 - Embaixo do quadro, posse, down & distance e posição da bola.
+- **Tela de lesionados**: no `/control`, em "Tela do Gamecast" (card do preview), "Lesionados" troca os QBs e o
+  campo pelo relatório de lesões da ESPN dos dois times (Fora, Duvidoso, Questionável, IR), com foto, posição e
+  lesão; "Campo" volta. Placar e quadro da rodada continuam. Vale em AUTO e em MANUAL; ao reiniciar o servidor,
+  volta para o campo. É o relatório da ESPN, não a lista oficial de inativos do dia.
 
 Timeouts, pontos por quarto e drive chart só aparecem com o jogo em andamento: no pré-jogo, no intervalo e no final
 eles somem, e é normal.

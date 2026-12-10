@@ -80,6 +80,12 @@ _Avoid_: override, source
 Uma fonte de dados de jogo (simulada ou real) que produz Game State.
 _Avoid_: API, adapter, feed
 
+### Telas
+
+**Tela de Lesionados**:
+A segunda tela do Gamecast, no lugar dos QBs e do campo: o relatório de lesões da ESPN dos dois times. O operador troca entre ela e o campo pelo painel.
+_Avoid_: inativos, IR (como nome da tela)
+
 ### Rodada
 
 **Quadro da Rodada**:

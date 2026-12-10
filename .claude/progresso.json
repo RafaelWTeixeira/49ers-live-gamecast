@@ -100,6 +100,11 @@
       "id": "1.9",
       "nome": "Quadro da rodada com Rivais",
       "status": "feito"
+    },
+    {
+      "id": "1.10",
+      "nome": "Tela de lesionados",
+      "status": "feito"
     }
   ],
   "fluxo": {
@@ -173,6 +178,16 @@
         "id": "rivais",
         "nome": "Rivais (/api/control/rivals)",
         "status": "feito"
+      },
+      {
+        "id": "lesoes",
+        "nome": "Relatório de lesões (/api/injuries)",
+        "status": "feito"
+      },
+      {
+        "id": "tela",
+        "nome": "Troca de tela (/api/control/screen)",
+        "status": "feito"
       }
     ],
     "arestas": [
@@ -235,6 +250,22 @@
       [
         "rivais",
         "ticker"
+      ],
+      [
+        "ticker",
+        "lesoes"
+      ],
+      [
+        "lesoes",
+        "overlay"
+      ],
+      [
+        "control",
+        "tela"
+      ],
+      [
+        "tela",
+        "ws"
       ]
     ]
   }

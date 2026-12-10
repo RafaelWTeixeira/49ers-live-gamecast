@@ -35,6 +35,8 @@ class LeagueTeam(BaseModel):
 
 
 class LeagueGame(BaseModel):
+    # Id do jogo na ESPN (o relatório de lesões busca o summary por ele).
+    event_id: str | None = None
     away: LeagueTeam
     home: LeagueTeam
     status: GameStatus
@@ -134,6 +136,7 @@ def to_league_games(scoreboard: Json) -> list[LeagueGame]:
             continue
         games.append(
             LeagueGame(
+                event_id=str(event["id"]) if event.get("id") else None,
                 away=_team(sides["away"], status),
                 home=_team(sides["home"], status),
                 status=status,

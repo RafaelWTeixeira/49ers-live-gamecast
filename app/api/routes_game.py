@@ -2,9 +2,16 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends
 
-from app.dependencies import FEATURED_TEAM, get_game_service, get_league_scores, get_rivals
+from app.dependencies import (
+    FEATURED_TEAM,
+    get_game_service,
+    get_injury_report,
+    get_league_scores,
+    get_rivals,
+)
 from app.models.game import GameState
 from app.services.game_service import GameService
+from app.services.injuries import InjuryReport, TeamInjuries
 from app.services.league_scores import LeagueGameView, LeagueScores
 from app.services.rivals import Rivals
 
@@ -23,3 +30,11 @@ async def get_league_games(
 ) -> list[LeagueGameView]:
     """Os outros jogos da rodada, com o Outlook para o Featured Team: o quadro do overlay."""
     return await scores.board(FEATURED_TEAM, rivals.teams)
+
+
+@router.get("/injuries")
+async def get_injuries(
+    report: Annotated[InjuryReport, Depends(get_injury_report)],
+) -> list[TeamInjuries]:
+    """Relatório de lesões do jogo do Featured Team: a tela de lesionados do overlay."""
+    return await report.teams()
