@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/static/css/events.css">
   <link rel="stylesheet" href="/static/css/league-board.css">
   <link rel="stylesheet" href="/static/css/injuries.css">
+  <link rel="stylesheet" href="/static/css/standings.css">
 
   <script type="module" src="/static/js/overlay.js"></script>
 </head>
@@ -165,6 +166,16 @@
           </header>
           <ul class="injury-list"></ul>
         </div>
+      </section>
+
+      <!-- Classificação: no lugar dos QBs e do campo, quando o operador escolhe no painel (standings.js). -->
+      <section class="standings" hidden>
+        <div class="standings-columns"></div>
+        <p class="standings-legend">
+          <span><b>x</b>classificado</span> · <span><b>y</b>campeão da divisão</span> ·
+          <span><b>z</b>folga na 1ª rodada</span> · <span><b>*</b>mando de campo nos playoffs</span> ·
+          eliminados apagados nas divisões
+        </p>
       </section>
 
       <!-- Quadro da rodada: os outros jogos, verde/vermelho pelos Rivais (league-board.js). -->

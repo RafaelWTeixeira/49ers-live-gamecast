@@ -83,6 +83,7 @@ def test_control_switches_the_overlay_screen_through_the_websocket(game_service)
 
     assert changed.json() == {"screen": "injuries"}
     assert pushed == {"type": "SCREEN", "screen": "injuries"}
+    assert client.put("/api/control/screen", json={"screen": "standings"}).status_code == 200
     assert client.put("/api/control/screen", json={"screen": "replay"}).status_code == 422
     assert screen._listeners == []
 

@@ -1,0 +1,281 @@
+/* ---------- Tela de classificação: no lugar dos QBs e do campo (standings.js) ---------- */
+
+.standings {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: injuries-in 400ms ease-out;
+}
+
+.standings[hidden] {
+  display: none;
+}
+
+.screen-standings .quarterbacks,
+.screen-standings .field-area,
+.screen-standings .situation {
+  display: none;
+}
+
+.standings-columns {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.standings-conference {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  border-top: 4px solid var(--conference-accent, var(--muted));
+  border-radius: 10px;
+}
+
+.standings-conference[data-conference="NFC"] {
+  --conference-accent: #3D7DD8;
+}
+
+.standings-conference[data-conference="AFC"] {
+  --conference-accent: #D8453D;
+}
+
+.standings-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 8px 20px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.standings-conference-name {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.standings-subtitle {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--conference-accent);
+}
+
+.standings-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 16px;
+  padding: 8px 16px 10px 20px;
+}
+
+.standings-playoffs,
+.standings-division-teams {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.standings-playoffs {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.standings-group {
+  padding: 4px 0 2px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.standings-group + .standings-row {
+  border-top: 0;
+}
+
+.standings-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.standings-row--featured {
+  background: rgba(230, 180, 60, 0.16);
+  box-shadow: inset 4px 0 0 var(--sf-gold);
+}
+
+.standings-seed {
+  width: 22px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  text-align: right;
+  color: var(--muted);
+}
+
+.standings-logo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.standings-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 19px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.standings-clincher {
+  padding: 0 6px;
+  margin-right: auto;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #1A1A1A;
+  background: var(--sf-gold);
+  border-radius: 4px;
+}
+
+.standings-clincher[hidden] {
+  display: none;
+}
+
+.standings-record {
+  min-width: 56px;
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.standings-game {
+  flex-shrink: 0;
+  width: 150px;
+  overflow: hidden;
+  padding: 2px 8px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  color: var(--muted);
+  border-radius: 5px;
+}
+
+.standings-game[data-state="live"] {
+  color: #1A1A1A;
+  background: #F2C230;
+}
+
+.standings-game[data-state="W"] {
+  color: #FFF;
+  background: rgba(31, 140, 59, 0.75);
+}
+
+.standings-game[data-state="L"] {
+  color: #FFF;
+  background: rgba(200, 30, 30, 0.7);
+}
+
+.standings-game[data-state="T"] {
+  color: #FFF;
+  background: #5A5A5A;
+}
+
+/* Divisões: 2×2 ao lado dos playoffs. */
+.standings-divisions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  align-content: start;
+  gap: 10px 12px;
+}
+
+.standings-division-name {
+  display: block;
+  padding: 4px 0 2px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.standings-division-team {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.standings-division-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.standings-division-abbr {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.standings-division-team .standings-record {
+  min-width: 0;
+  font-size: 17px;
+}
+
+.standings-row--out {
+  opacity: 0.4;
+}
+
+.standings-legend {
+  font-size: 15px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.standings-legend b {
+  padding: 0 5px;
+  margin-right: 4px;
+  font-family: var(--font-display);
+  color: #1A1A1A;
+  background: var(--sf-gold);
+  border-radius: 3px;
+}
+
+.standings-empty {
+  grid-column: 1 / -1;
+  align-self: center;
+  font-size: 24px;
+  color: var(--muted);
+  text-align: center;
+}

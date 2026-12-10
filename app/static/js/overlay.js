@@ -6,11 +6,13 @@ import { renderLastPlay } from "./last-play.js";
 import { startLeagueBoard } from "./league-board.js";
 import { renderQuarterbacks } from "./quarterbacks.js";
 import { renderScoreboard } from "./scoreboard.js";
+import { createStandingsScreen } from "./standings.js";
 import { connectGameUpdates } from "./websocket.js";
 
 const root = document.querySelector(".overlay");
 const events = createEventPresenter(root);
 const injuries = createInjuryScreen(root.querySelector(".injuries"));
+const standings = createStandingsScreen(root.querySelector(".standings"));
 let currentState = null;
 
 const CANVAS_WIDTH = 1920;
@@ -54,14 +56,20 @@ export function render(state) {
   injuries.setState(state);
 }
 
-// Campo ou lesionados, como o operador escolheu no painel.
+// Campo, lesionados ou classificação, como o operador escolheu no painel.
+const SCREENS = { injuries, standings };
+
 function showScreen(screen) {
-  const showInjuries = screen === "injuries";
-  root.classList.toggle("screen-injuries", showInjuries);
-  root.querySelector(".injuries").hidden = !showInjuries;
-  injuries.setVisible(showInjuries);
+  for (const [name, view] of Object.entries(SCREENS)) {
+    const visible = screen === name;
+    root.classList.toggle(`screen-${name}`, visible);
+    root.querySelector(`.${name}`).hidden = !visible;
+    view.setVisible(visible);
+  }
   // O campo volta a aparecer: o balão da última jogada precisa medir de novo.
-  if (!showInjuries && currentState) renderLastPlay(root.querySelector(".field-area"), currentState);
+  if (screen === "field" && currentState) {
+    renderLastPlay(root.querySelector(".field-area"), currentState);
+  }
 }
 
 // /overlay?demo repete as animações de todos os Game Events (ou ?demo=TOUCHDOWN, só uma),

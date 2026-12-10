@@ -48,3 +48,24 @@ def division_rivals(abbr: str) -> set[str]:
         if abbr in division:
             return set(division) - {abbr}
     return set()
+
+
+# Nome de cada divisão, na ordem de NFL_DIVISIONS.
+NFL_DIVISION_NAMES = (
+    "AFC East",
+    "AFC North",
+    "AFC South",
+    "AFC West",
+    "NFC East",
+    "NFC North",
+    "NFC South",
+    "NFC West",
+)
+
+
+def division_of(abbr: str) -> str | None:
+    """Nome da divisão do time ("NFC West"); None para uma sigla fora da NFL."""
+    for name, division in zip(NFL_DIVISION_NAMES, NFL_DIVISIONS, strict=True):
+        if abbr in division:
+            return name
+    return None

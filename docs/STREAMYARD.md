@@ -32,6 +32,10 @@ O que aparece, de cima para baixo (visual inspirado no Game Center da NFL.com, v
   campo pelo relatório de lesões da ESPN dos dois times (Fora, Duvidoso, Questionável, IR), com foto, posição e
   lesão; "Campo" volta. Placar e quadro da rodada continuam. Vale em AUTO e em MANUAL; ao reiniciar o servidor,
   volta para o campo. É o relatório da ESPN, não a lista oficial de inativos do dia.
+- **Tela de classificação**: "Classificação", no mesmo lugar, mostra AFC e NFC (a NFC à direita) com os seeds 1 a 7,
+  quem ainda está na briga e as quatro divisões. Cada time mostra o seu jogo da rodada: horário, placar ao vivo em
+  amarelo, vitória em verde e derrota em vermelho. Atualiza a cada 30 segundos; campanha e seeds mudam quando a ESPN
+  atualiza a classificação, alguns minutos depois do fim de cada jogo.
 
 Timeouts, pontos por quarto e drive chart só aparecem com o jogo em andamento: no pré-jogo, no intervalo e no final
 eles somem, e é normal.
