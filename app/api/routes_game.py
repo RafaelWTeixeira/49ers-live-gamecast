@@ -2,10 +2,11 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends
 
-from app.dependencies import get_game_service, get_league_scores
+from app.dependencies import FEATURED_TEAM, get_game_service, get_league_scores, get_rivals
 from app.models.game import GameState
 from app.services.game_service import GameService
-from app.services.league_scores import LeagueGame, LeagueScores
+from app.services.league_scores import LeagueGameView, LeagueScores
+from app.services.rivals import Rivals
 
 router = APIRouter(prefix="/api")
 
@@ -18,6 +19,7 @@ def get_game(service: Annotated[GameService, Depends(get_game_service)]) -> Game
 @router.get("/league-scores")
 async def get_league_games(
     scores: Annotated[LeagueScores, Depends(get_league_scores)],
-) -> list[LeagueGame]:
-    """Placar da rodada, para o letreiro do overlay."""
-    return await scores.games()
+    rivals: Annotated[Rivals, Depends(get_rivals)],
+) -> list[LeagueGameView]:
+    """Os outros jogos da rodada, com o Outlook para o Featured Team: o quadro do overlay."""
+    return await scores.board(FEATURED_TEAM, rivals.teams)

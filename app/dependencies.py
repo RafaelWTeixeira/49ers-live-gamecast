@@ -9,6 +9,7 @@ from app.providers.mock_provider import MockProvider
 from app.services.game_service import GameService
 from app.services.league_scores import LeagueScores
 from app.services.provider_sync import ProviderDelay, ProviderHealth
+from app.services.rivals import Rivals
 
 ROOT_DIR = Path(__file__).parent.parent
 MOCK_GAME_PATH = ROOT_DIR / "mock" / "game.json"
@@ -17,6 +18,8 @@ MOCK_PLAYS_PATH = ROOT_DIR / "mock" / "plays.json"
 DATA_DIR = Path(os.getenv("GAMECAST_DATA_DIR") or ROOT_DIR / "data")
 SNAPSHOT_PATH = DATA_DIR / "game_state.json"
 RECORDINGS_DIR = DATA_DIR / "recordings"
+# Rivais marcados no painel, além dos de divisão (app/services/rivals.py).
+RIVALS_PATH = DATA_DIR / "rivals.json"
 
 SYNC_INTERVAL_SECONDS = float(os.getenv("GAMECAST_SYNC_INTERVAL", "3"))
 # Atraso inicial do Provider, em segundos; o operador ajusta no painel (/control).
@@ -59,3 +62,8 @@ def get_provider_delay() -> ProviderDelay:
 @lru_cache
 def get_league_scores() -> LeagueScores:
     return LeagueScores(ESPN_LEAGUE)
+
+
+@lru_cache
+def get_rivals() -> Rivals:
+    return Rivals(FEATURED_TEAM, RIVALS_PATH)

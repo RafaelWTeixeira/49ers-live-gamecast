@@ -2,9 +2,9 @@ import { renderDriveChart } from "./drive-chart.js";
 import { createEventPresenter, EVENT_KINDS, eventPoints } from "./events.js";
 import { renderField } from "./field.js";
 import { renderLastPlay } from "./last-play.js";
+import { startLeagueBoard } from "./league-board.js";
 import { renderQuarterbacks } from "./quarterbacks.js";
 import { renderScoreboard } from "./scoreboard.js";
-import { startTicker } from "./ticker.js";
 import { connectGameUpdates } from "./websocket.js";
 
 const root = document.querySelector(".overlay");
@@ -78,7 +78,7 @@ function startDemo(only) {
 
 fitToWindow();
 addEventListener("resize", fitToWindow);
-startTicker(root.querySelector(".ticker"));
+startLeagueBoard(root.querySelector(".league-board"));
 
 const demo = new URLSearchParams(location.search).get("demo");
 if (demo !== null) startDemo(demo.toUpperCase() || null);

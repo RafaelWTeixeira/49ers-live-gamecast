@@ -10,6 +10,10 @@ Painel gráfico que acompanha jogos do San Francisco 49ers em tempo real, exibid
 O time em torno do qual o Gamecast é organizado: sempre o San Francisco 49ers. Ocupa a posição de destaque no layout, seja ele mandante ou visitante.
 _Avoid_: home team, our team, SF (como conceito)
 
+**Rival**:
+Um time que disputa algo com o Featured Team na temporada: título de divisão, seed ou wild card. Os da divisão são sempre Rivais; os demais o operador marca no painel.
+_Avoid_: concorrente, inimigo
+
 **Opponent**:
 O time que enfrenta o Featured Team no jogo exibido.
 _Avoid_: away team, adversário, visitor
@@ -75,3 +79,13 @@ _Avoid_: override, source
 **Provider**:
 Uma fonte de dados de jogo (simulada ou real) que produz Game State.
 _Avoid_: API, adapter, feed
+
+### Rodada
+
+**Quadro da Rodada**:
+Os outros jogos da semana da NFL, embaixo do campo, cada um numa caixa com os logos, o placar e a situação. O jogo do Featured Team não entra (já está no placar).
+_Avoid_: letreiro, ticker
+
+**Outlook**:
+O que o placar de um outro jogo significa para o Featured Team: bom (o Rival em campo está perdendo; caixa verde), ruim (o Rival está ganhando; vermelha) ou neutro (sem Rival, empatado ou antes do kickoff). Com dois Rivais no mesmo jogo, conta o melhor colocado na classificação.
+_Avoid_: favorável, torcida

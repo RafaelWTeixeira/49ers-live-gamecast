@@ -22,7 +22,12 @@ O que aparece, de cima para baixo (visual inspirado no Game Center da NFL.com, v
   vermelho. A jogada mais recente fica na altura da bola e as anteriores sobem (cabem as últimas 8).
 - **Última jogada**: um balão claro logo abaixo da bola, apontando para ela. Sem posse (pré-jogo, depois de um
   placar, intervalo, final), fica centralizado no alto do campo.
-- **Letreiro** com o placar da rodada da NFL e, embaixo, posse, down & distance e posição da bola.
+- **Quadro da rodada**: os outros jogos da semana numa linha de caixas (logos, placar e quarto/relógio; antes do
+  kickoff, dia e hora). Jogo com Rival do 49ers fica **verde** se o Rival está perdendo e **vermelho** se está
+  ganhando. Os rivais de divisão (NFC West) contam sempre; os que disputam seed ou wild card são marcados no card
+  "Rivais no quadro da rodada" do `/control`, e ficam gravados para as próximas lives. Com dois rivais no mesmo jogo,
+  vale o melhor colocado na classificação da ESPN. Atualiza a cada minuto, mais ou menos.
+- Embaixo do quadro, posse, down & distance e posição da bola.
 
 Timeouts, pontos por quarto e drive chart só aparecem com o jogo em andamento: no pré-jogo, no intervalo e no final
 eles somem, e é normal.

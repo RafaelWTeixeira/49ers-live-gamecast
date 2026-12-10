@@ -70,6 +70,7 @@ Painel gráfico ao vivo dos jogos do San Francisco 49ers para lives no YouTube: 
 | **1.6** | **Visual inspirado no Game Center da NFL.com: balão da última jogada e luz de estádio** | ✅ |
 | **1.7** | **Timeouts restantes e pontos por quarto no placar** | ✅ |
 | **1.8** | **Drive chart sobre o campo** | ✅ |
+| **1.9** | **Quadro da rodada com Rivais (verde/vermelho), no lugar do letreiro** | ✅ |
 
 O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MANUAL.
 
@@ -162,6 +163,19 @@ Primeira etapa do visual inspirado no Game Center da NFL.com (as de menor esfor�
   altura da bola e as anteriores sobem; cabem as últimas 8.
 - O balão da última jogada passou para baixo da bola, com a ponta para cima, para não cobrir o drive chart.
 - Só com o jogo ao vivo e só do Provider: no MANUAL sai do Game State.
+
+### 1.9 em detalhe
+
+- O letreiro rolando saiu; no lugar, embaixo do campo, uma linha de caixas com os outros jogos da rodada (sem o do
+  Featured Team): logos, placar e situação ("Q3 5:12", "INTERVALO", "FINAL"; antes do kickoff, dia e hora no fuso
+  de quem compartilha a tela). O overlay busca a cada 30 s; o backend guarda a ESPN em cache por 60 s.
+- Outlook de cada jogo para o Featured Team (`league_scores.outlook`): verde se o Rival está perdendo, vermelho se
+  está ganhando, neutro sem Rival, empatado ou antes do kickoff. Com dois Rivais, conta o melhor colocado na
+  classificação da ESPN (aproveitamento, depois seed da conferência).
+- Rivais: os da divisão do Featured Team sempre; os demais marcados no `/control` (`/api/control/rivals`), gravados em
+  `data/rivals.json`.
+- Para o campo não perder altura demais, os espaços verticais do overlay ficaram mais enxutos e o balão da última
+  jogada, mais largo (quebra menos linhas).
 
 ## Fora do escopo, por enquanto
 

@@ -44,9 +44,10 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  /* Espaços enxutos: o quadro da rodada embaixo do campo precisa de altura (league-board.css). */
+  gap: 16px;
   height: 100%;
-  padding: 36px 56px 44px;
+  padding: 28px 56px 30px;
   /* Luz de estádio atrás do campo, sobre o fundo escuro. */
   background:
     radial-gradient(ellipse 70% 45% at 50% 58%, rgba(120, 170, 230, 0.28), transparent 70%),
@@ -96,7 +97,7 @@ body {
   justify-content: center;
   gap: 32px;
   font-family: var(--font-display);
-  font-size: 58px;
+  font-size: 52px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -126,7 +127,7 @@ body {
   position: absolute;
   top: 14px;
   left: 50%;
-  width: 760px;
+  width: 900px;
   padding: 14px 24px 16px;
   color: #1A1A1A;
   background: linear-gradient(#FFFFFF, #E4E4E4);

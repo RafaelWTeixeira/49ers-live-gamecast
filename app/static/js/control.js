@@ -1,3 +1,4 @@
+import { logoUrl } from "./field.js";
 import { connectGameUpdates } from "./websocket.js";
 
 const STATUS_POLL_MS = 3000;
@@ -166,8 +167,10 @@ function checkFieldDirection(previous, state) {
 
 function onState(state) {
   checkFieldDirection(currentState, state);
+  const featuredChanged = currentState?.featured.abbr !== state.featured.abbr;
   currentState = state;
   renderTeams(state);
+  if (featuredChanged) renderRivals();
   // Não atropela o que o operador está digitando.
   if (!dirty) fillForm(state);
 }
@@ -298,6 +301,58 @@ document.querySelector('[data-action="field-check-ok"]').addEventListener("click
   bindOne("field-check").hidden = true;
 });
 
+// ---------- Rivais do quadro da rodada ----------
+
+const NFL_TEAMS = (
+  "ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX KC " +
+  "LV LAC LAR MIA MIN NE NO NYG NYJ PHI PIT SEA SF TB TEN WSH"
+).split(" ");
+
+const rivalGrid = bindOne("rival-grid");
+let rivals = null;
+
+function renderRivals() {
+  if (!rivals) return;
+  const featured = currentState?.featured.abbr;
+  rivalGrid.replaceChildren(
+    ...NFL_TEAMS.filter((abbr) => abbr !== featured).map((abbr) => {
+      const division = rivals.division.includes(abbr);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "rival";
+      button.dataset.team = abbr;
+      button.disabled = division;
+      button.title = division ? `${abbr}: rival de divisão (sempre conta)` : abbr;
+      button.setAttribute("aria-pressed", String(division || rivals.marked.includes(abbr)));
+      const logo = Object.assign(document.createElement("img"), { src: logoUrl(abbr), alt: "" });
+      button.append(logo, abbr);
+      return button;
+    }),
+  );
+}
+
+async function loadRivals() {
+  try {
+    rivals = await api("GET", "/api/control/rivals");
+    renderRivals();
+  } catch (error) {
+    console.error("Falha ao ler os rivais:", error);
+  }
+}
+
+rivalGrid.addEventListener("click", (click) => {
+  const button = click.target.closest("[data-team]");
+  if (!button || button.disabled || !rivals) return;
+  const abbr = button.dataset.team;
+  const marked = rivals.marked.includes(abbr)
+    ? rivals.marked.filter((team) => team !== abbr)
+    : [...rivals.marked, abbr];
+  run(async () => {
+    rivals = await api("PUT", "/api/control/rivals", { marked });
+    renderRivals();
+  }, marked.includes(abbr) ? `${abbr} marcado como rival.` : `${abbr} não é mais rival.`);
+});
+
 // ---------- Início ----------
 
 const connectionPill = document.querySelector('[data-status="connection"]');
@@ -313,3 +368,4 @@ connectGameUpdates({
 
 refreshControl();
 setInterval(refreshControl, STATUS_POLL_MS);
+loadRivals();
