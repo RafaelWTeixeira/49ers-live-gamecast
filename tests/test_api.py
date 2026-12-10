@@ -1,12 +1,13 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app.dependencies import MOCK_GAME_PATH, get_game_service
+from app.dependencies import MOCK_GAME_PATH, get_game_service, get_overlay_screen
 from app.main import ASSETS_PREFIX, app, asset_version
 from app.models.event import GameEvent, GameEventKind
 from app.models.game import GameState
 from app.models.team import Team
 from app.services.game_service import GameService
+from app.services.screen import OverlayScreen
 
 client = TestClient(app)
 
@@ -50,6 +51,7 @@ def test_websocket_sends_current_state_then_changes_and_events(game_service):
 
     with client.websocket_connect("/ws/game") as ws:
         first = ws.receive_json()
+        assert ws.receive_json() == {"type": "SCREEN", "screen": "field"}
         game_service.update(scored, [GameEvent(kind=GameEventKind.FIELD_GOAL, side="featured")])
         second = ws.receive_json()
         third = ws.receive_json()
@@ -67,6 +69,22 @@ def test_websocket_stops_listening_after_disconnect(game_service):
         ws.receive_json()
 
     assert game_service._listeners == []
+
+
+def test_control_switches_the_overlay_screen_through_the_websocket(game_service):
+    screen = OverlayScreen()
+    app.dependency_overrides[get_overlay_screen] = lambda: screen
+
+    with client.websocket_connect("/ws/game") as ws:
+        ws.receive_json()
+        assert ws.receive_json()["screen"] == "field"
+        changed = client.put("/api/control/screen", json={"screen": "injuries"})
+        pushed = ws.receive_json()
+
+    assert changed.json() == {"screen": "injuries"}
+    assert pushed == {"type": "SCREEN", "screen": "injuries"}
+    assert client.put("/api/control/screen", json={"screen": "replay"}).status_code == 422
+    assert screen._listeners == []
 
 
 def test_mock_initial_game_is_a_valid_game_state():

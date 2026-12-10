@@ -54,6 +54,10 @@ Serve para testar antes do jogo. Na live, use sempre "Abrir Gamecast".
   estiver do lado errado, clique em "Inverter lado do campo" (no card do preview).
   No 2º tempo aparece uma faixa amarela pedindo para conferir de novo:
   inverta se precisar ou clique em "Está certo".
+- LESIONADOS: no card do preview, em "Tela do Gamecast", clique em
+  "Lesionados" para mostrar o relatório de lesões dos dois times no lugar do
+  campo (bom para o pré-jogo e o intervalo). Clique em "Campo" para voltar.
+  Os dados são da ESPN e podem não ter os inativos do dia.
 - O Gamecast fica uns 30 a 60 segundos atrás da TV. É normal (vem da ESPN).
 
 

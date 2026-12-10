@@ -508,3 +508,18 @@ button:disabled {
   cursor: default;
   border-style: dashed;
 }
+
+/* ---------- Tela do Gamecast: campo ou lesionados ---------- */
+
+.screen-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: var(--muted);
+}
+
+.screen-switch button[aria-pressed="true"] {
+  color: #1A1A1A;
+  background: var(--sf-gold);
+}

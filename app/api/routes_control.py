@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 
 from app.dependencies import (
     get_game_service,
+    get_overlay_screen,
     get_provider,
     get_provider_delay,
     get_provider_health,
@@ -17,6 +18,7 @@ from app.providers.base import Provider
 from app.services.game_service import ControlModeError, GameService, NothingToUndoError
 from app.services.provider_sync import MAX_DELAY_SECONDS, ProviderDelay, ProviderHealth
 from app.services.rivals import Rivals
+from app.services.screen import OverlayScreen, Screen
 
 # Rotas async: rodam no mesmo event loop da sincronização, sem concorrência entre threads.
 router = APIRouter(prefix="/api/control")
@@ -26,6 +28,7 @@ Health = Annotated[ProviderHealth, Depends(get_provider_health)]
 ProviderDep = Annotated[Provider, Depends(get_provider)]
 Delay = Annotated[ProviderDelay, Depends(get_provider_delay)]
 RivalsDep = Annotated[Rivals, Depends(get_rivals)]
+ScreenDep = Annotated[OverlayScreen, Depends(get_overlay_screen)]
 
 
 class ModeChange(BaseModel):
@@ -34,6 +37,10 @@ class ModeChange(BaseModel):
 
 class DelayChange(BaseModel):
     seconds: float = Field(ge=0, le=MAX_DELAY_SECONDS)
+
+
+class ScreenChange(BaseModel):
+    screen: Screen
 
 
 class RivalsChange(BaseModel):
@@ -132,3 +139,15 @@ async def change_rivals(change: RivalsChange, rivals: RivalsDep) -> dict[str, li
     except ValueError as error:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(error)) from error
     return rivals_status(rivals)
+
+
+@router.get("/screen")
+async def get_screen(screen: ScreenDep) -> ScreenChange:
+    return ScreenChange(screen=screen.screen)
+
+
+@router.put("/screen")
+async def change_screen(change: ScreenChange, screen: ScreenDep) -> ScreenChange:
+    """Troca a tela do Gamecast entre o campo e os lesionados. Vale em AUTO e em MANUAL."""
+    screen.set(change.screen)
+    return ScreenChange(screen=screen.screen)

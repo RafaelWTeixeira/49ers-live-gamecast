@@ -197,6 +197,14 @@
           <!-- Vale em AUTO e em MANUAL: o lado do campo é escolha do operador (docs/adr/0006). -->
           <button type="button" class="secondary" data-action="flip-field">⇄ Inverter lado do campo</button>
         </div>
+        <!-- Tela do Gamecast no lugar dos QBs e do campo. Vale em AUTO e em MANUAL. -->
+        <div class="screen-row">
+          <span>Tela do Gamecast</span>
+          <div class="mode-switch screen-switch" role="group" aria-label="Tela do Gamecast">
+            <button type="button" data-screen="field">Campo</button>
+            <button type="button" data-screen="injuries">Lesionados</button>
+          </div>
+        </div>
         <div class="preview">
           <iframe src="/overlay" title="Preview do overlay" tabindex="-1"></iframe>
         </div>
