@@ -33,7 +33,9 @@ Numa live, com o jogo real da ESPN (ver [docs/STREAMYARD.md](docs/STREAMYARD.md)
 
 - `http://localhost:8000/` — health check
 - `http://localhost:8000/api/game` — Game State atual (JSON); `/docs` lista a API
-- `http://localhost:8000/control` — painel do operador: Control Mode (AUTO/MANUAL), edição do jogo, eventos, desfazer
+- `http://localhost:8000/control` — painel do operador: Control Mode (AUTO/MANUAL), edição do jogo, eventos, desfazer,
+  Rivais do quadro da rodada
+- `http://localhost:8000/api/league-scores` — os outros jogos da rodada, com o Outlook para o Featured Team
 - `ws://localhost:8000/ws/game` — envia o Game State ao conectar e, depois, cada mudança (`GAME_STATE`) e cada Game Event (`GAME_EVENT`)
 - `http://localhost:8000/overlay` — o Gamecast (16:9, se ajusta à janela), compartilhado como tela no StreamYard
   - `?demo` — repete as animações de todos os Game Events (`?demo=touchdown`, só uma); só para conferir
@@ -54,6 +56,8 @@ O Provider é escolhido por `GAMECAST_PROVIDER`:
 `GAMECAST_DELAY_SECONDS` é o atraso inicial entre o Provider e o Gamecast (segundos, padrão 0, até 120). O operador
 muda o atraso no painel durante a live; o valor do painel não é gravado e volta ao inicial quando o servidor reinicia.
 
+- Os Rivais marcados no painel (quadro da rodada) ficam em `data/rivals.json`; os da divisão do Featured Team entram
+  sempre.
 - Cada mudança grava um snapshot em `data/game_state.json` (Game State + Control Mode), recarregado ao reiniciar o servidor.
 - Em AUTO o Provider controla o jogo; em MANUAL, só o painel (ver `docs/adr/0002`). Sem snapshot, o modo inicial é
   `GAMECAST_CONTROL_MODE` (`AUTO` por padrão). Para uma live só com placar manual, use `GAMECAST_CONTROL_MODE=MANUAL`.

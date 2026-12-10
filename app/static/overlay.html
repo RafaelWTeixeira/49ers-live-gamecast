@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/static/css/quarterbacks.css">
   <link rel="stylesheet" href="/static/css/field.css">
   <link rel="stylesheet" href="/static/css/events.css">
-  <link rel="stylesheet" href="/static/css/ticker.css">
+  <link rel="stylesheet" href="/static/css/league-board.css">
 
   <script type="module" src="/static/js/overlay.js"></script>
 </head>
@@ -140,13 +140,8 @@
         </div>
       </div>
 
-      <!-- Placar da rodada, rolando da direita para a esquerda (ticker.js). -->
-      <div class="ticker" hidden>
-        <span class="ticker-label">Rodada NFL</span>
-        <div class="ticker-window">
-          <div class="ticker-track"></div>
-        </div>
-      </div>
+      <!-- Quadro da rodada: os outros jogos, verde/vermelho pelos Rivais (league-board.js). -->
+      <div class="league-board" hidden></div>
 
       <div class="situation">
         <span class="situation-possession" data-bind="possession"></span>

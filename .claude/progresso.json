@@ -95,6 +95,11 @@
       "id": "1.8",
       "nome": "Drive chart sobre o campo",
       "status": "feito"
+    },
+    {
+      "id": "1.9",
+      "nome": "Quadro da rodada com Rivais",
+      "status": "feito"
     }
   ],
   "fluxo": {
@@ -161,7 +166,12 @@
       },
       {
         "id": "ticker",
-        "nome": "Letreiro da rodada (/api/league-scores)",
+        "nome": "Quadro da rodada (/api/league-scores)",
+        "status": "feito"
+      },
+      {
+        "id": "rivais",
+        "nome": "Rivais (/api/control/rivals)",
         "status": "feito"
       }
     ],
@@ -217,6 +227,14 @@
       [
         "ticker",
         "overlay"
+      ],
+      [
+        "control",
+        "rivais"
+      ],
+      [
+        "rivais",
+        "ticker"
       ]
     ]
   }

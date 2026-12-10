@@ -8,6 +8,7 @@ from app.dependencies import (
     get_provider,
     get_provider_delay,
     get_provider_health,
+    get_rivals,
 )
 from app.models.control import ControlMode
 from app.models.event import GameEvent
@@ -15,6 +16,7 @@ from app.models.game import GameState
 from app.providers.base import Provider
 from app.services.game_service import ControlModeError, GameService, NothingToUndoError
 from app.services.provider_sync import MAX_DELAY_SECONDS, ProviderDelay, ProviderHealth
+from app.services.rivals import Rivals
 
 # Rotas async: rodam no mesmo event loop da sincronização, sem concorrência entre threads.
 router = APIRouter(prefix="/api/control")
@@ -23,6 +25,7 @@ Service = Annotated[GameService, Depends(get_game_service)]
 Health = Annotated[ProviderHealth, Depends(get_provider_health)]
 ProviderDep = Annotated[Provider, Depends(get_provider)]
 Delay = Annotated[ProviderDelay, Depends(get_provider_delay)]
+RivalsDep = Annotated[Rivals, Depends(get_rivals)]
 
 
 class ModeChange(BaseModel):
@@ -31,6 +34,14 @@ class ModeChange(BaseModel):
 
 class DelayChange(BaseModel):
     seconds: float = Field(ge=0, le=MAX_DELAY_SECONDS)
+
+
+class RivalsChange(BaseModel):
+    marked: list[str]
+
+
+def rivals_status(rivals: Rivals) -> dict[str, list[str]]:
+    return {"division": sorted(rivals.division), "marked": sorted(rivals.marked)}
 
 
 def control_status(
@@ -106,3 +117,18 @@ async def flip_field(service: Service) -> GameState:
     """Inverte a Field Direction, para casar com a TV. Vale em AUTO e em MANUAL (docs/adr/0006)."""
     service.flip_field_direction()
     return service.state
+
+
+@router.get("/rivals")
+async def get_rivals_list(rivals: RivalsDep) -> dict[str, list[str]]:
+    """Rivais do Featured Team: os de divisão (fixos) e os marcados pelo operador."""
+    return rivals_status(rivals)
+
+
+@router.put("/rivals")
+async def change_rivals(change: RivalsChange, rivals: RivalsDep) -> dict[str, list[str]]:
+    try:
+        rivals.set_marked(change.marked)
+    except ValueError as error:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(error)) from error
+    return rivals_status(rivals)

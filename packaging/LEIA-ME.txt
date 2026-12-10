@@ -2,7 +2,8 @@
 =======================================
 
 O Gamecast mostra placar (com timeouts e pontos por quarto), campo com o desenho
-das jogadas do drive, situação, última jogada, QBs e animações dos lances do jogo do 49ers. Ele roda neste computador e entra no StreamYard como compartilhamento
+das jogadas do drive, situação, última jogada, QBs, animações dos lances do jogo do 49ers
+e um quadro com os outros jogos da rodada. Ele roda neste computador e entra no StreamYard como compartilhamento
 de tela, ao lado das câmeras. Os dados vêm sozinhos da ESPN.
 
 
@@ -27,6 +28,11 @@ Precisa de internet. Para encerrar, feche a janela preta.
 - Ao lado do campo "Atraso" aparece "Sem atraso". Se o placar estiver
   adiantando a transmissão, digite os segundos, clique em "Aplicar" e
   confira "Atraso ativo". Se fechar e abrir o Gamecast, o atraso volta a 0.
+- RIVAIS (card "Rivais no quadro da rodada"): clique nos times que disputam
+  seed ou wild card com o 49ers nesta semana. Os da divisão (ARI, LAR, SEA)
+  já vêm marcados. No quadro embaixo do campo, o jogo de um rival fica VERDE
+  quando ele está perdendo e VERMELHO quando está ganhando. A escolha fica
+  gravada para as próximas lives; clique de novo para desmarcar.
 
 
 3. COLOCAR NO STREAMYARD

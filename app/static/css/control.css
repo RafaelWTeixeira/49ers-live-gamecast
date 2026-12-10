@@ -458,3 +458,53 @@ button:disabled {
 [hidden] {
   display: none !important;
 }
+
+/* ---------- Rivais do quadro da rodada ---------- */
+
+.card-hint {
+  margin: -8px 0 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.rival-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 6px;
+}
+
+.rival {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  font: 600 13px/1 "Inter", sans-serif;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.rival img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  opacity: 0.45;
+}
+
+.rival[aria-pressed="true"] {
+  color: var(--text);
+  background: rgba(170, 0, 0, 0.35);
+  border-color: var(--sf-red);
+}
+
+.rival[aria-pressed="true"] img {
+  opacity: 1;
+}
+
+/* Divisão: sempre rival, não dá para desmarcar. */
+.rival:disabled {
+  cursor: default;
+  border-style: dashed;
+}
