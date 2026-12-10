@@ -1,4 +1,5 @@
-"""Qual tela o Gamecast mostra no lugar dos QBs e do campo: o campo ou os lesionados.
+"""Qual tela o Gamecast mostra no lugar dos QBs e do campo: o campo, os lesionados ou a
+classificação.
 
 Escolha do operador no painel, nos dois Control Modes. Não é gravada: ao reiniciar o servidor,
 volta para o campo.
@@ -7,7 +8,7 @@ volta para o campo.
 from collections.abc import Callable
 from typing import Literal
 
-Screen = Literal["field", "injuries"]
+Screen = Literal["field", "injuries", "standings"]
 ScreenListener = Callable[[Screen], None]
 
 

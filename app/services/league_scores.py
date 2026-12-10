@@ -8,6 +8,7 @@ Cada jogo leva um Outlook para o Featured Team: com um Rival em campo, "good" se
 perdendo e "bad" se está ganhando (ver GLOSSARY.md).
 """
 
+import asyncio
 import logging
 import time
 from typing import Any, Literal
@@ -161,7 +162,10 @@ class LeagueScores:
         self._clock = clock
         self._games: list[LeagueGame] = []
         self._ranks: dict[str, Rank] = {}
+        self._standings: Json = {}
         self._fetched_at: float | None = None
+        # Pedidos ao mesmo tempo esperam a mesma busca, em vez de ler o cache ainda vazio.
+        self._lock = asyncio.Lock()
 
     async def games(self) -> list[LeagueGame]:
         await self._refresh()
@@ -176,7 +180,16 @@ class LeagueScores:
             if not game.has_team(featured)
         ]
 
+    async def standings(self) -> Json:
+        """A classificação da ESPN como veio (a última que deu certo); vazia sem resposta."""
+        await self._refresh()
+        return self._standings
+
     async def _refresh(self) -> None:
+        async with self._lock:
+            await self._fetch()
+
+    async def _fetch(self) -> None:
         now = self._clock()
         if self._fetched_at is not None and now - self._fetched_at < self._cache_seconds:
             return
@@ -194,6 +207,10 @@ class LeagueScores:
             try:
                 response = await client.get(f"{STANDINGS_URL}/{self._league}/standings")
                 response.raise_for_status()
-                self._ranks = to_ranks(response.json()) or self._ranks
+                standings = response.json()
+                ranks = to_ranks(standings)
+                if ranks:
+                    self._ranks = ranks
+                    self._standings = standings
             except (httpx2.HTTPError, ValueError):
                 logger.exception("Falha ao buscar a classificação na ESPN")

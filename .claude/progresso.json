@@ -105,6 +105,11 @@
       "id": "1.10",
       "nome": "Tela de lesionados",
       "status": "feito"
+    },
+    {
+      "id": "1.11",
+      "nome": "Tela de classificação",
+      "status": "feito"
     }
   ],
   "fluxo": {
@@ -188,6 +193,11 @@
         "id": "tela",
         "nome": "Troca de tela (/api/control/screen)",
         "status": "feito"
+      },
+      {
+        "id": "classificacao",
+        "nome": "Classificação (/api/standings)",
+        "status": "feito"
       }
     ],
     "arestas": [
@@ -266,6 +276,14 @@
       [
         "tela",
         "ws"
+      ],
+      [
+        "ticker",
+        "classificacao"
+      ],
+      [
+        "classificacao",
+        "overlay"
       ]
     ]
   }

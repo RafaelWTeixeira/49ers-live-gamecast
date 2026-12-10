@@ -161,3 +161,14 @@ def test_endpoint_returns_the_other_games_with_outlook():
     assert [g["status"] for g in body] == ["post", "in"]
     assert body[0]["home"] == {"abbr": "LAR", "name": "Rams", "score": 26, "winner": True}
     assert [g["outlook"] for g in body] == ["bad", "neutral"]
+
+
+def test_concurrent_requests_wait_for_the_same_fetch():
+    calls = []
+    scores = LeagueScores(transport=counting_transport(calls))
+
+    async def both():
+        return await asyncio.gather(scores.games(), scores.standings())
+
+    games, standings = asyncio.run(both())
+    assert len(games) == 3 and standings == STANDINGS and len(calls) == 2

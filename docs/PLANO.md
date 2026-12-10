@@ -72,6 +72,7 @@ Painel gráfico ao vivo dos jogos do San Francisco 49ers para lives no YouTube: 
 | **1.8** | **Drive chart sobre o campo** | ✅ |
 | **1.9** | **Quadro da rodada com Rivais (verde/vermelho), no lugar do letreiro** | ✅ |
 | **1.10** | **Tela de lesionados, trocada pelo operador no painel** | ✅ |
+| **1.11** | **Tela de classificação: AFC, NFC e panorama dos playoffs** | ✅ |
 
 O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MANUAL.
 
@@ -186,6 +187,18 @@ Primeira etapa do visual inspirado no Game Center da NFL.com (as de menor esfor�
 - O operador troca entre "Campo" e "Lesionados" no `/control` (`PUT /api/control/screen`); a troca vai ao overlay
   pelo WebSocket (mensagem `SCREEN`). Não é gravada: ao reiniciar, volta ao campo.
 - Titulares e inativos do dia ficaram de fora: o depth chart da ESPN não fecha 11 por lado e não é a escalação do dia.
+
+### 1.11 em detalhe
+
+- Terceira tela do Gamecast, na mesma troca da 1.10 ("Classificação" no `/control`): AFC e NFC lado a lado, a
+  conferência do Featured Team à direita. Em cada uma, os seeds 1 a 7 (líderes de divisão e wild cards), até
+  quatro times ainda na briga e as quatro divisões, com campanha e Clincher.
+- Vem da classificação da ESPN por conferência (já com os critérios de desempate), buscada junto com o placar da
+  rodada a cada minuto (`GET /api/standings`). A ordem por seed também dá a ordem dentro de cada divisão.
+- Cada time mostra o seu jogo da rodada: horário, placar ao vivo, V/D/E no final ou folga. Assim a tela muda assim
+  que um jogo termina, mesmo antes de a ESPN atualizar campanha e seeds (o que leva alguns minutos).
+- Buscas simultâneas no placar da rodada agora esperam a mesma resposta: antes, a primeira carga podia ler o cache
+  ainda vazio e mostrar "Classificação indisponível".
 
 ## Fora do escopo, por enquanto
 

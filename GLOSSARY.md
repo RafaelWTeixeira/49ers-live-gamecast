@@ -86,6 +86,13 @@ _Avoid_: API, adapter, feed
 A segunda tela do Gamecast, no lugar dos QBs e do campo: o relatório de lesões da ESPN dos dois times. O operador troca entre ela e o campo pelo painel.
 _Avoid_: inativos, IR (como nome da tela)
 
+**Tela de Classificação**:
+A terceira tela do Gamecast, no lugar dos QBs e do campo: AFC e NFC por seed, com os playoffs (líderes de divisão, wild cards e quem ainda está na briga) e as quatro divisões de cada conferência. Cada time mostra o seu jogo da rodada, que vai mudando conforme os jogos terminam.
+_Avoid_: tabela, ranking
+
+**Clincher**:
+A marca da ESPN para o que o time já garantiu: x classificado, y campeão da divisão, z folga na 1ª rodada dos playoffs, * mando de campo até o Super Bowl, e eliminado.
+
 ### Rodada
 
 **Quadro da Rodada**:

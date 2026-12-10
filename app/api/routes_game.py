@@ -14,6 +14,7 @@ from app.services.game_service import GameService
 from app.services.injuries import InjuryReport, TeamInjuries
 from app.services.league_scores import LeagueGameView, LeagueScores
 from app.services.rivals import Rivals
+from app.services.standings import Conference, to_conferences, with_week_games
 
 router = APIRouter(prefix="/api")
 
@@ -38,3 +39,12 @@ async def get_injuries(
 ) -> list[TeamInjuries]:
     """Relatório de lesões do jogo do Featured Team: a tela de lesionados do overlay."""
     return await report.teams()
+
+
+@router.get("/standings")
+async def get_standings(
+    scores: Annotated[LeagueScores, Depends(get_league_scores)],
+) -> list[Conference]:
+    """AFC e NFC por seed, cada time com o seu jogo da rodada: a tela de classificação."""
+    conferences = to_conferences(await scores.standings())
+    return with_week_games(conferences, await scores.games())

@@ -58,6 +58,9 @@ Serve para testar antes do jogo. Na live, use sempre "Abrir Gamecast".
   "Lesionados" para mostrar o relatório de lesões dos dois times no lugar do
   campo (bom para o pré-jogo e o intervalo). Clique em "Campo" para voltar.
   Os dados são da ESPN e podem não ter os inativos do dia.
+- CLASSIFICAÇÃO: no mesmo lugar, "Classificação" mostra AFC e NFC com o
+  panorama dos playoffs e as divisões. Cada time mostra o seu jogo da rodada
+  (ao vivo, vitória ou derrota) e a tela se atualiza sozinha a cada 30 segundos.
 - O Gamecast fica uns 30 a 60 segundos atrás da TV. É normal (vem da ESPN).
 
 
