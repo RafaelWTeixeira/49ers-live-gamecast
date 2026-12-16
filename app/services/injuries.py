@@ -5,6 +5,7 @@ ou é o GAMECAST_ESPN_EVENT, se houver. Fica em cache por alguns minutos: o rela
 vezes por dia.
 """
 
+import asyncio
 import logging
 import time
 from typing import Any, Literal
@@ -170,8 +171,15 @@ class InjuryReport:
         self._clock = clock
         self._teams: list[TeamInjuries] = []
         self._fetched_at: float | None = None
+        # Pedidos ao mesmo tempo (o preview do painel e a janela do StreamYard) esperam a mesma
+        # busca, em vez de ler o cache ainda vazio.
+        self._lock = asyncio.Lock()
 
     async def teams(self) -> list[TeamInjuries]:
+        async with self._lock:
+            return await self._fetch()
+
+    async def _fetch(self) -> list[TeamInjuries]:
         now = self._clock()
         if self._fetched_at is not None and now - self._fetched_at < self._cache_seconds:
             return self._teams
