@@ -48,6 +48,29 @@ class Drive(BaseModel):
     plays: list[DrivePlay] = Field(default_factory=list)
 
 
+class WinProbabilityPoint(BaseModel):
+    """A chance de vitória do Featured Team depois de uma jogada."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    # Segundos de jogo corridos até a jogada: 900 por quarto; a prorrogação começa em 3600.
+    elapsed: int = Field(ge=0)
+    featured: float = Field(ge=0, le=1)
+    # Quem pontuou nessa jogada e quantos pontos, para marcar no gráfico.
+    scoring_side: Side | None = None
+    points: int | None = None
+
+
+class WinProbability(BaseModel):
+    """Probabilidade de vitória da ESPN, do ponto de vista do Featured Team. Ver GLOSSARY.md."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    # Projeção da ESPN antes do kickoff.
+    pregame: float | None = Field(default=None, ge=0, le=1)
+    points: list[WinProbabilityPoint] = Field(default_factory=list)
+
+
 class GamePhase(StrEnum):
     PRE_GAME = "PRE_GAME"
     LIVE = "LIVE"
@@ -84,6 +107,8 @@ class GameState(BaseModel):
     last_play: Play | None = None
     # Só o Provider mantém e só com o jogo em andamento (o drive chart do Gamecast).
     drive: Drive | None = None
+    # Só o Provider mantém (a tela de probabilidade de vitória).
+    win_probability: WinProbability | None = None
 
     @model_validator(mode="after")
     def _possession_requires_a_complete_drive(self) -> Self:
@@ -106,12 +131,13 @@ class GameState(BaseModel):
 
     def without_provider_stats(self) -> "GameState":
         """Cópia sem o que só o Provider mantém: QBs (docs/adr/0004), timeouts, pontos por
-        quarto e o Drive. No MANUAL, congelados, enganariam."""
+        quarto, o Drive e a probabilidade de vitória. No MANUAL, congelados, enganariam."""
         cleared = {"quarterback": None, "timeouts": None, "linescores": []}
         return self.with_changes(
             featured=self.featured.model_copy(update=cleared),
             opponent=self.opponent.model_copy(update=cleared),
             drive=None,
+            win_probability=None,
         )
 
     def _period_start_directions(self) -> dict[str, FieldDirection]:

@@ -115,6 +115,11 @@
       "id": "1.12",
       "nome": "Tela de pré-jogo",
       "status": "feito"
+    },
+    {
+      "id": "1.13",
+      "nome": "Tela de probabilidade de vitória",
+      "status": "feito"
     }
   ],
   "fluxo": {
@@ -207,6 +212,11 @@
       {
         "id": "prejogo",
         "nome": "Pré-jogo (/api/pregame)",
+        "status": "feito"
+      },
+      {
+        "id": "probabilidade",
+        "nome": "Probabilidade de vitória (Game State)",
         "status": "feito"
       }
     ],
@@ -301,6 +311,14 @@
       ],
       [
         "prejogo",
+        "overlay"
+      ],
+      [
+        "espn",
+        "probabilidade"
+      ],
+      [
+        "probabilidade",
         "overlay"
       ]
     ]

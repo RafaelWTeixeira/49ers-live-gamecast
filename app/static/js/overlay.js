@@ -5,6 +5,7 @@ import { createInjuryScreen } from "./injuries.js";
 import { renderLastPlay } from "./last-play.js";
 import { startLeagueBoard } from "./league-board.js";
 import { createPregameScreen } from "./pregame.js";
+import { createProbabilityScreen } from "./probability.js";
 import { renderQuarterbacks } from "./quarterbacks.js";
 import { renderScoreboard } from "./scoreboard.js";
 import { createStandingsScreen } from "./standings.js";
@@ -15,6 +16,7 @@ const events = createEventPresenter(root);
 const injuries = createInjuryScreen(root.querySelector(".injuries"));
 const standings = createStandingsScreen(root.querySelector(".standings"));
 const pregame = createPregameScreen(root.querySelector(".pregame"));
+const probability = createProbabilityScreen(root.querySelector(".probability"));
 let currentState = null;
 
 const CANVAS_WIDTH = 1920;
@@ -57,10 +59,11 @@ export function render(state) {
   renderLastPlay(root.querySelector(".field-area"), state);
   injuries.setState(state);
   pregame.setState(state);
+  probability.setState(state);
 }
 
-// Campo, pré-jogo, lesionados ou classificação, como o operador escolheu no painel.
-const SCREENS = { pregame, injuries, standings };
+// Campo, pré-jogo, probabilidade, lesionados ou classificação, como o operador escolheu no painel.
+const SCREENS = { pregame, probability, injuries, standings };
 
 function showScreen(screen) {
   for (const [name, view] of Object.entries(SCREENS)) {

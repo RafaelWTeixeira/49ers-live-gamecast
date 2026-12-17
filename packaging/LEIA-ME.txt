@@ -58,6 +58,9 @@ Serve para testar antes do jogo. Na live, use sempre "Abrir Gamecast".
   campanha e os últimos 5 jogos de cada time e os números dos dois QBs na
   temporada. Bom antes do kickoff. Se o QB titular de um time não for o que
   aparece, escolha o certo em "QBs do pré-jogo", logo abaixo.
+- PROBABILIDADE: no mesmo lugar, "Probabilidade" mostra a chance de vitória
+  de cada time e o gráfico do jogo, com cada pontuação marcada. Bom no
+  intervalo e depois de uma virada. Só funciona no AUTO.
 - LESIONADOS: no card do preview, em "Tela do Gamecast", clique em
   "Lesionados" para mostrar o relatório de lesões dos dois times no lugar do
   campo (bom para o pré-jogo e o intervalo). Clique em "Campo" para voltar.

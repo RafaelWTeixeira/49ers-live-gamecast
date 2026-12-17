@@ -74,6 +74,7 @@ Painel gráfico ao vivo dos jogos do San Francisco 49ers para lives no YouTube: 
 | **1.10** | **Tela de lesionados, trocada pelo operador no painel** | ✅ |
 | **1.11** | **Tela de classificação: AFC, NFC e panorama dos playoffs** | ✅ |
 | **1.12** | **Tela de pré-jogo: estádio, clima, forma recente e os QBs na temporada** | ✅ |
+| **1.13** | **Tela de probabilidade de vitória, com o gráfico do jogo** | ✅ |
 
 O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MANUAL.
 
@@ -214,6 +215,18 @@ Primeira etapa do visual inspirado no Game Center da NFL.com (as de menor esfor�
   de cada time em "QBs do pré-jogo", no `/control` (`PUT /api/control/pregame-qb`); o overlay troca na hora, pela
   mensagem `PREGAME` do WebSocket. A escolha não é gravada: ao reiniciar o servidor, volta o líder em passes.
 - Números no formato americano ("3,149", "120.3"), como no card dos QBs do jogo.
+
+### 1.13 em detalhe
+
+- Quinta tela do Gamecast, na mesma troca da 1.10 ("Probabilidade" no `/control`): a chance de vitória de cada
+  time agora (número grande e barra dividida) e o gráfico do jogo inteiro, com o Featured Team em cima, as
+  divisões dos quartos (e da prorrogação, se houver) e um selo "+7", "+3" na jogada de cada pontuação.
+- Vem do summary que o Provider já busca (`winprobability`, cruzado com as jogadas para saber o quarto, o relógio
+  e quem pontuou) e entra no Game State (`win_probability`). Assim anda com o mesmo atraso do resto do Gamecast:
+  o gráfico nunca mostra uma jogada antes da TV. Antes do kickoff, mostra a projeção da ESPN (`predictor`).
+- Como os QBs e o drive chart, é do Provider: no MANUAL some.
+- Os marcadores de fim de quarto da ESPN vêm com placar 0-0; placar que desce é ignorado, senão a jogada seguinte
+  viraria uma pontuação falsa.
 
 ## Fora do escopo, por enquanto
 

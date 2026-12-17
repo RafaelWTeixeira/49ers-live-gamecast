@@ -33,6 +33,8 @@ from app.models.game import (
     GamePhase,
     GameState,
     Side,
+    WinProbability,
+    WinProbabilityPoint,
 )
 from app.models.play import Play
 from app.models.quarterback import QuarterbackStats
@@ -229,6 +231,88 @@ def all_plays(summary: Json) -> list[Json]:
     return [play for drive in found for play in drive.get("plays") or []]
 
 
+QUARTER_SECONDS = 900
+REGULATION_SECONDS = 4 * QUARTER_SECONDS
+OVERTIME_SECONDS = 600
+
+
+def _elapsed(play: Json) -> int | None:
+    """Segundos de jogo corridos até a jogada, pelo quarto e pelo relógio que sobra nele."""
+    period = (play.get("period") or {}).get("number")
+    clock = (play.get("clock") or {}).get("displayValue") or ""
+    match = re.fullmatch(r"(\d+):(\d{2})", clock.strip())
+    if not isinstance(period, int) or period < 1 or match is None:
+        return None
+    remaining = int(match[1]) * 60 + int(match[2])
+    if period <= 4:
+        return (period - 1) * QUARTER_SECONDS + max(QUARTER_SECONDS - remaining, 0)
+    start = REGULATION_SECONDS + (period - 5) * OVERTIME_SECONDS
+    return start + max(OVERTIME_SECONDS - remaining, 0)
+
+
+def _pregame_projection(summary: Json, matchup: Matchup) -> float | None:
+    predictor = summary.get("predictor") or {}
+    for key in ("homeTeam", "awayTeam"):
+        team = predictor.get(key) or {}
+        try:
+            projection = float(team["gameProjection"]) / 100
+        except (KeyError, TypeError, ValueError):
+            continue
+        if team.get("id") is not None and matchup.side_of(team["id"]) == "featured":
+            return min(max(projection, 0.0), 1.0)
+    return None
+
+
+def win_probability(summary: Json, matchup: Matchup) -> WinProbability | None:
+    """A série de probabilidade de vitória da ESPN, cruzada com as jogadas para saber quando
+    cada uma aconteceu e quem pontuou."""
+    plays = {str(play.get("id")): play for play in all_plays(summary)}
+    home = "featured" if matchup.featured_is_home else "opponent"
+    away = "opponent" if home == "featured" else "featured"
+    points: list[WinProbabilityPoint] = []
+    scores = (0, 0)
+    elapsed_before = 0
+    for entry in summary.get("winprobability") or []:
+        play = plays.get(str(entry.get("playId")))
+        elapsed = _elapsed(play) if play else None
+        try:
+            home_chance = float(entry["homeWinPercentage"])
+            tie_chance = float(entry.get("tiePercentage") or 0)
+        except (KeyError, TypeError, ValueError):
+            continue
+        if elapsed is None:
+            continue
+        featured = home_chance if home == "featured" else 1 - home_chance - tie_chance
+        # O relógio nunca volta: jogadas sem tempo corrido (penalidades, PATs) ficam no lugar.
+        elapsed = max(elapsed, elapsed_before)
+        elapsed_before = elapsed
+        scoring_side, scored = None, None
+        home_gain = away_gain = 0
+        # O placar depois da jogada: quem subiu, pontuou nela. Placar nunca desce: os marcadores
+        # de fim de quarto vêm com 0-0 e ficam de fora.
+        if play.get("homeScore") is not None and play.get("awayScore") is not None:
+            new_scores = (int(play["homeScore"]), int(play["awayScore"]))
+            if new_scores[0] >= scores[0] and new_scores[1] >= scores[1]:
+                home_gain, away_gain = new_scores[0] - scores[0], new_scores[1] - scores[1]
+                scores = new_scores
+        if home_gain > 0:
+            scoring_side, scored = home, home_gain
+        elif away_gain > 0:
+            scoring_side, scored = away, away_gain
+        points.append(
+            WinProbabilityPoint(
+                elapsed=elapsed,
+                featured=min(max(featured, 0.0), 1.0),
+                scoring_side=scoring_side,
+                points=scored,
+            )
+        )
+    pregame = _pregame_projection(summary, matchup)
+    if pregame is None and not points:
+        return None
+    return WinProbability(pregame=pregame, points=points)
+
+
 def _passing_line(labels: list[str], athlete: Json) -> QuarterbackStats | None:
     stats = dict(zip(labels, athlete.get("stats") or [], strict=False))
     try:
@@ -312,6 +396,7 @@ def to_game_state(competition: Json, summary: Json, featured_abbr: str) -> GameS
         home_team="featured" if matchup.featured_is_home else "opponent",
         last_play=_to_play(last_play) if phase != GamePhase.PRE_GAME else None,
         drive=current_drive(summary, matchup) if phase == GamePhase.LIVE else None,
+        win_probability=win_probability(summary, matchup),
         **(_drive(situation, matchup) if phase == GamePhase.LIVE else _drive({}, matchup)),
     )
 
