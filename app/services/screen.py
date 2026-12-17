@@ -1,5 +1,5 @@
 """Qual tela o Gamecast mostra no lugar dos QBs e do campo: o campo, o pré-jogo, a
-probabilidade de vitória, os lesionados ou a classificação.
+probabilidade de vitória, os destaques, os lesionados ou a classificação.
 
 Escolha do operador no painel, nos dois Control Modes. Não é gravada: ao reiniciar o servidor,
 volta para o campo.
@@ -8,7 +8,7 @@ volta para o campo.
 from collections.abc import Callable
 from typing import Literal
 
-Screen = Literal["field", "pregame", "probability", "injuries", "standings"]
+Screen = Literal["field", "pregame", "probability", "leaders", "injuries", "standings"]
 ScreenListener = Callable[[Screen], None]
 
 

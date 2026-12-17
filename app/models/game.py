@@ -131,8 +131,9 @@ class GameState(BaseModel):
 
     def without_provider_stats(self) -> "GameState":
         """Cópia sem o que só o Provider mantém: QBs (docs/adr/0004), timeouts, pontos por
-        quarto, o Drive e a probabilidade de vitória. No MANUAL, congelados, enganariam."""
-        cleared = {"quarterback": None, "timeouts": None, "linescores": []}
+        quarto, destaques, o Drive e a probabilidade de vitória. No MANUAL, congelados,
+        enganariam."""
+        cleared = {"quarterback": None, "timeouts": None, "linescores": [], "leaders": []}
         return self.with_changes(
             featured=self.featured.model_copy(update=cleared),
             opponent=self.opponent.model_copy(update=cleared),

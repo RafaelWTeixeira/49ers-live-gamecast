@@ -120,6 +120,11 @@
       "id": "1.13",
       "nome": "Tela de probabilidade de vitória",
       "status": "feito"
+    },
+    {
+      "id": "1.14",
+      "nome": "Tela de destaques",
+      "status": "feito"
     }
   ],
   "fluxo": {
@@ -217,6 +222,11 @@
       {
         "id": "probabilidade",
         "nome": "Probabilidade de vitória (Game State)",
+        "status": "feito"
+      },
+      {
+        "id": "destaques",
+        "nome": "Destaques (Game State)",
         "status": "feito"
       }
     ],
@@ -319,6 +329,14 @@
       ],
       [
         "probabilidade",
+        "overlay"
+      ],
+      [
+        "espn",
+        "destaques"
+      ],
+      [
+        "destaques",
         "overlay"
       ]
     ]

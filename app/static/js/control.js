@@ -307,6 +307,7 @@ const SCREEN_NAMES = {
   field: "Campo",
   pregame: "Pré-jogo",
   probability: "Probabilidade de vitória",
+  leaders: "Destaques",
   injuries: "Lesionados",
   standings: "Classificação",
 };

@@ -35,6 +35,9 @@ O que aparece, de cima para baixo (visual inspirado no Game Center da NFL.com, v
 - **Tela de probabilidade de vitória**: "Probabilidade", no mesmo lugar, mostra a chance de vitória de cada time
   (da ESPN) e o gráfico do jogo inteiro, com um selo em cada pontuação. Antes do kickoff, mostra a projeção da ESPN.
   Anda com o mesmo atraso do Gamecast e some no MANUAL.
+- **Tela de destaques**: "Destaques", no mesmo lugar, mostra o líder de cada time em passe, corrida, recepção,
+  sacks e tackles, frente a frente. Antes do kickoff, os líderes da temporada; no jogo, os do jogo, com o mesmo
+  atraso do Gamecast. Some no MANUAL.
 - **Tela de lesionados**: no `/control`, em "Tela do Gamecast" (card do preview), "Lesionados" troca os QBs e o
   campo pelo relatório de lesões da ESPN dos dois times (Fora, Duvidoso, Questionável, IR), com foto, posição e
   lesão; "Campo" volta. Placar e quadro da rodada continuam. Vale em AUTO e em MANUAL; ao reiniciar o servidor,

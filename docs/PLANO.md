@@ -75,6 +75,7 @@ Painel gráfico ao vivo dos jogos do San Francisco 49ers para lives no YouTube: 
 | **1.11** | **Tela de classificação: AFC, NFC e panorama dos playoffs** | ✅ |
 | **1.12** | **Tela de pré-jogo: estádio, clima, forma recente e os QBs na temporada** | ✅ |
 | **1.13** | **Tela de probabilidade de vitória, com o gráfico do jogo** | ✅ |
+| **1.14** | **Tela de destaques: os líderes de cada time, frente a frente** | ✅ |
 
 O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MANUAL.
 
@@ -227,6 +228,16 @@ Primeira etapa do visual inspirado no Game Center da NFL.com (as de menor esfor�
 - Como os QBs e o drive chart, é do Provider: no MANUAL some.
 - Os marcadores de fim de quarto da ESPN vêm com placar 0-0; placar que desce é ignorado, senão a jogada seguinte
   viraria uma pontuação falsa.
+
+### 1.14 em detalhe
+
+- Sexta tela do Gamecast, na mesma troca da 1.10 ("Destaques" no `/control`): uma linha por categoria (passe,
+  corrida, recepção, sacks, tackles), com o líder de cada time frente a frente (foto, posição, número e a linha
+  de estatísticas). O maior número da linha fica em dourado.
+- Vem de `leaders` no summary que o Provider já busca e entra no Game State (`Team.leaders`): no jogo, anda com o
+  mesmo atraso do Gamecast. Antes do kickoff a ESPN manda os líderes da temporada, e a tela diz "Destaques da
+  temporada"; com a bola rolando, "Destaques do jogo".
+- Linhas traduzidas ("16 CAR" vira "16 corridas"), números no formato americano. Como os QBs, some no MANUAL.
 
 ## Fora do escopo, por enquanto
 

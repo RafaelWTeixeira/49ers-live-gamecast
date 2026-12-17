@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="/static/css/league-board.css">
   <link rel="stylesheet" href="/static/css/pregame.css">
   <link rel="stylesheet" href="/static/css/probability.css">
+  <link rel="stylesheet" href="/static/css/leaders.css">
   <link rel="stylesheet" href="/static/css/injuries.css">
   <link rel="stylesheet" href="/static/css/standings.css">
 
@@ -219,6 +220,23 @@
           <span class="probability-axis probability-axis--opponent" data-bind="opponent-axis"></span>
           <p class="probability-empty" data-bind="empty" hidden></p>
         </div>
+      </section>
+
+      <!-- Destaques: no lugar dos QBs e do campo, quando o operador escolhe no painel (leaders.js).
+           Vem do Game State: no jogo, com o mesmo atraso do Gamecast; antes do kickoff, a temporada. -->
+      <section class="leaders" hidden>
+        <header class="leaders-header">
+          <div class="leaders-team" data-leaders-team="opponent">
+            <img class="team-logo leaders-logo" data-bind="logo" alt="">
+            <span class="leaders-team-name" data-bind="name"></span>
+          </div>
+          <span class="leaders-title" data-bind="title"></span>
+          <div class="leaders-team" data-leaders-team="featured">
+            <img class="team-logo leaders-logo" data-bind="logo" alt="">
+            <span class="leaders-team-name" data-bind="name"></span>
+          </div>
+        </header>
+        <div class="leaders-rows"></div>
       </section>
 
       <!-- Lesionados: no lugar dos QBs e do campo, quando o operador escolhe no painel (injuries.js). -->
