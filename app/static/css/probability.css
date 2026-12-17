@@ -1,0 +1,251 @@
+/* ---------- Tela de probabilidade de vitória: no lugar dos QBs e do campo (probability.js) ---------- */
+
+.probability {
+  --featured-color: var(--sf-red);
+  --opponent-color: var(--opp-secondary);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 28px 22px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  animation: probability-in 400ms ease-out;
+}
+
+.probability[hidden] {
+  display: none;
+}
+
+@keyframes probability-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Com a tela de probabilidade, somem os QBs, o campo e a situação; ficam placar e quadro da rodada. */
+.screen-probability .quarterbacks,
+.screen-probability .field-area,
+.screen-probability .situation {
+  display: none;
+}
+
+/* ---------- Chance de cada time agora ---------- */
+
+.probability-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.probability-team {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+.probability-team[data-probability-team="featured"] {
+  flex-direction: row-reverse;
+}
+
+.probability-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.probability-team-name {
+  overflow: hidden;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.probability-percent {
+  margin-inline: auto 0;
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.probability-team[data-probability-team="featured"] .probability-percent {
+  margin-inline: 0 auto;
+  color: var(--sf-gold);
+}
+
+.probability-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--sf-gold);
+}
+
+.probability-note {
+  font-family: var(--font-body);
+  font-size: 18px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+/* Barra dividida: a parte de cada time é a chance dele. */
+.probability-bar {
+  display: flex;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 7px;
+}
+
+.probability-bar-opponent {
+  flex: calc(1 - var(--featured-share));
+  background: var(--opponent-color);
+  transition: flex 600ms ease;
+}
+
+.probability-bar-featured {
+  flex: var(--featured-share);
+  background: var(--featured-color);
+  transition: flex 600ms ease;
+}
+
+.probability.is-empty .probability-bar {
+  opacity: 0.25;
+}
+
+/* ---------- Gráfico do jogo ---------- */
+
+.probability-chart {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  /* Espaço embaixo para os nomes dos quartos. */
+  margin-bottom: 30px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+}
+
+.probability-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.probability-svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.probability-midline {
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+}
+
+.probability-period-line {
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1.5;
+}
+
+.probability-area--featured {
+  fill: var(--featured-color);
+  opacity: 0.45;
+}
+
+.probability-area--opponent {
+  fill: var(--opponent-color);
+  opacity: 0.45;
+}
+
+.probability-line {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.probability-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.probability-period {
+  position: absolute;
+  top: calc(100% + 4px);
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.probability-score {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 1px 7px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  /* Contorno escuro: o texto branco precisa aparecer até sobre cores claras (amarelo dos Rams). */
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.9), 0 0 1px #000;
+  border: 2px solid var(--white);
+  border-radius: 10px;
+}
+
+.probability-score[data-side="featured"] {
+  background: var(--featured-color);
+}
+
+.probability-score[data-side="opponent"] {
+  background: var(--opponent-color);
+}
+
+/* Qual metade é de quem: o Featured Team em cima. */
+.probability-axis {
+  position: absolute;
+  left: 12px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.probability-axis--featured {
+  top: 8px;
+}
+
+.probability-axis--opponent {
+  bottom: 8px;
+}
+
+.probability-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-size: 24px;
+  color: var(--muted);
+}
+
+.probability-empty[hidden] {
+  display: none;
+}

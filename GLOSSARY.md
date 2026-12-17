@@ -90,6 +90,10 @@ _Avoid_: inativos, IR (como nome da tela)
 Uma tela do Gamecast no lugar dos QBs e do campo: kickoff, estádio e clima, e de cada time a campanha, os últimos 5 jogos e o QB na temporada (o líder do time em jardas de passe, ou o QB que o operador escolher no painel). O operador troca de tela pelo painel.
 _Avoid_: preview (já é o card do painel)
 
+**Tela de Probabilidade de Vitória**:
+Uma tela do Gamecast no lugar dos QBs e do campo: a chance de vitória de cada time segundo a ESPN e o gráfico dela no jogo inteiro, do ponto de vista do Featured Team. Antes do kickoff, a projeção da ESPN. Só o Provider mantém (some no MANUAL).
+_Avoid_: odds, aposta
+
 **Tela de Classificação**:
 A terceira tela do Gamecast, no lugar dos QBs e do campo: AFC e NFC por seed, com os playoffs (líderes de divisão, wild cards e quem ainda está na briga) e as quatro divisões de cada conferência. Cada time mostra o seu jogo da rodada, que vai mudando conforme os jogos terminam.
 _Avoid_: tabela, ranking

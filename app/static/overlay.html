@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/static/css/events.css">
   <link rel="stylesheet" href="/static/css/league-board.css">
   <link rel="stylesheet" href="/static/css/pregame.css">
+  <link rel="stylesheet" href="/static/css/probability.css">
   <link rel="stylesheet" href="/static/css/injuries.css">
   <link rel="stylesheet" href="/static/css/standings.css">
 
@@ -175,6 +176,48 @@
             <ol class="pregame-games"></ol>
           </div>
         </div>
+        </div>
+      </section>
+
+      <!-- Probabilidade de vitória: no lugar dos QBs e do campo, quando o operador escolhe no painel
+           (probability.js). Vem do Game State, com o mesmo atraso do resto do Gamecast. -->
+      <section class="probability" hidden>
+        <div class="probability-header">
+          <div class="probability-team" data-probability-team="opponent">
+            <img class="team-logo probability-logo" data-bind="logo" alt="">
+            <span class="probability-team-name" data-bind="name"></span>
+            <span class="probability-percent" data-bind="percent"></span>
+          </div>
+          <div class="probability-title">
+            <span>Probabilidade de vitória</span>
+            <span class="probability-note" data-bind="note"></span>
+          </div>
+          <div class="probability-team" data-probability-team="featured">
+            <img class="team-logo probability-logo" data-bind="logo" alt="">
+            <span class="probability-team-name" data-bind="name"></span>
+            <span class="probability-percent" data-bind="percent"></span>
+          </div>
+        </div>
+        <div class="probability-bar">
+          <span class="probability-bar-opponent"></span>
+          <span class="probability-bar-featured"></span>
+        </div>
+        <div class="probability-chart">
+          <svg class="probability-svg" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <clipPath id="probability-top"><rect x="0" y="0" width="1000" height="50"></rect></clipPath>
+              <clipPath id="probability-bottom"><rect x="0" y="50" width="1000" height="50"></rect></clipPath>
+            </defs>
+            <g class="probability-grid"></g>
+            <line class="probability-midline" x1="0" y1="50" x2="1000" y2="50"></line>
+            <path class="probability-area probability-area--featured" clip-path="url(#probability-top)"></path>
+            <path class="probability-area probability-area--opponent" clip-path="url(#probability-bottom)"></path>
+            <path class="probability-line"></path>
+          </svg>
+          <div class="probability-marks"></div>
+          <span class="probability-axis probability-axis--featured" data-bind="featured-axis"></span>
+          <span class="probability-axis probability-axis--opponent" data-bind="opponent-axis"></span>
+          <p class="probability-empty" data-bind="empty" hidden></p>
         </div>
       </section>
 

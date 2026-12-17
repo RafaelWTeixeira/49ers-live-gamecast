@@ -306,6 +306,7 @@ document.querySelector('[data-action="field-check-ok"]').addEventListener("click
 const SCREEN_NAMES = {
   field: "Campo",
   pregame: "Pré-jogo",
+  probability: "Probabilidade de vitória",
   injuries: "Lesionados",
   standings: "Classificação",
 };

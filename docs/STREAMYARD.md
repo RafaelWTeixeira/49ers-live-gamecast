@@ -32,6 +32,9 @@ O que aparece, de cima para baixo (visual inspirado no Game Center da NFL.com, v
   campanha, o QB na temporada e os últimos 5 jogos. Atualiza a cada 2 minutos. O QB de cada time começa como o
   líder em jardas de passe; se o titular for outro, troque em "QBs do pré-jogo", logo abaixo, e o Gamecast muda na
   hora. Ao reiniciar o servidor, volta o líder em passes.
+- **Tela de probabilidade de vitória**: "Probabilidade", no mesmo lugar, mostra a chance de vitória de cada time
+  (da ESPN) e o gráfico do jogo inteiro, com um selo em cada pontuação. Antes do kickoff, mostra a projeção da ESPN.
+  Anda com o mesmo atraso do Gamecast e some no MANUAL.
 - **Tela de lesionados**: no `/control`, em "Tela do Gamecast" (card do preview), "Lesionados" troca os QBs e o
   campo pelo relatório de lesões da ESPN dos dois times (Fora, Duvidoso, Questionável, IR), com foto, posição e
   lesão; "Campo" volta. Placar e quadro da rodada continuam. Vale em AUTO e em MANUAL; ao reiniciar o servidor,
