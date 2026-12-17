@@ -94,6 +94,10 @@ _Avoid_: preview (já é o card do painel)
 Uma tela do Gamecast no lugar dos QBs e do campo: a chance de vitória de cada time segundo a ESPN e o gráfico dela no jogo inteiro, do ponto de vista do Featured Team. Antes do kickoff, a projeção da ESPN. Só o Provider mantém (some no MANUAL).
 _Avoid_: odds, aposta
 
+**Destaques**:
+O líder de cada time em passe, corrida, recepção, sacks e tackles, segundo a ESPN: no jogo ou, antes do kickoff, na temporada. A **Tela de Destaques** os mostra frente a frente, no lugar dos QBs e do campo. Só o Provider mantém (somem no MANUAL).
+_Avoid_: leaders, melhores
+
 **Tela de Classificação**:
 A terceira tela do Gamecast, no lugar dos QBs e do campo: AFC e NFC por seed, com os playoffs (líderes de divisão, wild cards e quem ainda está na briga) e as quatro divisões de cada conferência. Cada time mostra o seu jogo da rodada, que vai mudando conforme os jogos terminam.
 _Avoid_: tabela, ranking

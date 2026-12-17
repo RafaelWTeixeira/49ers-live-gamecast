@@ -36,6 +36,7 @@ from app.models.game import (
     WinProbability,
     WinProbabilityPoint,
 )
+from app.models.leader import LEADER_CATEGORIES, Leader, LeaderCategory
 from app.models.play import Play
 from app.models.quarterback import QuarterbackStats
 from app.models.team import Team
@@ -313,6 +314,65 @@ def win_probability(summary: Json, matchup: Matchup) -> WinProbability | None:
     return WinProbability(pregame=pregame, points=points)
 
 
+_LEADER_CATEGORIES: dict[str, LeaderCategory] = {
+    "passingYards": "passing",
+    "rushingYards": "rushing",
+    "receivingYards": "receiving",
+    "sacks": "sacks",
+    "totalTackles": "tackles",
+}
+
+_STAT_LABELS = {"YDS": "jardas", "SACKS": "sacks", "SACK": "sack", "TOT": "tackles"}
+_SINGULAR = {"jardas": "jarda", "sacks": "sack", "tackles": "tackle"}
+_DETAIL_WORDS = {"CAR": "corridas", "REC": "recepções", "SOLO": "solo"}
+
+
+def _detail(summary: str) -> str | None:
+    """ "16 CAR, 2 TD" vira "16 corridas, 2 TD"; TD e INT ficam como estão."""
+    detail = re.sub(r"\b[A-Z]+\b", lambda m: _DETAIL_WORDS.get(m[0], m[0]), summary.strip())
+    return detail or None
+
+
+def _leader(category: LeaderCategory, entry: Json) -> Leader | None:
+    athlete = entry.get("athlete") or {}
+    main = entry.get("mainStat") or {}
+    if not athlete.get("displayName") or main.get("value") in (None, ""):
+        return None
+    value = str(main["value"])
+    label = str(main.get("label") or "")
+    label = _STAT_LABELS.get(label.upper(), label.lower())
+    if value == "1":
+        label = _SINGULAR.get(label, label)
+    return Leader(
+        category=category,
+        name=athlete["displayName"],
+        position=(athlete.get("position") or {}).get("abbreviation"),
+        jersey=athlete.get("jersey"),
+        headshot=(athlete.get("headshot") or {}).get("href"),
+        value=value,
+        label=label,
+        detail=_detail(str(entry.get("summary") or "")),
+    )
+
+
+def team_leaders(summary: Json) -> dict[str, list[Leader]]:
+    """Os destaques de cada time, pelo id do time: no jogo ou, antes do kickoff, na temporada."""
+    by_team: dict[str, list[Leader]] = {}
+    for team in summary.get("leaders") or []:
+        team_id = (team.get("team") or {}).get("id")
+        if team_id is None:
+            continue
+        found: dict[LeaderCategory, Leader] = {}
+        for group in team.get("leaders") or []:
+            category = _LEADER_CATEGORIES.get(group.get("name") or "")
+            top = (group.get("leaders") or [None])[0]
+            leader = _leader(category, top) if category and top else None
+            if leader is not None:
+                found[category] = leader
+        by_team[str(team_id)] = [found[c] for c in LEADER_CATEGORIES if c in found]
+    return by_team
+
+
 def _passing_line(labels: list[str], athlete: Json) -> QuarterbackStats | None:
     stats = dict(zip(labels, athlete.get("stats") or [], strict=False))
     try:
@@ -360,7 +420,12 @@ def _timeouts(situation: Json, competitor: Json) -> int | None:
     return value if valid else None
 
 
-def _team(competitor: Json, quarterback: QuarterbackStats | None, situation: Json) -> Team:
+def _team(
+    competitor: Json,
+    quarterback: QuarterbackStats | None,
+    situation: Json,
+    leaders: list[Leader] | None = None,
+) -> Team:
     team = competitor["team"]
     return Team(
         abbr=team["abbreviation"],
@@ -371,18 +436,22 @@ def _team(competitor: Json, quarterback: QuarterbackStats | None, situation: Jso
         quarterback=quarterback,
         timeouts=_timeouts(situation, competitor),
         linescores=_linescores(competitor),
+        leaders=leaders or [],
     )
 
 
 def to_game_state(competition: Json, summary: Json, featured_abbr: str) -> GameState:
     matchup = find_matchup(competition, featured_abbr)
     passers = quarterbacks(summary)
+    leaders = team_leaders(summary)
     status = competition["status"]
     phase = _phase(status)
     situation = competition.get("situation") or {}
     live_situation = situation if phase == GamePhase.LIVE else {}
     teams = {
-        matchup.side_of(c["id"]): _team(c, passers.get(str(c["id"])), live_situation)
+        matchup.side_of(c["id"]): _team(
+            c, passers.get(str(c["id"])), live_situation, leaders.get(str(c["id"]))
+        )
         for c in competition["competitors"]
     }
     candidates = [situation.get("lastPlay"), *reversed(all_plays(summary))]

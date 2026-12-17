@@ -2,6 +2,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.models.leader import Leader
 from app.models.quarterback import QuarterbackStats
 
 HEX_COLOR = r"^#[0-9A-Fa-f]{6}$"
@@ -21,6 +22,8 @@ class Team(BaseModel):
     timeouts: int | None = Field(default=None, ge=0, le=3)
     # Pontos por período (Q1, Q2, Q3, Q4 e prorrogações), só dos que já começaram.
     linescores: list[Annotated[int, Field(ge=0)]] = Field(default_factory=list)
+    # Destaques do time (passe, corrida, recepção, sacks, tackles); só o Provider mantém.
+    leaders: list[Leader] = Field(default_factory=list)
 
 
 # Siglas da ESPN dos 32 times: o overlay procura o logo por elas (field.js, logoUrl).

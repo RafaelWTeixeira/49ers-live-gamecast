@@ -61,6 +61,9 @@ Serve para testar antes do jogo. Na live, use sempre "Abrir Gamecast".
 - PROBABILIDADE: no mesmo lugar, "Probabilidade" mostra a chance de vitória
   de cada time e o gráfico do jogo, com cada pontuação marcada. Bom no
   intervalo e depois de uma virada. Só funciona no AUTO.
+- DESTAQUES: no mesmo lugar, "Destaques" mostra o melhor de cada time em
+  passe, corrida, recepção, sacks e tackles. Antes do jogo, na temporada; com
+  a bola rolando, no jogo. Só funciona no AUTO.
 - LESIONADOS: no card do preview, em "Tela do Gamecast", clique em
   "Lesionados" para mostrar o relatório de lesões dos dois times no lugar do
   campo (bom para o pré-jogo e o intervalo). Clique em "Campo" para voltar.

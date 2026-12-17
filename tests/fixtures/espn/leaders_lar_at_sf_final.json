@@ -1,0 +1,300 @@
+{
+ "leaders": [
+  {
+   "team": {
+    "id": "25",
+    "abbreviation": "SF"
+   },
+   "leaders": [
+    {
+     "name": "passingYards",
+     "leaders": [
+      {
+       "displayValue": "20/28, 217 YDS, 2 TD",
+       "value": 217.0,
+       "mainStat": {
+        "value": "217",
+        "label": "YDS"
+       },
+       "summary": "20/28, 2 TD",
+       "athlete": {
+        "id": "4361741",
+        "displayName": "Brock Purdy",
+        "jersey": "13",
+        "position": {
+         "name": "Quarterback",
+         "displayName": "Quarterback",
+         "abbreviation": "QB"
+        },
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4361741.png",
+         "alt": "Brock Purdy"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "rushingYards",
+     "leaders": [
+      {
+       "displayValue": "16 CAR, 69 YDS",
+       "value": 69.0,
+       "mainStat": {
+        "value": "69",
+        "label": "YDS"
+       },
+       "summary": "16 CAR",
+       "athlete": {
+        "id": "3117251",
+        "displayName": "Christian McCaffrey",
+        "jersey": "23",
+        "position": {
+         "name": "Running Back",
+         "displayName": "Running Back",
+         "abbreviation": "RB"
+        },
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3117251.png",
+         "alt": "Christian McCaffrey"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "receivingYards",
+     "leaders": [
+      {
+       "displayValue": "6 REC, 80 YDS",
+       "value": 80.0,
+       "mainStat": {
+        "value": "80",
+        "label": "YDS"
+       },
+       "summary": "6 REC",
+       "athlete": {
+        "id": "3126486",
+        "displayName": "Deebo Samuel Sr.",
+        "jersey": "19",
+        "position": {
+         "name": "Wide Receiver",
+         "displayName": "Wide Receiver",
+         "abbreviation": "WR"
+        },
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3126486.png",
+         "alt": "Deebo Samuel Sr."
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "sacks",
+     "leaders": [
+      {
+       "displayValue": "1",
+       "value": 1.0,
+       "mainStat": {
+        "value": "1",
+        "label": "SACKS"
+       },
+       "summary": "",
+       "athlete": {
+        "id": "4035840",
+        "displayName": "Osa Odighizuwa",
+        "jersey": "92",
+        "position": {
+         "name": "Defensive Tackle",
+         "displayName": "Defensive Tackle",
+         "abbreviation": "DT"
+        },
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4035840.png",
+         "alt": "Osa Odighizuwa"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "totalTackles",
+     "leaders": [
+      {
+       "displayValue": "8",
+       "value": 8.0,
+       "mainStat": {
+        "value": "8",
+        "label": "TOT"
+       },
+       "summary": "5 SOLO",
+       "athlete": {
+        "id": "4693644",
+        "displayName": "Ji'Ayir Brown",
+        "jersey": "27",
+        "position": {
+         "name": "Safety",
+         "displayName": "Safety",
+         "abbreviation": "S"
+        },
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4693644.png",
+         "alt": "Ji'Ayir Brown"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "14",
+    "abbreviation": "LAR"
+   },
+   "leaders": [
+    {
+     "name": "passingYards",
+     "leaders": [
+      {
+       "displayValue": "20/34, 236 YDS, 2 INT",
+       "value": 236.0,
+       "mainStat": {
+        "value": "236",
+        "label": "YDS"
+       },
+       "summary": "20/34, 2 INT",
+       "athlete": {
+        "id": "12483",
+        "displayName": "Matthew Stafford",
+        "jersey": "9",
+        "position": {
+         "name": "Quarterback",
+         "displayName": "Quarterback",
+         "abbreviation": "QB"
+        },
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/12483.png",
+         "alt": "Matthew Stafford"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "rushingYards",
+     "leaders": [
+      {
+       "displayValue": "11 CAR, 93 YDS",
+       "value": 93.0,
+       "mainStat": {
+        "value": "93",
+        "label": "YDS"
+       },
+       "summary": "11 CAR",
+       "athlete": {
+        "id": "4429096",
+        "displayName": "Blake Corum",
+        "jersey": "24",
+        "position": {
+         "name": "Running Back",
+         "displayName": "Running Back",
+         "abbreviation": "RB"
+        },
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4429096.png",
+         "alt": "Blake Corum"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "receivingYards",
+     "leaders": [
+      {
+       "displayValue": "3 REC, 48 YDS",
+       "value": 48.0,
+       "mainStat": {
+        "value": "48",
+        "label": "YDS"
+       },
+       "summary": "3 REC",
+       "athlete": {
+        "id": "4360797",
+        "displayName": "Tutu Atwell",
+        "jersey": "8",
+        "position": {
+         "name": "Wide Receiver",
+         "displayName": "Wide Receiver",
+         "abbreviation": "WR"
+        },
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4360797.png",
+         "alt": "Tutu Atwell"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "sacks",
+     "leaders": [
+      {
+       "displayValue": "1",
+       "value": 1.0,
+       "mainStat": {
+        "value": "1",
+        "label": "SACKS"
+       },
+       "summary": "",
+       "athlete": {
+        "id": "4249128",
+        "displayName": "Quentin Lake",
+        "jersey": "37",
+        "position": {
+         "name": "Safety",
+         "displayName": "Safety",
+         "abbreviation": "S"
+        },
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4249128.png",
+         "alt": "Quentin Lake"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "totalTackles",
+     "leaders": [
+      {
+       "displayValue": "11",
+       "value": 11.0,
+       "mainStat": {
+        "value": "11",
+        "label": "TOT"
+       },
+       "summary": "9 SOLO",
+       "athlete": {
+        "id": "4242154",
+        "displayName": "Kam Curl",
+        "jersey": "3",
+        "position": {
+         "name": "Safety",
+         "displayName": "Safety",
+         "abbreviation": "S"
+        },
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4242154.png",
+         "alt": "Kam Curl"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
