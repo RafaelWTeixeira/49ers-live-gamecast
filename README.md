@@ -35,10 +35,11 @@ Numa live, com o jogo real da ESPN (ver [docs/STREAMYARD.md](docs/STREAMYARD.md)
 - `http://localhost:8000/api/game` — Game State atual (JSON); `/docs` lista a API
 - `http://localhost:8000/control` — painel do operador: Control Mode (AUTO/MANUAL), edição do jogo, eventos, desfazer,
   Rivais do quadro da rodada
+- `http://localhost:8000/api/pregame` — estádio, clima, últimos 5 jogos e os QBs na temporada (tela de pré-jogo); o QB de cada time se troca no `/control` (`PUT /api/control/pregame-qb`)
 - `http://localhost:8000/api/standings` — AFC e NFC por seed, cada time com o seu jogo da rodada (tela de classificação)
 - `http://localhost:8000/api/injuries` — relatório de lesões do jogo do Featured Team (tela de lesionados)
 - `http://localhost:8000/api/league-scores` — os outros jogos da rodada, com o Outlook para o Featured Team
-- `ws://localhost:8000/ws/game` — envia o Game State e a tela ao conectar e, depois, cada mudança (`GAME_STATE`), cada Game Event (`GAME_EVENT`) e cada troca de tela (`SCREEN`)
+- `ws://localhost:8000/ws/game` — envia o Game State e a tela ao conectar e, depois, cada mudança (`GAME_STATE`), cada Game Event (`GAME_EVENT`) e cada troca de tela (`SCREEN`) e cada troca de QB do pré-jogo (`PREGAME`)
 - `http://localhost:8000/overlay` — o Gamecast (16:9, se ajusta à janela), compartilhado como tela no StreamYard
   - `?demo` — repete as animações de todos os Game Events (`?demo=touchdown`, só uma); só para conferir
 

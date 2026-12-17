@@ -86,6 +86,10 @@ _Avoid_: API, adapter, feed
 A segunda tela do Gamecast, no lugar dos QBs e do campo: o relatório de lesões da ESPN dos dois times. O operador troca entre ela e o campo pelo painel.
 _Avoid_: inativos, IR (como nome da tela)
 
+**Tela de Pré-jogo**:
+Uma tela do Gamecast no lugar dos QBs e do campo: kickoff, estádio e clima, e de cada time a campanha, os últimos 5 jogos e o QB na temporada (o líder do time em jardas de passe, ou o QB que o operador escolher no painel). O operador troca de tela pelo painel.
+_Avoid_: preview (já é o card do painel)
+
 **Tela de Classificação**:
 A terceira tela do Gamecast, no lugar dos QBs e do campo: AFC e NFC por seed, com os playoffs (líderes de divisão, wild cards e quem ainda está na briga) e as quatro divisões de cada conferência. Cada time mostra o seu jogo da rodada, que vai mudando conforme os jogos terminam.
 _Avoid_: tabela, ranking

@@ -73,6 +73,7 @@ Painel gráfico ao vivo dos jogos do San Francisco 49ers para lives no YouTube: 
 | **1.9** | **Quadro da rodada com Rivais (verde/vermelho), no lugar do letreiro** | ✅ |
 | **1.10** | **Tela de lesionados, trocada pelo operador no painel** | ✅ |
 | **1.11** | **Tela de classificação: AFC, NFC e panorama dos playoffs** | ✅ |
+| **1.12** | **Tela de pré-jogo: estádio, clima, forma recente e os QBs na temporada** | ✅ |
 
 O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MANUAL.
 
@@ -199,6 +200,20 @@ Primeira etapa do visual inspirado no Game Center da NFL.com (as de menor esfor�
   que um jogo termina, mesmo antes de a ESPN atualizar campanha e seeds (o que leva alguns minutos).
 - Buscas simultâneas no placar da rodada agora esperam a mesma resposta: antes, a primeira carga podia ler o cache
   ainda vazio e mostrar "Classificação indisponível".
+
+### 1.12 em detalhe
+
+- Quarta tela do Gamecast, na mesma troca da 1.10 ("Pré-jogo" no `/control`). Em cima, kickoff, estádio e cidade,
+  gramado (natural ou sintético) e clima (°C, céu, chance de chuva e rajadas em km/h). Embaixo, cada time com a
+  campanha, o card do QB na temporada e os últimos 5 jogos (V/D, adversário, casa ou fora e placar).
+- Vem do summary da ESPN (`gameInfo`, `lastFiveGames`, `leaders` e a campanha do `header`), buscado a cada
+  5 minutos (`GET /api/pregame`). Os QBs de cada time vêm do elenco da ESPN (menos os do IR), cada um com os
+  números da temporada do overview do atleta (passes, aproveitamento, jardas, TD, INT, rating, corrida e últimos
+  5 jogos).
+- O card mostra o líder do time em jardas de passe. Se o titular for outro (lesão, troca), o operador escolhe o QB
+  de cada time em "QBs do pré-jogo", no `/control` (`PUT /api/control/pregame-qb`); o overlay troca na hora, pela
+  mensagem `PREGAME` do WebSocket. A escolha não é gravada: ao reiniciar o servidor, volta o líder em passes.
+- Números no formato americano ("3,149", "120.3"), como no card dos QBs do jogo.
 
 ## Fora do escopo, por enquanto
 

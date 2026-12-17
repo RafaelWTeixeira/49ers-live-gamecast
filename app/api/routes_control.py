@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 from app.dependencies import (
     get_game_service,
     get_overlay_screen,
+    get_pregame_report,
     get_provider,
     get_provider_delay,
     get_provider_health,
@@ -16,6 +17,7 @@ from app.models.event import GameEvent
 from app.models.game import GameState
 from app.providers.base import Provider
 from app.services.game_service import ControlModeError, GameService, NothingToUndoError
+from app.services.pregame import Pregame, PregameReport, UnknownQuarterbackError
 from app.services.provider_sync import MAX_DELAY_SECONDS, ProviderDelay, ProviderHealth
 from app.services.rivals import Rivals
 from app.services.screen import OverlayScreen, Screen
@@ -29,6 +31,7 @@ ProviderDep = Annotated[Provider, Depends(get_provider)]
 Delay = Annotated[ProviderDelay, Depends(get_provider_delay)]
 RivalsDep = Annotated[Rivals, Depends(get_rivals)]
 ScreenDep = Annotated[OverlayScreen, Depends(get_overlay_screen)]
+PregameDep = Annotated[PregameReport, Depends(get_pregame_report)]
 
 
 class ModeChange(BaseModel):
@@ -41,6 +44,11 @@ class DelayChange(BaseModel):
 
 class ScreenChange(BaseModel):
     screen: Screen
+
+
+class QuarterbackChoice(BaseModel):
+    abbr: str
+    athlete_id: str
 
 
 class RivalsChange(BaseModel):
@@ -148,6 +156,17 @@ async def get_screen(screen: ScreenDep) -> ScreenChange:
 
 @router.put("/screen")
 async def change_screen(change: ScreenChange, screen: ScreenDep) -> ScreenChange:
-    """Troca a tela do Gamecast entre o campo e os lesionados. Vale em AUTO e em MANUAL."""
+    """Troca a tela do Gamecast (campo, pré-jogo, lesionados, classificação). Vale em AUTO e em
+    MANUAL."""
     screen.set(change.screen)
     return ScreenChange(screen=screen.screen)
+
+
+@router.put("/pregame-qb")
+async def choose_pregame_quarterback(choice: QuarterbackChoice, report: PregameDep) -> Pregame:
+    """Troca o QB do card de um time na tela de pré-jogo. Não é gravado: ao reiniciar, volta o
+    líder do time em jardas de passe."""
+    try:
+        return await report.choose(choice.abbr, choice.athlete_id)
+    except UnknownQuarterbackError as error:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(error)) from error

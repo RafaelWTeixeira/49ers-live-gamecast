@@ -4,6 +4,7 @@ import { renderField } from "./field.js";
 import { createInjuryScreen } from "./injuries.js";
 import { renderLastPlay } from "./last-play.js";
 import { startLeagueBoard } from "./league-board.js";
+import { createPregameScreen } from "./pregame.js";
 import { renderQuarterbacks } from "./quarterbacks.js";
 import { renderScoreboard } from "./scoreboard.js";
 import { createStandingsScreen } from "./standings.js";
@@ -13,6 +14,7 @@ const root = document.querySelector(".overlay");
 const events = createEventPresenter(root);
 const injuries = createInjuryScreen(root.querySelector(".injuries"));
 const standings = createStandingsScreen(root.querySelector(".standings"));
+const pregame = createPregameScreen(root.querySelector(".pregame"));
 let currentState = null;
 
 const CANVAS_WIDTH = 1920;
@@ -54,10 +56,11 @@ export function render(state) {
   renderSituation(state);
   renderLastPlay(root.querySelector(".field-area"), state);
   injuries.setState(state);
+  pregame.setState(state);
 }
 
-// Campo, lesionados ou classificação, como o operador escolheu no painel.
-const SCREENS = { injuries, standings };
+// Campo, pré-jogo, lesionados ou classificação, como o operador escolheu no painel.
+const SCREENS = { pregame, injuries, standings };
 
 function showScreen(screen) {
   for (const [name, view] of Object.entries(SCREENS)) {
@@ -109,6 +112,8 @@ connectGameUpdates({
   onState: render,
   onEvent: (event) => events.show(event, currentState),
   onScreen: showScreen,
+  // O operador trocou um QB do pré-jogo no painel.
+  onPregame: () => pregame.reload(),
   onStatus: (status) => {
     if (status === "disconnected") console.warn("Gamecast desconectado; tentando reconectar…");
   },

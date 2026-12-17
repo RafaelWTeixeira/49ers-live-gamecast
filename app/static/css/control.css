@@ -523,3 +523,20 @@ button:disabled {
   color: #1A1A1A;
   background: var(--sf-gold);
 }
+
+/* ---------- QBs do pré-jogo ---------- */
+
+.pregame-qb-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.pregame-qb-choice select {
+  flex: 1;
+  min-width: 0;
+}

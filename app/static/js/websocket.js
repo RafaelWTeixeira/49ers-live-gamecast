@@ -3,7 +3,13 @@ const RETRY_MAX_MS = 5000;
 
 // Conecta ao backend e reconecta sozinho se a conexão cair (ex.: servidor reiniciado).
 // Ao (re)conectar, o backend envia o Game State e a tela atuais, então nada se perde.
-export function connectGameUpdates({ onState, onEvent, onScreen = () => {}, onStatus = () => {} }) {
+export function connectGameUpdates({
+  onState,
+  onEvent,
+  onScreen = () => {},
+  onPregame = () => {},
+  onStatus = () => {},
+}) {
   const url = `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws/game`;
   let retryMs = RETRY_START_MS;
 
@@ -20,6 +26,7 @@ export function connectGameUpdates({ onState, onEvent, onScreen = () => {}, onSt
       if (data.type === "GAME_STATE") onState(data.game);
       else if (data.type === "GAME_EVENT") onEvent(data.event);
       else if (data.type === "SCREEN") onScreen(data.screen);
+      else if (data.type === "PREGAME") onPregame();
     });
 
     socket.addEventListener("close", () => {

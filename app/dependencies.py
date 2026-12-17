@@ -9,6 +9,7 @@ from app.providers.mock_provider import MockProvider
 from app.services.game_service import GameService
 from app.services.injuries import InjuryReport
 from app.services.league_scores import LeagueScores
+from app.services.pregame import PregameReport
 from app.services.provider_sync import ProviderDelay, ProviderHealth
 from app.services.rivals import Rivals
 from app.services.screen import OverlayScreen
@@ -74,6 +75,11 @@ def get_rivals() -> Rivals:
 @lru_cache
 def get_injury_report() -> InjuryReport:
     return InjuryReport(FEATURED_TEAM, get_league_scores(), ESPN_LEAGUE, ESPN_EVENT)
+
+
+@lru_cache
+def get_pregame_report() -> PregameReport:
+    return PregameReport(FEATURED_TEAM, get_league_scores(), ESPN_LEAGUE, ESPN_EVENT)
 
 
 @lru_cache

@@ -7,12 +7,14 @@ from app.dependencies import (
     get_game_service,
     get_injury_report,
     get_league_scores,
+    get_pregame_report,
     get_rivals,
 )
 from app.models.game import GameState
 from app.services.game_service import GameService
 from app.services.injuries import InjuryReport, TeamInjuries
 from app.services.league_scores import LeagueGameView, LeagueScores
+from app.services.pregame import Pregame, PregameReport
 from app.services.rivals import Rivals
 from app.services.standings import Conference, to_conferences, with_week_games
 
@@ -48,3 +50,11 @@ async def get_standings(
     """AFC e NFC por seed, cada time com o seu jogo da rodada: a tela de classificação."""
     conferences = to_conferences(await scores.standings())
     return with_week_games(conferences, await scores.games())
+
+
+@router.get("/pregame")
+async def get_pregame(
+    report: Annotated[PregameReport, Depends(get_pregame_report)],
+) -> Pregame | None:
+    """Estádio, clima, forma recente e QBs na temporada: a tela de pré-jogo do overlay."""
+    return await report.pregame()
