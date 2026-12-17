@@ -202,9 +202,16 @@
           <span>Tela do Gamecast</span>
           <div class="mode-switch screen-switch" role="group" aria-label="Tela do Gamecast">
             <button type="button" data-screen="field">Campo</button>
+            <button type="button" data-screen="pregame">Pré-jogo</button>
             <button type="button" data-screen="injuries">Lesionados</button>
             <button type="button" data-screen="standings">Classificação</button>
           </div>
+        </div>
+        <!-- QB do card de cada time na tela de pré-jogo (padrão: o líder em jardas de passe). -->
+        <div class="screen-row pregame-qbs" data-bind="pregame-qbs">
+          <span>QBs do pré-jogo</span>
+          <label class="pregame-qb-choice"><span data-bind="pregame-qb-abbr"></span><select data-pregame-qb disabled></select></label>
+          <label class="pregame-qb-choice"><span data-bind="pregame-qb-abbr"></span><select data-pregame-qb disabled></select></label>
         </div>
         <div class="preview">
           <iframe src="/overlay" title="Preview do overlay" tabindex="-1"></iframe>

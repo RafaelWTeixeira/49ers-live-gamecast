@@ -1,0 +1,183 @@
+{
+ "team": {
+  "abbreviation": "SF"
+ },
+ "athletes": [
+  {
+   "position": "offense",
+   "items": [
+    {
+     "id": "4696044",
+     "displayName": "Kaelon Black",
+     "jersey": "26",
+     "position": {
+      "id": "9",
+      "name": "Running Back",
+      "displayName": "Running Back",
+      "abbreviation": "RB",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "headshot": {
+      "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4696044.png",
+      "alt": "Kaelon Black"
+     }
+    },
+    {
+     "id": "4685397",
+     "displayName": "Jordan James",
+     "jersey": "29",
+     "position": {
+      "id": "9",
+      "name": "Running Back",
+      "displayName": "Running Back",
+      "abbreviation": "RB",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "headshot": {
+      "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4685397.png",
+      "alt": "Jordan James"
+     }
+    },
+    {
+     "id": "4241464",
+     "displayName": "Mac Jones",
+     "jersey": "10",
+     "position": {
+      "id": "8",
+      "name": "Quarterback",
+      "displayName": "Quarterback",
+      "abbreviation": "QB",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "headshot": {
+      "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4241464.png",
+      "alt": "Mac Jones"
+     }
+    },
+    {
+     "id": "3117251",
+     "displayName": "Christian McCaffrey",
+     "jersey": "23",
+     "position": {
+      "id": "9",
+      "name": "Running Back",
+      "displayName": "Running Back",
+      "abbreviation": "RB",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "headshot": {
+      "href": "https://a.espncdn.com/i/headshots/nfl/players/full/3117251.png",
+      "alt": "Christian McCaffrey"
+     }
+    },
+    {
+     "id": "4361741",
+     "displayName": "Brock Purdy",
+     "jersey": "13",
+     "position": {
+      "id": "8",
+      "name": "Quarterback",
+      "displayName": "Quarterback",
+      "abbreviation": "QB",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "headshot": {
+      "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4361741.png",
+      "alt": "Brock Purdy"
+     }
+    }
+   ]
+  },
+  {
+   "position": "injuredReserveOrOut",
+   "items": [
+    {
+     "id": "4372561",
+     "displayName": "Isaac Guerendo",
+     "jersey": "31",
+     "position": {
+      "id": "9",
+      "name": "Running Back",
+      "displayName": "Running Back",
+      "abbreviation": "RB",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "headshot": {
+      "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4372561.png",
+      "alt": "Isaac Guerendo"
+     }
+    }
+   ]
+  },
+  {
+   "position": "practiceSquad",
+   "items": [
+    {
+     "id": "4430104",
+     "displayName": "Sincere McCormick",
+     "jersey": "35",
+     "position": {
+      "id": "9",
+      "name": "Running Back",
+      "displayName": "Running Back",
+      "abbreviation": "RB",
+      "leaf": true,
+      "parent": {
+       "id": "70",
+       "name": "Offense",
+       "displayName": "Offense",
+       "abbreviation": "OFF",
+       "leaf": false
+      }
+     },
+     "headshot": {
+      "href": "https://a.espncdn.com/i/headshots/nfl/players/full/4430104.png",
+      "alt": "Sincere McCormick"
+     }
+    }
+   ]
+  }
+ ]
+}

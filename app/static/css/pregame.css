@@ -1,0 +1,339 @@
+/* ---------- Tela de pré-jogo: no lugar dos QBs e do campo (pregame.js) ---------- */
+
+.pregame {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: pregame-in 400ms ease-out;
+}
+
+.pregame[hidden] {
+  display: none;
+}
+
+@keyframes pregame-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Com a tela de pré-jogo, somem os QBs, o campo e a situação; ficam placar e quadro da rodada. */
+.screen-pregame .quarterbacks,
+.screen-pregame .field-area,
+.screen-pregame .situation {
+  display: none;
+}
+
+.pregame-empty {
+  font-size: 20px;
+  color: var(--muted);
+}
+
+/* ---------- Kickoff, estádio e clima ---------- */
+
+.pregame-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px 56px;
+  flex-wrap: wrap;
+  padding: 12px 32px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.pregame-info-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pregame-info-label {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--sf-gold);
+}
+
+.pregame-info-value {
+  font-size: 24px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Times ---------- */
+
+.pregame-teams {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.pregame-team {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  border-top: 4px solid var(--team-accent);
+  border-radius: 10px;
+}
+
+.pregame-team[data-pregame-team="opponent"] {
+  --team-accent: var(--opp-secondary);
+}
+
+.pregame-team[data-pregame-team="featured"] {
+  --team-accent: var(--sf-gold);
+}
+
+.pregame-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.pregame-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.pregame-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex: 1;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+.pregame-team-name {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pregame-record {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--team-accent);
+}
+
+/* ---------- QB na temporada ---------- */
+
+.pregame-qb {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+}
+
+.pregame-qb-photo {
+  flex-shrink: 0;
+  align-self: flex-end;
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  object-position: top;
+  background: rgba(255, 255, 255, 0.08);
+  border-bottom: 4px solid var(--team-accent);
+  border-radius: 50% 50% 8px 8px;
+}
+
+.pregame-qb-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.pregame-qb-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+}
+
+.pregame-qb-name {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pregame-qb-meta {
+  flex-shrink: 0;
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.pregame-qb-season {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--team-accent);
+}
+
+.pregame-stats {
+  display: grid;
+  /* Cada coluna do tamanho do número, espalhadas pela largura: sem números encostados. */
+  grid-template-columns: repeat(6, auto);
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin: 0;
+}
+
+.pregame-stat dt {
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.pregame-stat dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pregame-stat--rating dd {
+  color: var(--sf-gold);
+}
+
+.pregame-qb-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pregame-qb-line {
+  margin: 0;
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.pregame-qb-line b {
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--white);
+}
+
+/* ---------- Últimos 5 jogos ---------- */
+
+.pregame-recent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 24px 16px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.pregame-label {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.pregame-games {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pregame-game {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    "result logo"
+    "opponent opponent"
+    "score score";
+  justify-content: center;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 8px 6px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom: 4px solid #5A5A5A;
+  border-radius: 8px;
+}
+
+.pregame-game[data-result="W"] {
+  border-bottom-color: #2E9E4F;
+}
+
+.pregame-game[data-result="L"] {
+  border-bottom-color: #C8211E;
+}
+
+.pregame-game-result {
+  grid-area: result;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.pregame-game[data-result="W"] .pregame-game-result {
+  color: #4CC46F;
+}
+
+.pregame-game[data-result="L"] .pregame-game-result {
+  color: #E8504C;
+}
+
+.pregame-game-logo {
+  grid-area: logo;
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.pregame-game-opponent {
+  grid-area: opponent;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.pregame-game-score {
+  grid-area: score;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pregame-games .pregame-empty {
+  grid-column: 1 / -1;
+}

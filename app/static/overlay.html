@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="/static/css/field.css">
   <link rel="stylesheet" href="/static/css/events.css">
   <link rel="stylesheet" href="/static/css/league-board.css">
+  <link rel="stylesheet" href="/static/css/pregame.css">
   <link rel="stylesheet" href="/static/css/injuries.css">
   <link rel="stylesheet" href="/static/css/standings.css">
 
@@ -141,6 +142,41 @@
           <span class="event-points" data-bind="event-points"></span>
         </div>
       </div>
+
+      <!-- Pré-jogo: no lugar dos QBs e do campo, quando o operador escolhe no painel (pregame.js). -->
+      <section class="pregame" hidden>
+        <div class="pregame-info"></div>
+        <div class="pregame-teams">
+        <div class="pregame-team" data-pregame-team="opponent">
+          <header class="pregame-header">
+            <img class="team-logo pregame-logo" data-bind="logo" alt="">
+            <div class="pregame-title">
+              <span class="pregame-team-name" data-bind="name"></span>
+              <span class="pregame-record" data-bind="record"></span>
+            </div>
+          </header>
+          <div class="pregame-qb"></div>
+          <div class="pregame-recent">
+            <span class="pregame-label">Últimos 5 jogos</span>
+            <ol class="pregame-games"></ol>
+          </div>
+        </div>
+        <div class="pregame-team" data-pregame-team="featured">
+          <header class="pregame-header">
+            <img class="team-logo pregame-logo" data-bind="logo" alt="">
+            <div class="pregame-title">
+              <span class="pregame-team-name" data-bind="name"></span>
+              <span class="pregame-record" data-bind="record"></span>
+            </div>
+          </header>
+          <div class="pregame-qb"></div>
+          <div class="pregame-recent">
+            <span class="pregame-label">Últimos 5 jogos</span>
+            <ol class="pregame-games"></ol>
+          </div>
+        </div>
+        </div>
+      </section>
 
       <!-- Lesionados: no lugar dos QBs e do campo, quando o operador escolhe no painel (injuries.js). -->
       <section class="injuries" hidden>

@@ -74,6 +74,30 @@ def test_finds_the_featured_game_and_caches_the_report():
     assert calls == ["401"]
 
 
+class SlowScores(FixedScores):
+    async def games(self):
+        await asyncio.sleep(0)
+        return await super().games()
+
+
+def test_concurrent_requests_wait_for_the_same_fetch():
+    # O preview do painel e a janela do StreamYard pedem o relatório ao mesmo tempo.
+    calls = []
+
+    def handle(request):
+        calls.append(request.url.params["event"])
+        return httpx2.Response(200, json=SUMMARY)
+
+    report = InjuryReport("SF", SlowScores(), transport=httpx2.MockTransport(handle))
+
+    async def both():
+        return await asyncio.gather(report.teams(), report.teams())
+
+    first, second = asyncio.run(both())
+    assert [t.abbr for t in first] == [t.abbr for t in second] == ["SF", "LAR"]
+    assert calls == ["401"]
+
+
 def test_endpoint_returns_the_report():
     report = InjuryReport(
         "SF",

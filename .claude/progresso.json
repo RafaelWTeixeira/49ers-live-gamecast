@@ -110,6 +110,11 @@
       "id": "1.11",
       "nome": "Tela de classificação",
       "status": "feito"
+    },
+    {
+      "id": "1.12",
+      "nome": "Tela de pré-jogo",
+      "status": "feito"
     }
   ],
   "fluxo": {
@@ -198,6 +203,11 @@
         "id": "classificacao",
         "nome": "Classificação (/api/standings)",
         "status": "feito"
+      },
+      {
+        "id": "prejogo",
+        "nome": "Pré-jogo (/api/pregame)",
+        "status": "feito"
       }
     ],
     "arestas": [
@@ -283,6 +293,14 @@
       ],
       [
         "classificacao",
+        "overlay"
+      ],
+      [
+        "ticker",
+        "prejogo"
+      ],
+      [
+        "prejogo",
         "overlay"
       ]
     ]

@@ -28,6 +28,10 @@ O que aparece, de cima para baixo (visual inspirado no Game Center da NFL.com, v
   "Rivais no quadro da rodada" do `/control`, e ficam gravados para as próximas lives. Com dois rivais no mesmo jogo,
   vale o melhor colocado na classificação da ESPN. Atualiza a cada minuto, mais ou menos.
 - Embaixo do quadro, posse, down & distance e posição da bola.
+- **Tela de pré-jogo**: "Pré-jogo", no mesmo lugar, mostra kickoff, estádio, gramado e clima e, para cada time, a
+  campanha, o QB na temporada e os últimos 5 jogos. Atualiza a cada 2 minutos. O QB de cada time começa como o
+  líder em jardas de passe; se o titular for outro, troque em "QBs do pré-jogo", logo abaixo, e o Gamecast muda na
+  hora. Ao reiniciar o servidor, volta o líder em passes.
 - **Tela de lesionados**: no `/control`, em "Tela do Gamecast" (card do preview), "Lesionados" troca os QBs e o
   campo pelo relatório de lesões da ESPN dos dois times (Fora, Duvidoso, Questionável, IR), com foto, posição e
   lesão; "Campo" volta. Placar e quadro da rodada continuam. Vale em AUTO e em MANUAL; ao reiniciar o servidor,

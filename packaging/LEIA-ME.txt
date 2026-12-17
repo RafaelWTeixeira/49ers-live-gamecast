@@ -54,6 +54,10 @@ Serve para testar antes do jogo. Na live, use sempre "Abrir Gamecast".
   estiver do lado errado, clique em "Inverter lado do campo" (no card do preview).
   No 2º tempo aparece uma faixa amarela pedindo para conferir de novo:
   inverta se precisar ou clique em "Está certo".
+- PRÉ-JOGO: no mesmo lugar, "Pré-jogo" mostra estádio, gramado e clima, a
+  campanha e os últimos 5 jogos de cada time e os números dos dois QBs na
+  temporada. Bom antes do kickoff. Se o QB titular de um time não for o que
+  aparece, escolha o certo em "QBs do pré-jogo", logo abaixo.
 - LESIONADOS: no card do preview, em "Tela do Gamecast", clique em
   "Lesionados" para mostrar o relatório de lesões dos dois times no lugar do
   campo (bom para o pré-jogo e o intervalo). Clique em "Campo" para voltar.

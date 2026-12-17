@@ -301,9 +301,14 @@ document.querySelector('[data-action="field-check-ok"]').addEventListener("click
   bindOne("field-check").hidden = true;
 });
 
-// ---------- Tela do Gamecast: campo ou lesionados ----------
+// ---------- Tela do Gamecast ----------
 
-const SCREEN_NAMES = { field: "Campo", injuries: "Lesionados" };
+const SCREEN_NAMES = {
+  field: "Campo",
+  pregame: "Pré-jogo",
+  injuries: "Lesionados",
+  standings: "Classificação",
+};
 let screen = null;
 
 function renderScreen(value) {
@@ -322,6 +327,53 @@ document.querySelectorAll("[data-screen]").forEach((button) => {
     }, `Gamecast mostrando: ${SCREEN_NAMES[target]}.`);
   });
 });
+
+// ---------- QBs do pré-jogo ----------
+
+const PREGAME_REFRESH_MS = 2 * 60 * 1000;
+const qbSelects = [...document.querySelectorAll("[data-pregame-qb]")];
+
+function qbOption(qb) {
+  const s = qb.season;
+  const numbers = s ? ` (${s.yards.toLocaleString("en-US")} jds, ${s.touchdowns} TD)` : "";
+  return new Option(`${qb.jersey ? `#${qb.jersey} ` : ""}${qb.name}${numbers}`, qb.id);
+}
+
+// Adversário à esquerda e Featured Team à direita, como no overlay; sem pré-jogo, desabilitado.
+function renderPregameQbs(pregame) {
+  const teams = pregame?.teams ?? [];
+  const featured = teams.findIndex((t) => t.abbr === currentState?.featured.abbr);
+  const ordered = featured === 0 ? [...teams].reverse() : teams;
+  qbSelects.forEach((select, index) => {
+    const team = ordered[index];
+    select.closest("label").querySelector('[data-bind="pregame-qb-abbr"]').textContent = team?.abbr ?? "—";
+    select.dataset.abbr = team?.abbr ?? "";
+    select.replaceChildren(...(team?.quarterbacks ?? []).map(qbOption));
+    select.value = team?.quarterback?.id ?? "";
+    select.disabled = !team || team.quarterbacks.length < 2;
+  });
+}
+
+async function loadPregameQbs() {
+  try {
+    renderPregameQbs(await api("GET", "/api/pregame"));
+  } catch {
+    renderPregameQbs(null);
+  }
+}
+
+qbSelects.forEach((select) => {
+  select.addEventListener("change", () => {
+    const name = select.selectedOptions[0]?.textContent.replace(/ \(.*\)$/, "");
+    run(async () => {
+      const body = { abbr: select.dataset.abbr, athlete_id: select.value };
+      renderPregameQbs(await api("PUT", "/api/control/pregame-qb", body));
+    }, `QB do pré-jogo (${select.dataset.abbr}): ${name}.`);
+  });
+});
+
+loadPregameQbs();
+setInterval(loadPregameQbs, PREGAME_REFRESH_MS);
 
 // ---------- Rivais do quadro da rodada ----------
 
@@ -383,6 +435,7 @@ connectGameUpdates({
   onState,
   onEvent: () => {},
   onScreen: renderScreen,
+  onPregame: loadPregameQbs,
   onStatus: (status) => {
     connectionPill.dataset.state = status === "connected" ? "ok" : "error";
     connectionPill.textContent = status === "connected" ? "Conectado" : "Sem conexão";
