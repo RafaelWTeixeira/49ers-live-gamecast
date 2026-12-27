@@ -178,6 +178,7 @@ def test_endpoints_return_the_pregame_and_push_the_choice_to_the_overlay():
         with client.websocket_connect("/ws/game") as ws:
             ws.receive_json()
             ws.receive_json()
+            ws.receive_json()
             chosen = client.put(
                 "/api/control/pregame-qb", json={"abbr": "SF", "athlete_id": "4241464"}
             )

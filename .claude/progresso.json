@@ -125,6 +125,11 @@
       "id": "1.14",
       "nome": "Tela de destaques",
       "status": "feito"
+    },
+    {
+      "id": "1.15",
+      "nome": "Tema claro e escuro",
+      "status": "feito"
     }
   ],
   "fluxo": {
@@ -227,6 +232,11 @@
       {
         "id": "destaques",
         "nome": "Destaques (Game State)",
+        "status": "feito"
+      },
+      {
+        "id": "tema",
+        "nome": "Tema claro/escuro (/api/control/theme)",
         "status": "feito"
       }
     ],
@@ -338,6 +348,14 @@
       [
         "destaques",
         "overlay"
+      ],
+      [
+        "control",
+        "tema"
+      ],
+      [
+        "tema",
+        "ws"
       ]
     ]
   }

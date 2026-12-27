@@ -330,6 +330,53 @@ document.querySelectorAll("[data-screen]").forEach((button) => {
   });
 });
 
+// ---------- Tema: claro ou escuro ----------
+
+const THEME_NAMES = { dark: "escuro", light: "claro" };
+const PANEL_THEME_KEY = "gamecast-panel-theme";
+let gamecastTheme = null;
+
+function pressTheme(attribute, value) {
+  document.querySelectorAll(`[${attribute}]`).forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.getAttribute(attribute) === value));
+  });
+}
+
+// O do Gamecast é do servidor: muda a transmissão.
+function renderGamecastTheme(value) {
+  gamecastTheme = value;
+  pressTheme("data-gamecast-theme", value);
+}
+
+document.querySelectorAll("[data-gamecast-theme]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const target = button.dataset.gamecastTheme;
+    if (target === gamecastTheme) return;
+    run(async () => {
+      renderGamecastTheme((await api("PUT", "/api/control/theme", { theme: target })).theme);
+    }, `Gamecast no modo ${THEME_NAMES[target]}.`);
+  });
+});
+
+// O do painel é só deste navegador; control.html já o aplica antes de desenhar a página.
+function setPanelTheme(value) {
+  document.documentElement.dataset.theme = value;
+  pressTheme("data-panel-theme", value);
+}
+
+document.querySelectorAll("[data-panel-theme]").forEach((button) => {
+  button.addEventListener("click", () => {
+    setPanelTheme(button.dataset.panelTheme);
+    try {
+      localStorage.setItem(PANEL_THEME_KEY, button.dataset.panelTheme);
+    } catch {
+      // Navegador sem armazenamento: o tema vale até recarregar.
+    }
+  });
+});
+
+setPanelTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+
 // ---------- QBs do pré-jogo ----------
 
 const PREGAME_REFRESH_MS = 2 * 60 * 1000;
@@ -437,6 +484,7 @@ connectGameUpdates({
   onState,
   onEvent: () => {},
   onScreen: renderScreen,
+  onTheme: renderGamecastTheme,
   onPregame: loadPregameQbs,
   onStatus: (status) => {
     connectionPill.dataset.state = status === "connected" ? "ok" : "error";

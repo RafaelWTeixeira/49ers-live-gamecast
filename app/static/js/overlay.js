@@ -119,6 +119,8 @@ connectGameUpdates({
   onState: render,
   onEvent: (event) => events.show(event, currentState),
   onScreen: showScreen,
+  // Claro ou escuro, como o operador escolheu no painel (cores em overlay.css).
+  onTheme: (theme) => (document.documentElement.dataset.theme = theme),
   // O operador trocou um QB do pré-jogo no painel.
   onPregame: () => pregame.reload(),
   onStatus: (status) => {

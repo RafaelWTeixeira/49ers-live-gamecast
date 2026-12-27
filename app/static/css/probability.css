@@ -2,14 +2,14 @@
 
 .probability {
   --featured-color: var(--sf-red);
-  --opponent-color: var(--opp-secondary);
+  --opponent-color: var(--opp-line);
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding: 18px 28px 22px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--panel);
   border-radius: 10px;
   animation: probability-in 400ms ease-out;
 }
@@ -77,7 +77,7 @@
 
 .probability-team[data-probability-team="featured"] .probability-percent {
   margin-inline: 0 auto;
-  color: var(--sf-gold);
+  color: var(--gold-text);
 }
 
 .probability-title {
@@ -89,7 +89,7 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: var(--sf-gold);
+  color: var(--gold-text);
 }
 
 .probability-note {
@@ -132,7 +132,7 @@
   min-height: 0;
   /* Espaço embaixo para os nomes dos quartos. */
   margin-bottom: 30px;
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--panel-header);
   border-radius: 8px;
 }
 
@@ -149,13 +149,13 @@
 }
 
 .probability-midline {
-  stroke: rgba(255, 255, 255, 0.35);
+  stroke: var(--chart-line);
   stroke-width: 1.5;
   stroke-dasharray: 6 6;
 }
 
 .probability-period-line {
-  stroke: rgba(255, 255, 255, 0.14);
+  stroke: var(--chart-grid);
   stroke-width: 1.5;
 }
 
@@ -171,7 +171,7 @@
 
 .probability-line {
   fill: none;
-  stroke: var(--white);
+  stroke: var(--text);
   stroke-width: 3;
   stroke-linejoin: round;
 }
@@ -201,6 +201,7 @@
   font-family: var(--font-display);
   font-size: 17px;
   font-weight: 700;
+  color: var(--white);
   /* Contorno escuro: o texto branco precisa aparecer até sobre cores claras (amarelo dos Rams). */
   text-shadow: 0 0 3px rgba(0, 0, 0, 0.9), 0 0 1px #000;
   border: 2px solid var(--white);
