@@ -71,6 +71,8 @@ Serve para testar antes do jogo. Na live, use sempre "Abrir Gamecast".
 - CLASSIFICAÇÃO: no mesmo lugar, "Classificação" mostra AFC e NFC com o
   panorama dos playoffs e as divisões. Cada time mostra o seu jogo da rodada
   (ao vivo, vitória ou derrota) e a tela se atualiza sozinha a cada 30 segundos.
+- MODO CLARO OU ESCURO: em "Tema do Gamecast", no card do preview, escolha as
+  cores que aparecem na live. "Painel", no topo, muda só as cores do painel.
 - O Gamecast fica uns 30 a 60 segundos atrás da TV. É normal (vem da ESPN).
 
 

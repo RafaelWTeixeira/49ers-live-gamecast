@@ -7,7 +7,8 @@ Como colocar o Gamecast na live: o StreamYard compõe a cena e o Gamecast entra 
 
 - Ele é desenhado em 16:9 (1920×1080) e se ajusta ao tamanho da janela, sem cortar nada. Se a janela não for 16:9,
   sobram faixas escuras nas bordas.
-- O fundo é opaco e escuro, com uma luz de estádio atrás do campo. Não há áreas de câmera nem banner: câmeras e
+- O fundo é opaco: escuro, com uma luz de estádio atrás do campo, ou claro ("Tema do Gamecast", no card do preview do
+  `/control`; a troca aparece na live na hora e fica gravada). Não há áreas de câmera nem banner: câmeras e
   banners são do StreamYard.
 
 O que aparece, de cima para baixo (visual inspirado no Game Center da NFL.com, versões 1.6 a 1.8):

@@ -39,7 +39,7 @@
   gap: 18px 56px;
   flex-wrap: wrap;
   padding: 12px 32px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--panel);
   border-radius: 10px;
 }
 
@@ -55,7 +55,7 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: var(--sf-gold);
+  color: var(--gold-text);
 }
 
 .pregame-info-value {
@@ -79,17 +79,19 @@
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--panel);
   border-top: 4px solid var(--team-accent);
   border-radius: 10px;
 }
 
 .pregame-team[data-pregame-team="opponent"] {
-  --team-accent: var(--opp-secondary);
+  --team-accent: var(--opp-line);
+  --accent-text: var(--opp-text);
 }
 
 .pregame-team[data-pregame-team="featured"] {
   --team-accent: var(--sf-gold);
+  --accent-text: var(--gold-text);
 }
 
 .pregame-header {
@@ -97,7 +99,7 @@
   align-items: center;
   gap: 16px;
   padding: 12px 24px;
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--panel-header);
 }
 
 .pregame-logo {
@@ -125,7 +127,7 @@
   font-size: 24px;
   font-weight: 500;
   letter-spacing: 0.1em;
-  color: var(--team-accent);
+  color: var(--accent-text);
 }
 
 /* ---------- QB na temporada ---------- */
@@ -146,7 +148,7 @@
   height: 220px;
   object-fit: cover;
   object-position: top;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--photo);
   border-bottom: 4px solid var(--team-accent);
   border-radius: 50% 50% 8px 8px;
 }
@@ -191,7 +193,7 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--team-accent);
+  color: var(--accent-text);
 }
 
 .pregame-stats {
@@ -222,7 +224,7 @@
 }
 
 .pregame-stat--rating dd {
-  color: var(--sf-gold);
+  color: var(--gold-text);
 }
 
 .pregame-qb-extra {
@@ -242,7 +244,7 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--white);
+  color: var(--text);
 }
 
 /* ---------- Últimos 5 jogos ---------- */
@@ -252,7 +254,7 @@
   flex-direction: column;
   gap: 8px;
   padding: 12px 24px 16px;
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--panel-footer);
 }
 
 .pregame-label {
@@ -285,7 +287,7 @@
   gap: 2px 8px;
   padding: 8px 6px;
   text-align: center;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--tile);
   border-bottom: 4px solid #5A5A5A;
   border-radius: 8px;
 }
@@ -306,11 +308,11 @@
 }
 
 .pregame-game[data-result="W"] .pregame-game-result {
-  color: #4CC46F;
+  color: var(--win-text);
 }
 
 .pregame-game[data-result="L"] .pregame-game-result {
-  color: #E8504C;
+  color: var(--loss-text);
 }
 
 .pregame-game-logo {

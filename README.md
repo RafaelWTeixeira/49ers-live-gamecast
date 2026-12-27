@@ -39,7 +39,7 @@ Numa live, com o jogo real da ESPN (ver [docs/STREAMYARD.md](docs/STREAMYARD.md)
 - `http://localhost:8000/api/standings` — AFC e NFC por seed, cada time com o seu jogo da rodada (tela de classificação)
 - `http://localhost:8000/api/injuries` — relatório de lesões do jogo do Featured Team (tela de lesionados)
 - `http://localhost:8000/api/league-scores` — os outros jogos da rodada, com o Outlook para o Featured Team
-- `ws://localhost:8000/ws/game` — envia o Game State e a tela ao conectar e, depois, cada mudança (`GAME_STATE`), cada Game Event (`GAME_EVENT`) e cada troca de tela (`SCREEN`) e cada troca de QB do pré-jogo (`PREGAME`)
+- `ws://localhost:8000/ws/game` — envia o Game State e a tela ao conectar e, depois, cada mudança (`GAME_STATE`), cada Game Event (`GAME_EVENT`) e cada troca de tela (`SCREEN`), cada troca de tema (`THEME`) e cada troca de QB do pré-jogo (`PREGAME`)
 - `http://localhost:8000/overlay` — o Gamecast (16:9, se ajusta à janela), compartilhado como tela no StreamYard
   - `?demo` — repete as animações de todos os Game Events (`?demo=touchdown`, só uma); só para conferir
 
@@ -61,6 +61,7 @@ muda o atraso no painel durante a live; o valor do painel não é gravado e volt
 
 - Os Rivais marcados no painel (quadro da rodada) ficam em `data/rivals.json`; os da divisão do Featured Team entram
   sempre.
+- O tema do Gamecast (claro ou escuro) fica em `data/theme.json`; o do painel, no navegador de quem o opera.
 - Cada mudança grava um snapshot em `data/game_state.json` (Game State + Control Mode), recarregado ao reiniciar o servidor.
 - Em AUTO o Provider controla o jogo; em MANUAL, só o painel (ver `docs/adr/0002`). Sem snapshot, o modo inicial é
   `GAMECAST_CONTROL_MODE` (`AUTO` por padrão). Para uma live só com placar manual, use `GAMECAST_CONTROL_MODE=MANUAL`.

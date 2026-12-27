@@ -13,6 +13,7 @@ from app.services.pregame import PregameReport
 from app.services.provider_sync import ProviderDelay, ProviderHealth
 from app.services.rivals import Rivals
 from app.services.screen import OverlayScreen
+from app.services.theme import OverlayTheme
 
 ROOT_DIR = Path(__file__).parent.parent
 MOCK_GAME_PATH = ROOT_DIR / "mock" / "game.json"
@@ -23,6 +24,8 @@ SNAPSHOT_PATH = DATA_DIR / "game_state.json"
 RECORDINGS_DIR = DATA_DIR / "recordings"
 # Rivais marcados no painel, além dos de divisão (app/services/rivals.py).
 RIVALS_PATH = DATA_DIR / "rivals.json"
+# Tema do Gamecast escolhido no painel (app/services/theme.py).
+THEME_PATH = DATA_DIR / "theme.json"
 
 SYNC_INTERVAL_SECONDS = float(os.getenv("GAMECAST_SYNC_INTERVAL", "3"))
 # Atraso inicial do Provider, em segundos; o operador ajusta no painel (/control).
@@ -85,3 +88,8 @@ def get_pregame_report() -> PregameReport:
 @lru_cache
 def get_overlay_screen() -> OverlayScreen:
     return OverlayScreen()
+
+
+@lru_cache
+def get_overlay_theme() -> OverlayTheme:
+    return OverlayTheme(THEME_PATH)

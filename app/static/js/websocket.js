@@ -2,11 +2,12 @@ const RETRY_START_MS = 1000;
 const RETRY_MAX_MS = 5000;
 
 // Conecta ao backend e reconecta sozinho se a conexão cair (ex.: servidor reiniciado).
-// Ao (re)conectar, o backend envia o Game State e a tela atuais, então nada se perde.
+// Ao (re)conectar, o backend envia o Game State, a tela e o tema atuais, então nada se perde.
 export function connectGameUpdates({
   onState,
   onEvent,
   onScreen = () => {},
+  onTheme = () => {},
   onPregame = () => {},
   onStatus = () => {},
 }) {
@@ -26,6 +27,7 @@ export function connectGameUpdates({
       if (data.type === "GAME_STATE") onState(data.game);
       else if (data.type === "GAME_EVENT") onEvent(data.event);
       else if (data.type === "SCREEN") onScreen(data.screen);
+      else if (data.type === "THEME") onTheme(data.theme);
       else if (data.type === "PREGAME") onPregame();
     });
 

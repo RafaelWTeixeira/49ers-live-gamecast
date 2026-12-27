@@ -13,7 +13,7 @@
   font-size: 32px;
   font-weight: 500;
   letter-spacing: 0.2em;
-  color: var(--sf-gold);
+  color: var(--gold-text);
 }
 
 /* Logo do 49ers Mil Grau entre os QBs; a imagem tem bastante margem vazia embaixo e à direita. */
@@ -37,13 +37,13 @@
   gap: 6px;
   min-width: 0;
   padding: 14px 40px 16px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--panel);
   border-top: 4px solid var(--qb-accent);
   border-radius: 10px;
 }
 
 .qb--opponent {
-  --qb-accent: var(--opp-secondary);
+  --qb-accent: var(--opp-line);
 }
 
 .qb--featured {
@@ -88,5 +88,5 @@
 }
 
 .qb-stats .qb-rating dd {
-  color: var(--sf-gold);
+  color: var(--gold-text);
 }

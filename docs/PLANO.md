@@ -76,6 +76,7 @@ Painel gráfico ao vivo dos jogos do San Francisco 49ers para lives no YouTube: 
 | **1.12** | **Tela de pré-jogo: estádio, clima, forma recente e os QBs na temporada** | ✅ |
 | **1.13** | **Tela de probabilidade de vitória, com o gráfico do jogo** | ✅ |
 | **1.14** | **Tela de destaques: os líderes de cada time, frente a frente** | ✅ |
+| **1.15** | **Tema claro e escuro, no Gamecast e no painel** | ✅ |
 
 O MVP é a 0.8: com ela já é possível fazer uma live real com o placar em MANUAL.
 
@@ -238,6 +239,16 @@ Primeira etapa do visual inspirado no Game Center da NFL.com (as de menor esfor�
   mesmo atraso do Gamecast. Antes do kickoff a ESPN manda os líderes da temporada, e a tela diz "Destaques da
   temporada"; com a bola rolando, "Destaques do jogo".
 - Linhas traduzidas ("16 CAR" vira "16 corridas"), números no formato americano. Como os QBs, some no MANUAL.
+
+### 1.15 em detalhe
+
+- Dois seletores "Escuro / Claro" no `/control`: "Painel", no topo, e "Tema do Gamecast", no card do preview. São
+  independentes porque o segundo muda a transmissão. O padrão dos dois continua sendo o escuro.
+- O do Gamecast é do servidor (`PUT /api/control/theme`, mensagem `THEME` no WebSocket), vale para todas as telas e
+  fica em `data/theme.json`: um reinício no meio da live não troca as cores. O do painel fica no navegador.
+- As cores do tema são variáveis em `overlay.css` e `control.css`. Placar, campo e avisos de evento, que usam as cores
+  dos times, são iguais nos dois temas.
+- Os logos são a versão para fundo escuro; no claro, os que ficam sobre o fundo da página ganham um contorno.
 
 ## Fora do escopo, por enquanto
 

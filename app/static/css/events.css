@@ -38,6 +38,7 @@
   font-family: var(--font-display);
   text-transform: uppercase;
   text-align: center;
+  color: var(--white);
   background: var(--ev-main);
   border: 6px solid var(--ev-accent);
   border-radius: var(--radius);

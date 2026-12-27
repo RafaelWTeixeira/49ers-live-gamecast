@@ -10,16 +10,83 @@
 
   --page: #0C0C0E;
 
+  /*
+   * Cores do tema. Texto sobre cor de time, faixa ou selo é sempre --white; o que fica sobre o
+   * fundo da página usa --text.
+   */
+  --text: var(--white);
+  --gold-text: var(--sf-gold);
+  --panel: rgba(255, 255, 255, 0.05);
+  --panel-header: rgba(0, 0, 0, 0.25);
+  --panel-footer: rgba(0, 0, 0, 0.18);
+  --tile: rgba(255, 255, 255, 0.06);
+  --photo: rgba(255, 255, 255, 0.1);
+  --hairline: rgba(255, 255, 255, 0.07);
+  --tile-line: rgba(255, 255, 255, 0.12);
+  --chart-line: rgba(255, 255, 255, 0.35);
+  --chart-grid: rgba(255, 255, 255, 0.14);
+  --win-text: #4CC46F;
+  --loss-text: #E8504C;
+  --win-chip: rgba(31, 140, 59, 0.75);
+  --loss-chip: rgba(200, 30, 30, 0.7);
+  --board-good: rgba(31, 140, 59, 0.55);
+  --board-bad: rgba(200, 30, 30, 0.55);
+  /* Quanto da cor do time sobra em linhas e textos; o resto é preto. */
+  --line-strength: 100%;
+  --text-strength: 100%;
+  /* Luz de estádio atrás do campo, sobre o fundo escuro. */
+  --stage:
+    radial-gradient(ellipse 70% 45% at 50% 58%, rgba(120, 170, 230, 0.28), transparent 70%),
+    radial-gradient(ellipse 120% 60% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 60%),
+    linear-gradient(#15171C, var(--page) 70%);
+
   --font-display: "Oswald", "Arial Narrow", sans-serif;
   --font-body: "Inter", "Segoe UI", sans-serif;
 
   --radius: 14px;
 }
 
+/* Tema claro, escolhido no painel (overlay.js). */
+:root[data-theme="light"] {
+  --page: #E6E3DC;
+  --text: #1F1D1A;
+  --muted: #5C574F;
+  --gold-text: #6E5823;
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel-header: rgba(0, 0, 0, 0.07);
+  --panel-footer: rgba(0, 0, 0, 0.05);
+  --tile: rgba(255, 255, 255, 0.85);
+  --photo: rgba(0, 0, 0, 0.08);
+  --hairline: rgba(0, 0, 0, 0.1);
+  --tile-line: rgba(0, 0, 0, 0.16);
+  --chart-line: rgba(0, 0, 0, 0.4);
+  --chart-grid: rgba(0, 0, 0, 0.15);
+  --win-text: #1A7F37;
+  --loss-text: #B91C1C;
+  --win-chip: #1F7A38;
+  --loss-chip: #BE2424;
+  --board-good: #1F7A38;
+  --board-bad: #BE2424;
+  /* Secundárias claras (branco, amarelo) sumiriam no fundo claro. */
+  --line-strength: 75%;
+  --text-strength: 50%;
+  --stage:
+    radial-gradient(ellipse 70% 45% at 50% 58%, rgba(255, 255, 255, 0.8), transparent 70%),
+    linear-gradient(#F6F4EF, var(--page) 70%);
+}
+
+/*
+ * Os logos são a versão para fundo escuro, alguns quase brancos (Jets, Rams): no tema claro ganham
+ * um contorno. Os do placar e do campo ficam sobre cor de time e não precisam.
+ */
+:root[data-theme="light"] :is(.board-logo, .team-logo:not(.scoreboard-logo, .endzone-logo, .midfield-logo)) {
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.6));
+}
+
 /* Fundo opaco: o compartilhamento de tela não tem transparência (docs/adr/0003). */
 body {
   font-family: var(--font-body);
-  color: var(--white);
+  color: var(--text);
   background: var(--page);
 }
 
@@ -30,6 +97,9 @@ body {
  * (--scale, calculado em overlay.js), mantendo 16:9. O que sobrar da janela fica com a cor da página.
  */
 .overlay {
+  /* Aqui, e não em :root: a cor do adversário é definida neste elemento (overlay.js). */
+  --opp-line: color-mix(in srgb, var(--opp-secondary) var(--line-strength), #000);
+  --opp-text: color-mix(in srgb, var(--opp-secondary) var(--text-strength), #000);
   position: absolute;
   top: 50%;
   left: 50%;
@@ -48,11 +118,7 @@ body {
   gap: 16px;
   height: 100%;
   padding: 28px 56px 30px;
-  /* Luz de estádio atrás do campo, sobre o fundo escuro. */
-  background:
-    radial-gradient(ellipse 70% 45% at 50% 58%, rgba(120, 170, 230, 0.28), transparent 70%),
-    radial-gradient(ellipse 120% 60% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 60%),
-    linear-gradient(#15171C, var(--page) 70%);
+  background: var(--stage);
 }
 
 .gamecast-header {
@@ -67,7 +133,7 @@ body {
 .gamecast-title {
   font-size: 30px;
   font-weight: 500;
-  color: var(--sf-gold);
+  color: var(--gold-text);
 }
 
 .phase-badge {
@@ -77,6 +143,7 @@ body {
   padding: 4px 20px;
   font-size: 26px;
   font-weight: 500;
+  color: var(--white);
   background: var(--sf-red);
   border-radius: 999px;
 }
@@ -106,11 +173,11 @@ body {
 .situation > * + *::before {
   content: "•";
   margin-right: 32px;
-  color: var(--sf-gold);
+  color: var(--gold-text);
 }
 
 .situation-possession {
-  color: var(--sf-gold);
+  color: var(--gold-text);
 }
 
 /* ---------- Última jogada: balão sobre o campo (last-play.js) ---------- */

@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 from app.dependencies import (
     get_game_service,
     get_overlay_screen,
+    get_overlay_theme,
     get_pregame_report,
     get_provider,
     get_provider_delay,
@@ -21,6 +22,7 @@ from app.services.pregame import Pregame, PregameReport, UnknownQuarterbackError
 from app.services.provider_sync import MAX_DELAY_SECONDS, ProviderDelay, ProviderHealth
 from app.services.rivals import Rivals
 from app.services.screen import OverlayScreen, Screen
+from app.services.theme import OverlayTheme, Theme
 
 # Rotas async: rodam no mesmo event loop da sincronização, sem concorrência entre threads.
 router = APIRouter(prefix="/api/control")
@@ -31,6 +33,7 @@ ProviderDep = Annotated[Provider, Depends(get_provider)]
 Delay = Annotated[ProviderDelay, Depends(get_provider_delay)]
 RivalsDep = Annotated[Rivals, Depends(get_rivals)]
 ScreenDep = Annotated[OverlayScreen, Depends(get_overlay_screen)]
+ThemeDep = Annotated[OverlayTheme, Depends(get_overlay_theme)]
 PregameDep = Annotated[PregameReport, Depends(get_pregame_report)]
 
 
@@ -44,6 +47,10 @@ class DelayChange(BaseModel):
 
 class ScreenChange(BaseModel):
     screen: Screen
+
+
+class ThemeChange(BaseModel):
+    theme: Theme
 
 
 class QuarterbackChoice(BaseModel):
@@ -160,6 +167,18 @@ async def change_screen(change: ScreenChange, screen: ScreenDep) -> ScreenChange
     MANUAL."""
     screen.set(change.screen)
     return ScreenChange(screen=screen.screen)
+
+
+@router.get("/theme")
+async def get_theme(theme: ThemeDep) -> ThemeChange:
+    return ThemeChange(theme=theme.theme)
+
+
+@router.put("/theme")
+async def change_theme(change: ThemeChange, theme: ThemeDep) -> ThemeChange:
+    """Troca o Gamecast entre o tema claro e o escuro. Vale em AUTO e em MANUAL."""
+    theme.set(change.theme)
+    return ThemeChange(theme=theme.theme)
 
 
 @router.put("/pregame-qb")

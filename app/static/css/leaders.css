@@ -63,7 +63,7 @@
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--sf-gold);
+  color: var(--gold-text);
 }
 
 .leaders-rows {
@@ -92,12 +92,12 @@
   min-width: 0;
   height: 100%;
   padding: 0 22px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--panel);
   border-radius: 10px;
 }
 
 .leader--opponent {
-  border-left: 4px solid var(--opp-secondary);
+  border-left: 4px solid var(--opp-line);
 }
 
 .leader--featured {
@@ -177,7 +177,7 @@
 
 /* O maior número da linha. */
 .leader-stat.is-best .leader-value {
-  color: var(--sf-gold);
+  color: var(--gold-text);
 }
 
 .leaders-empty {

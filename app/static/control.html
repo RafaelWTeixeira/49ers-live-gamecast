@@ -4,6 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gamecast Control</title>
+  <script>
+    // Antes do CSS, para o painel claro não piscar escuro ao abrir (control.js grava a escolha).
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("gamecast-panel-theme") ?? "dark";
+    } catch {}
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +43,15 @@
       <a href="/overlay" target="_blank" rel="noopener">Abrir Gamecast ↗</a>
       <a href="/overlay?demo" target="_blank" rel="noopener">Demo das animações ↗</a>
     </nav>
+
+    <!-- Só as cores do painel, neste navegador. O tema do Gamecast fica no card do preview. -->
+    <div class="theme-control">
+      <span>Painel</span>
+      <div class="mode-switch theme-switch" role="group" aria-label="Tema do painel">
+        <button type="button" data-panel-theme="dark">Escuro</button>
+        <button type="button" data-panel-theme="light">Claro</button>
+      </div>
+    </div>
 
     <div class="status-pills">
       <span class="pill" data-status="provider">Provider: —</span>
@@ -207,6 +222,14 @@
             <button type="button" data-screen="leaders">Destaques</button>
             <button type="button" data-screen="injuries">Lesionados</button>
             <button type="button" data-screen="standings">Classificação</button>
+          </div>
+        </div>
+        <!-- Muda as cores da transmissão. Vale em AUTO e em MANUAL. -->
+        <div class="screen-row">
+          <span>Tema do Gamecast</span>
+          <div class="mode-switch theme-switch" role="group" aria-label="Tema do Gamecast">
+            <button type="button" data-gamecast-theme="dark">Escuro</button>
+            <button type="button" data-gamecast-theme="light">Claro</button>
           </div>
         </div>
         <!-- QB do card de cada time na tela de pré-jogo (padrão: o líder em jardas de passe). -->

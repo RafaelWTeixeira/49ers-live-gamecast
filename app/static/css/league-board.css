@@ -18,20 +18,22 @@
   flex-direction: column;
   gap: 2px;
   padding: 6px 10px 4px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 2px solid rgba(255, 255, 255, 0.12);
+  background: var(--tile);
+  border: 2px solid var(--tile-line);
   border-radius: 10px;
 }
 
 /* Rival perdendo: bom para o 49ers. */
 .board-game[data-outlook="good"] {
-  background: rgba(31, 140, 59, 0.55);
+  color: var(--white);
+  background: var(--board-good);
   border-color: #3FB950;
 }
 
 /* Rival ganhando: ruim para o 49ers. */
 .board-game[data-outlook="bad"] {
-  background: rgba(200, 30, 30, 0.55);
+  color: var(--white);
+  background: var(--board-bad);
   border-color: #FF5A4F;
 }
 
@@ -70,11 +72,12 @@
   white-space: nowrap;
 }
 
-.board-game[data-outlook="good"] .board-detail,
-.board-game[data-outlook="bad"] .board-detail {
-  color: var(--white);
+.board-game[data-status="in"] .board-detail {
+  color: var(--text);
 }
 
-.board-game[data-status="in"] .board-detail {
+/* Por último: sobre verde e vermelho o texto é branco nos dois temas. */
+.board-game[data-outlook="good"] .board-detail,
+.board-game[data-outlook="bad"] .board-detail {
   color: var(--white);
 }

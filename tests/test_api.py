@@ -52,6 +52,7 @@ def test_websocket_sends_current_state_then_changes_and_events(game_service):
     with client.websocket_connect("/ws/game") as ws:
         first = ws.receive_json()
         assert ws.receive_json() == {"type": "SCREEN", "screen": "field"}
+        assert ws.receive_json()["type"] == "THEME"
         game_service.update(scored, [GameEvent(kind=GameEventKind.FIELD_GOAL, side="featured")])
         second = ws.receive_json()
         third = ws.receive_json()
@@ -78,6 +79,7 @@ def test_control_switches_the_overlay_screen_through_the_websocket(game_service)
     with client.websocket_connect("/ws/game") as ws:
         ws.receive_json()
         assert ws.receive_json()["screen"] == "field"
+        assert ws.receive_json()["type"] == "THEME"
         changed = client.put("/api/control/screen", json={"screen": "injuries"})
         pushed = ws.receive_json()
 
